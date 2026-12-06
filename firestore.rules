@@ -1,0 +1,109 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===== BEGIN helpers =====
+    // Chủ khối: A. Các khối feature khác dùng: isSignedIn(), isAdmin(), isActiveResident(), myApartmentId().
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function hasProfile() {
+      return isSignedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+    function me() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function isAdmin() {
+      return hasProfile() && me().role == 'ADMIN' && me().status == 'ACTIVE';
+    }
+    function isActiveResident() {
+      return hasProfile() && me().role == 'RESIDENT' && me().status == 'ACTIVE';
+    }
+    function myApartmentId() {
+      return me().apartmentId;
+    }
+    function validDisplayName(n) {
+      return n is string && n.size() >= 1 && n.size() <= 60;
+    }
+    // ===== END helpers =====
+
+    // ===== BEGIN users =====
+    match /users/{uid} {
+      allow get: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['displayName', 'email', 'role', 'status', 'apartmentId', 'avatarUrl', 'createdAt'])
+        && request.resource.data.keys().hasAll(['displayName', 'email', 'role', 'status', 'apartmentId', 'avatarUrl', 'createdAt'])
+        && request.resource.data.role == 'RESIDENT'
+        && request.resource.data.status == 'PENDING'
+        && request.resource.data.apartmentId == null
+        && request.resource.data.avatarUrl == null
+        && validDisplayName(request.resource.data.displayName)
+        && request.resource.data.email is string
+        && request.resource.data.email.lower() == request.auth.token.email.lower()
+        && request.resource.data.createdAt == request.time;
+
+      // Người dùng ACTIVE tự sửa tên hiển thị và avatar của mình.
+      allow update: if isSignedIn()
+        && request.auth.uid == uid
+        && resource.data.status == 'ACTIVE'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'avatarUrl'])
+        && validDisplayName(request.resource.data.displayName)
+        && (request.resource.data.avatarUrl == null
+            || (request.resource.data.avatarUrl is string
+                && request.resource.data.avatarUrl.matches('https://res\\.cloudinary\\.com/.*')));
+
+      // Admin duyệt, khóa cư dân và gán căn hộ (không tự sửa chính mình).
+      allow update: if isAdmin()
+        && request.auth.uid != uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'apartmentId'])
+        && request.resource.data.status in ['PENDING', 'ACTIVE', 'LOCKED']
+        && (request.resource.data.status != 'ACTIVE'
+            || (request.resource.data.apartmentId is string
+                && exists(/databases/$(database)/documents/apartments/$(request.resource.data.apartmentId))));
+
+      allow delete: if false;
+    }
+    // ===== END users =====
+
+    // ===== BEGIN apartments =====
+    match /apartments/{aptId} {
+      function validApartment(d) {
+        return d.keys().hasOnly(['code', 'floor', 'areaM2', 'maxResidents', 'active'])
+          && d.keys().hasAll(['code', 'floor', 'areaM2', 'maxResidents', 'active'])
+          && d.code is string && d.code.size() >= 1 && d.code.size() <= 20
+          && d.floor is int && d.floor >= 0 && d.floor <= 200
+          && d.areaM2 is number && d.areaM2 > 0 && d.areaM2 <= 1000
+          && d.maxResidents is int && d.maxResidents >= 1 && d.maxResidents <= 20
+          && d.active is bool;
+      }
+
+      allow get: if isAdmin() || (isActiveResident() && myApartmentId() == aptId);
+      allow list: if isAdmin();
+      allow create: if isAdmin() && validApartment(request.resource.data) && request.resource.data.code == aptId;
+      allow update: if isAdmin() && validApartment(request.resource.data) && request.resource.data.code == resource.data.code;
+      allow delete: if false;
+    }
+    // ===== END apartments =====
+
+    // ===== BEGIN announcements =====
+    // Chủ khối: C (T20). Chưa có luật nên mặc định từ chối.
+    // ===== END announcements =====
+
+    // ===== BEGIN invoices =====
+    // Chủ khối: B (T23). Chưa có luật nên mặc định từ chối.
+    // ===== END invoices =====
+
+    // ===== BEGIN tickets =====
+    // Chủ khối: C (T27). Chưa có luật nên mặc định từ chối.
+    // ===== END tickets =====
+
+    // ===== BEGIN default =====
+    match /{document=**} {
+      allow read, write: if false;
+    }
+    // ===== END default =====
+  }
+}
