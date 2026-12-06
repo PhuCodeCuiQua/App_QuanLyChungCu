@@ -78,7 +78,7 @@ Cần thêm thư viện: **chỉ A sửa `libs.versions.toml` / `build.gradle`**
 - Activity/Adapter chỉ hiển thị và nhận thao tác. **Không gọi Firestore trực tiếp trong Activity.** Firestore chỉ nằm trong Repository.
 - ViewModel không giữ `Context` hay `View`. ViewModel nhận Repository qua constructor (dùng `ViewModelProvider.Factory`).
 - Repository trả kết quả qua `DataCallback<T>` (`onSuccess(T)`, `onError(String)`). Trạng thái màn hình dùng `UiState<T>` (LOADING, SUCCESS, EMPTY, ERROR).
-- Model là POJO: constructor rỗng, getter/setter, `implements Serializable`. Thời gian dùng `@ServerTimestamp Date`.
+- Model là POJO: constructor rỗng, getter/setter, `implements Serializable`, **không thêm hàm logic** (hàm `isXxx()` hay `getXxx()` thừa sẽ bị Firestore ghi thành trường). `id` dùng `@DocumentId`; chỉ `createdAt` và `updatedAt` dùng `@ServerTimestamp Date`. Tạo mới bằng `set(model)`; **sửa document đã có phải dùng `update(Map)`** (kèm `FieldValue.serverTimestamp()` cho `updatedAt`), không `set(model)` để khỏi ghi đè `createdAt`.
 - Mọi danh sách có `limit` (tối đa 50) và đủ 3 trạng thái: đang tải, rỗng, lỗi.
 - Listener realtime (`addSnapshotListener`) phải gỡ ở `onCleared()` hoặc `onStop()`.
 - Tiền luôn là `long` (VND). Cấm `float`/`double` cho tiền.
@@ -153,6 +153,7 @@ Mỗi feature có `data/` (Repository), `ui/` (Activity, Adapter, ViewModel), `m
 Tiền là `Long` VND. Thời gian do server ghi.
 
 **Hằng số:** Role `ADMIN`, `RESIDENT` · Tài khoản `PENDING`, `ACTIVE`, `LOCKED` · Hóa đơn `UNPAID`, `PAID` (quá hạn tính khi `UNPAID` và quá `dueAt`, không lưu) · Phản ánh `OPEN`, `IN_PROGRESS`, `RESOLVED` · Danh mục `ELECTRIC`, `WATER`, `ELEVATOR`, `SECURITY`, `CLEANING`, `OTHER`.
+Các hằng số này là lớp trong `core/model/` (`Role`, `UserStatus`, `InvoiceStatus`, `TicketStatus`, `TicketCategory`, `FirestoreCollections`, `Limits`). Dùng chúng, không ghi chuỗi thô trong code.
 
 | Collection (ID) | Trường |
 |---|---|
