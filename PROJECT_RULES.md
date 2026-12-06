@@ -122,7 +122,7 @@ Mỗi feature có `data/` (Repository), `ui/` (Activity, Adapter, ViewModel), `m
 
 - Chuyển màn hình bằng `startActivity(intent)`; khóa `putExtra` khai báo trong `IntentKeys`; model truyền đi phải `Serializable`.
 - Từ Home sang màn hình của feature khác dùng `Routes.open(context, key)` (tên lớp dạng chuỗi) để không lỗi biên dịch khi màn hình của người kia chưa merge.
-- Chủ feature thêm **đúng 1 dòng** vào `Routes` cho màn hình của mình, và chỉ khi màn hình đó đã vào `develop`.
+- `Routes` đã khai báo sẵn key và tên lớp đầy đủ của các màn hình menu (A làm ở T03). Chủ feature phải đặt Activity **đúng tên và đúng package** đã khai báo. Bắt buộc đổi thì chỉ sửa đúng dòng của màn hình mình và báo cả nhóm. Màn hình chưa tồn tại thì `Routes.open` hiện thông báo "Chức năng chưa sẵn sàng" thay vì crash.
 - Đăng xuất: xóa session, gỡ listener, mở lại màn hình đăng nhập với `FLAG_ACTIVITY_CLEAR_TASK`.
 
 ---
@@ -134,7 +134,9 @@ Mỗi feature có `data/` (Repository), `ui/` (Activity, Adapter, ViewModel), `m
 | `build.gradle`, `app/build.gradle`, `libs.versions.toml`, `settings.gradle` | **Chỉ A sửa.** Người khác cần gì thì báo. |
 | `app/google-services.json` | Được commit. Không sửa, không thay. |
 | `AndroidManifest.xml` | Chỉ **thêm** khối `<activity>` của màn hình mình. Không sửa, không xóa, không đổi thứ tự khối khác. |
-| `core/common/Routes.java` | Chỉ thêm **1 dòng** route của mình. |
+| `core/common/Routes.java` | Đã khai báo sẵn ở T03. Chỉ sửa đúng dòng của màn hình mình khi bắt buộc đổi tên hoặc package. |
+| `app/AppContainer.java` | A tạo khung ở T03. Mỗi feature chỉ thêm field và getter Repository của mình trong khối `// ===== BEGIN <feature> =====` ... `// ===== END <feature> =====`, không sửa khối khác. |
+| `core/common/IntentKeys.java` | Mỗi feature chỉ thêm hằng số của mình trong khối BEGIN/END riêng. |
 | `firestore.rules` | Mỗi người chỉ sửa khối của feature mình, nằm giữa `// ===== BEGIN <feature> =====` và `// ===== END <feature> =====`. Mặc định luôn **từ chối**. **Chỉ A deploy.** |
 | `firestore.indexes.json` | Chỉ thêm index của query mình, không đụng index khác. |
 | `res/values/strings_<feature>.xml` | Mỗi feature một file strings riêng. Không đưa chuỗi của mình vào file của người khác. |
@@ -257,7 +259,7 @@ Ký hiệu: M = Must, S = Should, C = Could. "Phạm vi" là nơi được phép
 |---|---|---|---|---|
 | T01 | A | M | gốc repo, gradle, `.gitignore`, `README.md` | — |
 | T02 | A | M | `app/google-services.json`, cấu hình Firebase trong gradle | T01 |
-| T03 | A | M | `app/`, `core/common/` | T01, T02 |
+| T03 | A | M | `app/`, `core/common/`, `res/values/strings_common.xml` (1 chuỗi), và 2 thay đổi trong `AndroidManifest.xml` (thuộc tính `android:name` của application, quyền INTERNET) | T01, T02 |
 | T04 | A | M | `core/model/` | T01 |
 | T05 | C | M | `res/values/` (colors, themes, styles, dimens), `core/ui/InsetsHelper` | T01 |
 | T06 | C | M | `core/ui/`, layout dùng chung `res/layout/view_*.xml` | T05 |
@@ -269,7 +271,7 @@ Ký hiệu: M = Must, S = Should, C = Could. "Phạm vi" là nơi được phép
 | T12 | A | M | `feature/auth/` (đăng nhập) | T03, T05, T06 |
 | T13 | A | M | `feature/auth/` (đăng ký) | T04, T11, T12 |
 | T14 | A | M | `feature/auth/` (splash, role gate) | T12 |
-| T15 | A | M | `feature/home/`, 1 dòng/route trong `Routes` | T14 |
+| T15 | A | M | `feature/home/` | T14 |
 | T16 | A | M | `feature/apartment/` (danh sách, chi tiết, thêm, sửa) | T04, T11, T14 |
 | T17 | A | M | `feature/apartment/` (duyệt cư dân) | T13, T14, T16 |
 | T18 | A | M | `feature/profile/` | T10, T14 |
