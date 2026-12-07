@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_loading">Đang tải</string>
+    <string name="common_empty">Danh sách trống</string>
+    <string name="common_error_default">Đã xảy ra lỗi. Vui lòng thử lại.</string>
+    <string name="common_retry">Thử lại</string>
+    <string name="common_confirm">Xác nhận</string>
+    <string name="common_cancel">Hủy</string>
+    <string name="common_button_default">Tiếp tục</string>
+    <string name="common_input_hint">Nhập nội dung</string>
+</resources>
