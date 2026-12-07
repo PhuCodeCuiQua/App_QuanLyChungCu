@@ -1,0 +1,14 @@
+<resources>
+    <style name="TextAppearance.QuanLyChungCu.Title" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">@dimen/text_title</item>
+    </style>
+    <style name="TextAppearance.QuanLyChungCu.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">@dimen/text_body</item>
+    </style>
+    <style name="TextAppearance.QuanLyChungCu.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textSize">@dimen/text_caption</item>
+    </style>
+    <style name="Widget.QuanLyChungCu.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/min_touch_target</item>
+    </style>
+</resources>
