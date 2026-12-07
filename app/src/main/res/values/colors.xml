@@ -2,4 +2,20 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="primary">#6750A4</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="secondary">#625B71</color>
+    <color name="on_secondary">#FFFFFF</color>
+    <color name="background">#FFFBFE</color>
+    <color name="on_background">#1C1B1F</color>
+    <color name="surface">#FFFBFE</color>
+    <color name="on_surface">#1C1B1F</color>
+    <color name="error">#B3261E</color>
+    <color name="on_error">#FFFFFF</color>
+    <color name="status_open">#1976D2</color>
+    <color name="status_in_progress">#F9A825</color>
+    <color name="status_resolved">#2E7D32</color>
+    <color name="invoice_unpaid">#EF6C00</color>
+    <color name="invoice_paid">#2E7D32</color>
+    <color name="invoice_overdue">#C62828</color>
 </resources>
