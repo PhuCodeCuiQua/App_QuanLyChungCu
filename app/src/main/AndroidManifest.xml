@@ -38,6 +38,12 @@
         <activity
             android:name=".MainActivity"
             android:exported="true" />
+        <activity
+            android:name=".feature.home.ui.AdminHomeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.home.ui.ResidentHomeActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/homeRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/space_large">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityHeading="true"
+            android:text="@string/home_admin_title"
+            android:textAppearance="@style/TextAppearance.QuanLyChungCu.Title" />
+
+        <TextView
+            android:id="@+id/tvHomeDisplayName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_small"
+            android:textAppearance="@style/TextAppearance.QuanLyChungCu.Body"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHomeApartments"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:gravity="start|center_vertical"
+            android:minHeight="@dimen/min_touch_target"
+            android:text="@string/home_apartments" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHomeResidentApproval"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_small"
+            android:gravity="start|center_vertical"
+            android:minHeight="@dimen/min_touch_target"
+            android:text="@string/home_resident_approval" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHomeAnnouncementManage"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_small"
+            android:gravity="start|center_vertical"
+            android:minHeight="@dimen/min_touch_target"
+            android:text="@string/home_announcement_manage" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHomeInvoiceAdmin"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_small"
+            android:gravity="start|center_vertical"
+            android:minHeight="@dimen/min_touch_target"
+            android:text="@string/home_invoice_admin" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHomeTicketAdmin"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_small"
+            android:gravity="start|center_vertical"
+            android:minHeight="@dimen/min_touch_target"
+            android:text="@string/home_ticket_admin" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHomeLogout"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:minHeight="@dimen/min_touch_target"
+            android:text="@string/home_logout" />
+
+    </LinearLayout>
+</ScrollView>
