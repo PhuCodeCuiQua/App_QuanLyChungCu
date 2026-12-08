@@ -2,6 +2,7 @@ package com.example.quanlychungcu.app;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.example.quanlychungcu.feature.auth.data.AuthRepository;
 
 public class AppContainer {
     /*
@@ -35,6 +36,14 @@ public class AppContainer {
     }
 
     // ===== BEGIN auth =====
+    private AuthRepository authRepository;
+
+    public synchronized AuthRepository getAuthRepository() {
+        if (authRepository == null) {
+            authRepository = new AuthRepository(auth);
+        }
+        return authRepository;
+    }
     // ===== END auth =====
 
     // ===== BEGIN apartment =====
