@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/imageDebugRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/image_debug_title"
+        android:textAppearance="@style/TextAppearance.QuanLyChungCu.Title" />
+
+    <com.example.quanlychungcu.core.image.ImageAttachmentView
+        android:id="@+id/imageAttachmentView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnUploadDebug"
+        style="@style/Widget.QuanLyChungCu.Button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:minHeight="@dimen/min_touch_target"
+        android:text="@string/image_debug_upload" />
+
+    <TextView
+        android:id="@+id/tvUploadDebugStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/image_debug_empty"
+        android:textAppearance="@style/TextAppearance.QuanLyChungCu.Body" />
+
+</LinearLayout>
