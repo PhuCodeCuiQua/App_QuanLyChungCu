@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:minHeight="@dimen/min_touch_target"
+    android:orientation="vertical"
+    android:padding="@dimen/space_medium">
+
+    <TextView
+        android:id="@+id/tvResidentApprovalName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/TextAppearance.QuanLyChungCu.Title" />
+
+    <TextView
+        android:id="@+id/tvResidentApprovalEmail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/TextAppearance.QuanLyChungCu.Body" />
+
+    <TextView
+        android:id="@+id/tvResidentApprovalApartment"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/TextAppearance.QuanLyChungCu.Body" />
+</LinearLayout>

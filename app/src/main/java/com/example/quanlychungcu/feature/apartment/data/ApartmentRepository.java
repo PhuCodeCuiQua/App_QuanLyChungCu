@@ -31,7 +31,15 @@ public class ApartmentRepository {
     }
 
     public void list(String afterId, DataCallback<List<Apartment>> callback) {
-        Query query = apartments.orderBy(FieldPath.documentId()).limit(PAGE_SIZE);
+        loadPage(apartments, afterId, callback);
+    }
+
+    public void listActive(String afterId, DataCallback<List<Apartment>> callback) {
+        loadPage(apartments.whereEqualTo("active", true), afterId, callback);
+    }
+
+    private void loadPage(Query apartmentsQuery, String afterId, DataCallback<List<Apartment>> callback) {
+        Query query = apartmentsQuery.orderBy(FieldPath.documentId()).limit(PAGE_SIZE);
         if (afterId != null) {
             query = query.startAfter(afterId);
         }
