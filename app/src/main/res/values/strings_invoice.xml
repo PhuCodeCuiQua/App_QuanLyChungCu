@@ -9,4 +9,21 @@
     <string name="invoice_error_create">Không thể tạo hóa đơn, vui lòng thử lại</string>
     <string name="invoice_error_update">Không thể cập nhật hóa đơn, vui lòng thử lại</string>
     <string name="invoice_error_load">Không thể tải hóa đơn, vui lòng thử lại</string>
+    <string name="invoice_error_apartment_not_assigned">Tài khoản chưa được gán căn hộ. Vui lòng liên hệ ban quản lý.</string>
+    <string name="invoice_resident_back">Quay lại</string>
+    <string name="invoice_resident_title">Hóa đơn của tôi</string>
+    <string name="invoice_resident_apartment">Căn hộ: %1$s</string>
+    <string name="invoice_resident_empty">Bạn chưa có hóa đơn nào</string>
+    <string name="invoice_resident_period">Kỳ %1$s</string>
+    <string name="invoice_resident_due_at">Hạn thanh toán: %1$s</string>
+    <string name="invoice_resident_electricity">Tiền điện</string>
+    <string name="invoice_resident_water">Tiền nước</string>
+    <string name="invoice_resident_service">Phí dịch vụ</string>
+    <string name="invoice_resident_parking">Phí gửi xe</string>
+    <string name="invoice_resident_amount">%1$s đ</string>
+    <string name="invoice_resident_fee_value">%1$s: %2$s</string>
+    <string name="invoice_status_paid">Đã thanh toán</string>
+    <string name="invoice_status_unpaid">Chưa thanh toán</string>
+    <string name="invoice_status_overdue">Quá hạn</string>
+    <string name="invoice_value_unavailable">Chưa có</string>
 </resources>
