@@ -60,6 +60,9 @@
         <activity
             android:name=".feature.invoice.ui.InvoiceResidentListActivity"
             android:exported="false" />
+        <activity
+            android:name=".feature.invoice.ui.InvoiceAdminListActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
