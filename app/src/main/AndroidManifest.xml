@@ -54,6 +54,9 @@
             android:name=".feature.apartment.ui.ApartmentFormActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".feature.apartment.ui.ResidentApprovalActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
