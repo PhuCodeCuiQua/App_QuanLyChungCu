@@ -1,0 +1,14 @@
+<resources>
+    <string name="auth_register_title">Đăng ký</string>
+    <string name="auth_register_display_name">Tên hiển thị</string>
+    <string name="auth_register_confirm_password">Nhập lại mật khẩu</string>
+    <string name="auth_register_back_to_login">Đã có tài khoản? Đăng nhập</string>
+    <string name="auth_register_name_invalid">Tên hiển thị phải có từ 1 đến 60 ký tự</string>
+    <string name="auth_register_password_mismatch">Mật khẩu nhập lại không khớp</string>
+    <string name="auth_register_email_exists">Email đã đăng ký</string>
+    <string name="auth_register_weak_password">Mật khẩu quá yếu</string>
+    <string name="auth_register_profile_failed">Không tạo được hồ sơ, vui lòng thử lại</string>
+    <string name="auth_register_unknown">Đăng ký thất bại, vui lòng thử lại</string>
+    <string name="auth_register_success">Đăng ký thành công. Tài khoản đang chờ ban quản lý duyệt.</string>
+    <string name="auth_register_ok">OK</string>
+</resources>

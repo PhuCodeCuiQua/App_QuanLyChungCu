@@ -25,6 +25,10 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".feature.auth.ui.RegisterActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".core.image.debug.ImageDebugActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize" />
