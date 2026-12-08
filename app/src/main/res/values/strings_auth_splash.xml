@@ -1,0 +1,6 @@
+<resources>
+    <string name="auth_splash_pending">Tài khoản đang chờ ban quản lý duyệt.</string>
+    <string name="auth_splash_locked">Tài khoản đã bị khóa. Vui lòng liên hệ ban quản lý.</string>
+    <string name="auth_splash_invalid_profile">Hồ sơ tài khoản chưa có hoặc không hợp lệ. Vui lòng liên hệ ban quản lý.</string>
+    <string name="auth_splash_load_failed">Không kiểm tra được hồ sơ. Vui lòng kiểm tra kết nối và đăng nhập lại.</string>
+</resources>

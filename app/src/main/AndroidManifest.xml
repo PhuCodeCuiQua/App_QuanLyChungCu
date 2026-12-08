@@ -25,6 +25,9 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".feature.auth.ui.SplashActivity"
+            android:exported="false" />
+        <activity
             android:name=".feature.auth.ui.RegisterActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
