@@ -1,0 +1,17 @@
+<resources>
+    <string name="home_admin_title">Quản lý chung cư</string>
+    <string name="home_apartments">Quản lý căn hộ</string>
+    <string name="home_resident_approval">Duyệt cư dân</string>
+    <string name="home_announcement_manage">Quản lý bảng tin</string>
+    <string name="home_invoice_admin">Quản lý hóa đơn</string>
+    <string name="home_ticket_admin">Xử lý phản ánh</string>
+    <string name="home_resident_title">Trang chủ cư dân</string>
+    <string name="home_my_apartment">Căn hộ của tôi</string>
+    <string name="home_announcement_list">Bảng tin</string>
+    <string name="home_invoice_resident">Hóa đơn của tôi</string>
+    <string name="home_ticket_list">Phản ánh của tôi</string>
+    <string name="home_ticket_create">Gửi phản ánh</string>
+    <string name="home_profile">Hồ sơ của tôi</string>
+    <string name="home_logout">Đăng xuất</string>
+    <string name="home_logout_message">Bạn có muốn đăng xuất khỏi ứng dụng không?</string>
+</resources>
