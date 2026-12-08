@@ -1,0 +1,7 @@
+<resources>
+    <string name="announcement_error_invalid_images">Thông báo chỉ được có tối đa 3 ảnh.</string>
+    <string name="announcement_error_load">Không thể tải danh sách thông báo.</string>
+    <string name="announcement_error_create">Không thể tạo thông báo.</string>
+    <string name="announcement_error_update">Không thể cập nhật thông báo.</string>
+    <string name="announcement_error_delete">Không thể xóa thông báo.</string>
+</resources>

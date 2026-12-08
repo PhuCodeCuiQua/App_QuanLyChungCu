@@ -89,7 +89,50 @@ service cloud.firestore {
     // ===== END apartments =====
 
     // ===== BEGIN announcements =====
-    // Chủ khối: C (T20). Chưa có luật nên mặc định từ chối.
+    // Chủ khối: C (T20).
+    function announcementIsActiveUser() {
+      return hasProfile()
+        && me().status == 'ACTIVE'
+        && me().role in ['ADMIN', 'RESIDENT'];
+    }
+    function announcementHasExactFields(d) {
+      return d.keys().hasAll(['title', 'body', 'imageUrls', 'createdBy', 'createdAt', 'updatedAt'])
+        && d.keys().hasOnly(['title', 'body', 'imageUrls', 'createdBy', 'createdAt', 'updatedAt']);
+    }
+    function announcementHasValidImageUrls(urls) {
+      return urls is list
+        && urls.size() <= 3
+        && (urls.size() < 1 || urls[0] is string)
+        && (urls.size() < 2 || urls[1] is string)
+        && (urls.size() < 3 || urls[2] is string);
+    }
+    function announcementHasValidContent(d) {
+      return d.title is string
+        && d.body is string
+        && announcementHasValidImageUrls(d.imageUrls);
+    }
+
+    match /announcements/{announcementId} {
+      allow read: if announcementIsActiveUser();
+
+      allow create: if isAdmin()
+        && announcementHasExactFields(request.resource.data)
+        && announcementHasValidContent(request.resource.data)
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && announcementHasExactFields(request.resource.data)
+        && announcementHasValidContent(request.resource.data)
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['title', 'body', 'imageUrls', 'updatedAt']);
+
+      allow delete: if isAdmin();
+    }
     // ===== END announcements =====
 
     // ===== BEGIN invoices =====
