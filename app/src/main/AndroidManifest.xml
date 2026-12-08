@@ -57,6 +57,9 @@
         <activity
             android:name=".feature.apartment.ui.ResidentApprovalActivity"
             android:exported="false" />
+        <activity
+            android:name=".feature.invoice.ui.InvoiceResidentListActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
