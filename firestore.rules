@@ -136,7 +136,59 @@ service cloud.firestore {
     // ===== END announcements =====
 
     // ===== BEGIN invoices =====
-    // Chủ khối: B (T23). Chưa có luật nên mặc định từ chối.
+    // Chủ khối: B (T23).
+    match /invoices/{invoiceId} {
+      function invoiceHasExactFields(d) {
+        return d.keys().hasAll([
+          'apartmentId', 'period', 'electricityVnd', 'waterVnd', 'serviceVnd',
+          'parkingVnd', 'totalVnd', 'dueAt', 'status', 'createdBy', 'createdAt',
+          'paidAt', 'paidBy', 'updatedAt'
+        ]) && d.keys().hasOnly([
+          'apartmentId', 'period', 'electricityVnd', 'waterVnd', 'serviceVnd',
+          'parkingVnd', 'totalVnd', 'dueAt', 'status', 'createdBy', 'createdAt',
+          'paidAt', 'paidBy', 'updatedAt'
+        ]);
+      }
+      function invoiceHasValidAmounts(d) {
+        return d.electricityVnd is int && d.electricityVnd >= 0 && d.electricityVnd <= 100000000
+          && d.waterVnd is int && d.waterVnd >= 0 && d.waterVnd <= 100000000
+          && d.serviceVnd is int && d.serviceVnd >= 0 && d.serviceVnd <= 100000000
+          && d.parkingVnd is int && d.parkingVnd >= 0 && d.parkingVnd <= 100000000
+          && d.totalVnd is int && d.totalVnd > 0
+          && d.totalVnd == d.electricityVnd + d.waterVnd + d.serviceVnd + d.parkingVnd;
+      }
+
+      allow read: if isAdmin()
+        || (isActiveResident() && resource.data.apartmentId == myApartmentId());
+
+      allow create: if isAdmin()
+        && invoiceHasExactFields(request.resource.data)
+        && request.resource.data.apartmentId is string
+        && request.resource.data.period is string
+        && request.resource.data.period.matches('[0-9]{4}-(0[1-9]|1[0-2])')
+        && invoiceId == request.resource.data.apartmentId + '_' + request.resource.data.period
+        && invoiceHasValidAmounts(request.resource.data)
+        && request.resource.data.dueAt is timestamp
+        && request.resource.data.status == 'UNPAID'
+        && request.resource.data.paidAt == null
+        && request.resource.data.paidBy == null
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && resource.data.status == 'UNPAID'
+        && request.resource.data.status == 'PAID'
+        && resource.data.paidAt == null
+        && resource.data.paidBy == null
+        && request.resource.data.paidAt == request.time
+        && request.resource.data.paidBy == request.auth.uid
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status', 'paidAt', 'paidBy', 'updatedAt']);
+
+      allow delete: if false;
+    }
     // ===== END invoices =====
 
     // ===== BEGIN tickets =====

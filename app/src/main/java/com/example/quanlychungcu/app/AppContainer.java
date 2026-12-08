@@ -3,6 +3,7 @@ package com.example.quanlychungcu.app;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.example.quanlychungcu.feature.auth.data.AuthRepository;
+import com.example.quanlychungcu.feature.invoice.data.InvoiceRepository;
 
 public class AppContainer {
     /*
@@ -56,6 +57,14 @@ public class AppContainer {
     // ===== END announcement =====
 
     // ===== BEGIN invoice =====
+    private InvoiceRepository invoiceRepository;
+
+    public synchronized InvoiceRepository getInvoiceRepository() {
+        if (invoiceRepository == null) {
+            invoiceRepository = new InvoiceRepository(firestore, auth);
+        }
+        return invoiceRepository;
+    }
     // ===== END invoice =====
 
     // ===== BEGIN ticket =====

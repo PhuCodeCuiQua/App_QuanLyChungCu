@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="invoice_error_duplicate_period">Kỳ này đã có hóa đơn</string>
+    <string name="invoice_error_already_paid">Hóa đơn đã thu</string>
+    <string name="invoice_error_not_found">Không tìm thấy hóa đơn</string>
+    <string name="invoice_error_invalid_status">Trạng thái hóa đơn không hợp lệ</string>
+    <string name="invoice_error_invalid_invoice">Thông tin hóa đơn không hợp lệ</string>
+    <string name="invoice_error_not_signed_in">Vui lòng đăng nhập lại</string>
+    <string name="invoice_error_create">Không thể tạo hóa đơn, vui lòng thử lại</string>
+    <string name="invoice_error_update">Không thể cập nhật hóa đơn, vui lòng thử lại</string>
+    <string name="invoice_error_load">Không thể tải hóa đơn, vui lòng thử lại</string>
+</resources>
