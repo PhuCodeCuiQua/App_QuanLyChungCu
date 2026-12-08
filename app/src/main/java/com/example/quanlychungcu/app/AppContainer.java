@@ -54,6 +54,15 @@ public class AppContainer {
         }
         return registerRepository;
     }
+
+    private com.example.quanlychungcu.feature.auth.data.SplashRepository splashRepository;
+
+    public synchronized com.example.quanlychungcu.feature.auth.data.SplashRepository getSplashRepository() {
+        if (splashRepository == null) {
+            splashRepository = new com.example.quanlychungcu.feature.auth.data.SplashRepository(auth, firestore);
+        }
+        return splashRepository;
+    }
     // ===== END auth =====
 
     // ===== BEGIN apartment =====

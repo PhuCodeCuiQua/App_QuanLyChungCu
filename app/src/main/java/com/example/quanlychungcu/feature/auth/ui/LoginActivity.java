@@ -36,11 +36,23 @@ public class LoginActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (openSplashForSavedSession()) {
+            return;
+        }
         initViews();
         applyInsets();
         setupViewModel();
         setupListeners();
         observeLoginState();
+    }
+
+    private boolean openSplashForSavedSession() {
+        if (!isTaskRoot() || !Intent.ACTION_MAIN.equals(getIntent().getAction())
+                || !ChungCuApp.from(this).getSessionManager().isSignedIn()) {
+            return false;
+        }
+        openNextScreen();
+        return true;
     }
 
     private void initViews() {
