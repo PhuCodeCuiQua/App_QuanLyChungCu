@@ -44,6 +44,16 @@
         <activity
             android:name=".feature.home.ui.ResidentHomeActivity"
             android:exported="false" />
+        <activity
+            android:name=".feature.apartment.ui.ApartmentListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.apartment.ui.ApartmentDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.apartment.ui.ApartmentFormActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

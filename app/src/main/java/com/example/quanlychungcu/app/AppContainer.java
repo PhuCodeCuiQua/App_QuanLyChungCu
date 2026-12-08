@@ -66,6 +66,14 @@ public class AppContainer {
     // ===== END auth =====
 
     // ===== BEGIN apartment =====
+    private com.example.quanlychungcu.feature.apartment.data.ApartmentRepository apartmentRepository;
+
+    public synchronized com.example.quanlychungcu.feature.apartment.data.ApartmentRepository getApartmentRepository() {
+        if (apartmentRepository == null) {
+            apartmentRepository = new com.example.quanlychungcu.feature.apartment.data.ApartmentRepository(firestore);
+        }
+        return apartmentRepository;
+    }
     // ===== END apartment =====
 
     // ===== BEGIN profile =====

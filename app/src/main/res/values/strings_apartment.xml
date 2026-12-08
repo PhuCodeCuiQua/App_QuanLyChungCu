@@ -1,0 +1,30 @@
+<resources>
+    <string name="apartment_list">Quản lý căn hộ</string>
+    <string name="apartment_detail">Chi tiết căn hộ</string>
+    <string name="apartment_add">Thêm căn hộ</string>
+    <string name="apartment_edit">Sửa căn hộ</string>
+    <string name="apartment_back">Quay lại</string>
+    <string name="apartment_previous">Trang trước</string>
+    <string name="apartment_next">Trang sau</string>
+    <string name="apartment_save">Lưu căn hộ</string>
+    <string name="apartment_code">Mã căn hộ</string>
+    <string name="apartment_floor">Tầng</string>
+    <string name="apartment_area">Diện tích (m²)</string>
+    <string name="apartment_capacity">Số cư dân tối đa</string>
+    <string name="apartment_active">Đang hoạt động</string>
+    <string name="apartment_inactive">Ngừng hoạt động</string>
+    <string name="apartment_row_summary">Tầng %1$d · %2$s</string>
+    <string name="apartment_detail_floor">Tầng %1$d</string>
+    <string name="apartment_detail_area">Diện tích %1$s m²</string>
+    <string name="apartment_detail_capacity">Tối đa %1$d cư dân</string>
+    <string name="apartment_empty">Không có căn hộ trên trang này.</string>
+    <string name="apartment_load_failed">Không tải được dữ liệu căn hộ. Vui lòng thử lại.</string>
+    <string name="apartment_not_found">Không tìm thấy căn hộ.</string>
+    <string name="apartment_invalid_code">Mã căn hộ không hợp lệ. Nhập từ 1 đến 20 ký tự và không dùng dấu gạch chéo.</string>
+    <string name="apartment_invalid_floor">Nhập tầng từ 0 đến 200.</string>
+    <string name="apartment_invalid_area">Nhập diện tích lớn hơn 0 và không quá 1000 m².</string>
+    <string name="apartment_invalid_capacity">Nhập số cư dân từ 1 đến 20.</string>
+    <string name="apartment_duplicate">Mã căn hộ này đã tồn tại.</string>
+    <string name="apartment_save_failed">Không lưu được căn hộ. Vui lòng thử lại.</string>
+    <string name="apartment_saved">Đã lưu căn hộ.</string>
+</resources>
