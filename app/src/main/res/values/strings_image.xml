@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_choose">Chọn ảnh</string>
+    <string name="image_remove">Xóa ảnh</string>
+    <string name="image_limit_reached">Đã đủ 3 ảnh</string>
+    <string name="image_debug_title">Kiểm tra ảnh</string>
+    <string name="image_debug_upload">Tải lên Cloudinary</string>
+    <string name="image_debug_empty">Chưa chọn ảnh</string>
+    <string name="image_debug_uploading">Đang tải ảnh %1$d/%2$d</string>
+    <string name="image_debug_success">Tải lên thành công: %1$s</string>
+    <string name="image_debug_error">Không thể tải ảnh lên</string>
+</resources>
