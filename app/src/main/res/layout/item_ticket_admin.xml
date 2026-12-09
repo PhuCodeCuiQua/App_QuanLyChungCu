@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clickable="true"
+    android:focusable="true"
+    android:minHeight="@dimen/min_touch_target"
+    android:orientation="vertical"
+    android:padding="@dimen/space_medium">
+
+    <TextView
+        android:id="@+id/tvTicketAdminTitle"
+        style="@style/TextAppearance.QuanLyChungCu.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        android:id="@+id/tvTicketAdminApartmentLabel"
+        style="@style/TextAppearance.QuanLyChungCu.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_small"
+        android:text="@string/ticket_label_apartment" />
+
+    <TextView
+        android:id="@+id/tvTicketAdminApartment"
+        style="@style/TextAppearance.QuanLyChungCu.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        android:id="@+id/tvTicketAdminCategoryLabel"
+        style="@style/TextAppearance.QuanLyChungCu.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_small"
+        android:text="@string/ticket_label_category" />
+
+    <TextView
+        android:id="@+id/tvTicketAdminCategory"
+        style="@style/TextAppearance.QuanLyChungCu.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        android:id="@+id/tvTicketAdminStatus"
+        style="@style/TextAppearance.QuanLyChungCu.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_small" />
+
+    <TextView
+        android:id="@+id/tvTicketAdminCreatedAtLabel"
+        style="@style/TextAppearance.QuanLyChungCu.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_small"
+        android:text="@string/ticket_label_created_at" />
+
+    <TextView
+        android:id="@+id/tvTicketAdminCreatedAt"
+        style="@style/TextAppearance.QuanLyChungCu.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+</LinearLayout>
