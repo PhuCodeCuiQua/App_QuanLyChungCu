@@ -17,6 +17,7 @@ public final class IntentKeys {
 
     // ===== BEGIN announcement =====
     public static final String EXTRA_ANNOUNCEMENT_ID = "com.example.quanlychungcu.extra.ANNOUNCEMENT_ID";
+    public static final String EXTRA_ANNOUNCEMENT = "com.example.quanlychungcu.extra.ANNOUNCEMENT";
     // ===== END announcement =====
 
     // ===== BEGIN invoice =====

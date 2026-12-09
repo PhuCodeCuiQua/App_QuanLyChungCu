@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/announcementAdminRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="@dimen/space_medium">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAnnouncementAdminBack"
+            style="@style/Widget.QuanLyChungCu.Button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/min_touch_target"
+            android:text="@string/announcement_button_back" />
+
+        <TextView
+            android:id="@+id/tvAnnouncementAdminScreenTitle"
+            style="@style/TextAppearance.QuanLyChungCu.Title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/announcement_admin_title" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAnnouncementAdminCreate"
+            style="@style/Widget.QuanLyChungCu.Button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/min_touch_target"
+            android:text="@string/announcement_button_create" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="@dimen/space_small">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvAnnouncementAdmin"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false" />
+
+        <include
+            layout="@layout/view_loading"
+            android:visibility="gone" />
+
+        <include
+            layout="@layout/view_empty"
+            android:visibility="gone" />
+
+        <include
+            layout="@layout/view_error"
+            android:visibility="gone" />
+    </FrameLayout>
+
+</LinearLayout>

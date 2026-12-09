@@ -76,6 +76,13 @@
         <activity
             android:name=".feature.announcement.ui.AnnouncementDetailActivity"
             android:exported="false" />
+        <activity
+            android:name=".feature.announcement.ui.AnnouncementAdminListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.announcement.ui.AnnouncementEditActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
