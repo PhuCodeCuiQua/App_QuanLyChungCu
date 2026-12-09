@@ -87,6 +87,24 @@ public class ApartmentViewModel extends ViewModel {
         repository.get(id, callbackFor(detailState));
     }
 
+    public void loadMyApartment(String uid) {
+        if (isLoading(detailState)) {
+            return;
+        }
+        detailState.setValue(UiState.loading());
+        repository.getForResident(uid, new DataCallback<Apartment>() {
+            @Override
+            public void onSuccess(Apartment apartment) {
+                detailState.setValue(apartment == null ? UiState.empty() : UiState.success(apartment));
+            }
+
+            @Override
+            public void onError(String message) {
+                detailState.setValue(UiState.error(message));
+            }
+        });
+    }
+
     public void save(String id, Apartment apartment) {
         if (isLoading(saveState)) {
             return;

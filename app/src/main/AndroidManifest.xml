@@ -67,6 +67,9 @@
             android:name=".feature.profile.ui.ProfileActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".feature.apartment.ui.MyApartmentActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
