@@ -20,6 +20,8 @@
     <string name="invoice_admin_value_unavailable">Chưa có</string>
     <string name="invoice_error_load">Không thể tải hóa đơn, vui lòng thử lại</string>
     <string name="invoice_error_apartment_not_assigned">Tài khoản chưa được gán căn hộ. Vui lòng liên hệ ban quản lý.</string>
+    <string name="invoice_previous_page">Trang trước</string>
+    <string name="invoice_next_page">Trang sau</string>
     <string name="invoice_resident_back">Quay lại</string>
     <string name="invoice_resident_title">Hóa đơn của tôi</string>
     <string name="invoice_resident_apartment">Căn hộ: %1$s</string>

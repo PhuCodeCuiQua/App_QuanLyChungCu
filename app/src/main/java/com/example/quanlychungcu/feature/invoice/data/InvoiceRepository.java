@@ -31,8 +31,8 @@ public final class InvoiceRepository {
     public static final String ERR_UPDATE = "ERR_UPDATE";
     public static final String ERR_LOAD = "ERR_LOAD";
 
-    private static final int RESIDENT_INVOICE_LIMIT = 20;
-    private static final int ADMIN_INVOICE_LIMIT = 50;
+    public static final int RESIDENT_INVOICE_PAGE_SIZE = 20;
+    public static final int ADMIN_INVOICE_PAGE_SIZE = 50;
     private static final Pattern PERIOD_PATTERN = Pattern.compile("[0-9]{4}-(0[1-9]|1[0-2])");
 
     private final FirebaseFirestore firestore;
@@ -121,20 +121,38 @@ public final class InvoiceRepository {
     }
 
     public void getResidentInvoices(String apartmentId, DataCallback<List<Invoice>> callback) {
-        firestore.collection(FirestoreCollections.INVOICES)
+        getResidentInvoices(apartmentId, null, callback);
+    }
+
+    public void getResidentInvoices(String apartmentId, String afterPeriod,
+                                    DataCallback<List<Invoice>> callback) {
+        Query query = firestore.collection(FirestoreCollections.INVOICES)
                 .whereEqualTo("apartmentId", apartmentId)
                 .orderBy("period", Query.Direction.DESCENDING)
-                .limit(RESIDENT_INVOICE_LIMIT)
+                .limit(RESIDENT_INVOICE_PAGE_SIZE);
+        if (afterPeriod != null) {
+            query = query.startAfter(afterPeriod);
+        }
+        query
                 .get()
                 .addOnSuccessListener(snapshot -> deliverInvoices(snapshot.getDocuments(), callback))
                 .addOnFailureListener(exception -> callback.onError(ERR_LOAD));
     }
 
     public void getInvoicesForPeriod(String period, DataCallback<List<Invoice>> callback) {
-        firestore.collection(FirestoreCollections.INVOICES)
+        getInvoicesForPeriod(period, null, callback);
+    }
+
+    public void getInvoicesForPeriod(String period, String afterApartmentId,
+                                     DataCallback<List<Invoice>> callback) {
+        Query query = firestore.collection(FirestoreCollections.INVOICES)
                 .whereEqualTo("period", period)
                 .orderBy("apartmentId", Query.Direction.ASCENDING)
-                .limit(ADMIN_INVOICE_LIMIT)
+                .limit(ADMIN_INVOICE_PAGE_SIZE);
+        if (afterApartmentId != null) {
+            query = query.startAfter(afterApartmentId);
+        }
+        query
                 .get()
                 .addOnSuccessListener(snapshot -> deliverInvoices(snapshot.getDocuments(), callback))
                 .addOnFailureListener(exception -> callback.onError(ERR_LOAD));

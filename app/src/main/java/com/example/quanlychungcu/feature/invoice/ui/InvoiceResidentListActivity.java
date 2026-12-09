@@ -29,6 +29,8 @@ public final class InvoiceResidentListActivity extends AppCompatActivity {
     private View loadingState;
     private View emptyState;
     private View errorState;
+    private View previousPageButton;
+    private View nextPageButton;
     private TextView apartmentLabel;
     private TextView emptyMessage;
     private TextView errorMessage;
@@ -51,6 +53,8 @@ public final class InvoiceResidentListActivity extends AppCompatActivity {
         loadingState = findViewById(R.id.invoiceResidentLoading);
         emptyState = findViewById(R.id.invoiceResidentEmpty);
         errorState = findViewById(R.id.invoiceResidentError);
+        previousPageButton = findViewById(R.id.btnInvoiceResidentPrevious);
+        nextPageButton = findViewById(R.id.btnInvoiceResidentNext);
         apartmentLabel = findViewById(R.id.tvInvoiceResidentApartment);
         emptyMessage = emptyState.findViewById(R.id.tvEmptyMessage);
         errorMessage = errorState.findViewById(R.id.tvErrorMessage);
@@ -68,6 +72,8 @@ public final class InvoiceResidentListActivity extends AppCompatActivity {
         findViewById(R.id.btnInvoiceResidentBack).setOnClickListener(view -> finish());
         MaterialButton retryButton = errorState.findViewById(R.id.btnRetry);
         retryButton.setOnClickListener(view -> loadInvoices());
+        previousPageButton.setOnClickListener(view -> viewModel.previousInvoicesPage());
+        nextPageButton.setOnClickListener(view -> viewModel.nextInvoicesPage());
     }
 
     private void setupViewModel() {
@@ -90,6 +96,8 @@ public final class InvoiceResidentListActivity extends AppCompatActivity {
 
     private void renderState(UiState<List<Invoice>> state) {
         hideAllStates();
+        previousPageButton.setVisibility(viewModel.hasPreviousPage() ? View.VISIBLE : View.GONE);
+        nextPageButton.setVisibility(View.GONE);
         switch (state.getStatus()) {
             case LOADING:
                 loadingState.setVisibility(View.VISIBLE);
@@ -101,6 +109,8 @@ public final class InvoiceResidentListActivity extends AppCompatActivity {
             case SUCCESS:
                 adapter.submitList(state.getData());
                 invoiceList.setVisibility(View.VISIBLE);
+                nextPageButton.setVisibility(viewModel.hasNextPage(state.getData())
+                        ? View.VISIBLE : View.GONE);
                 break;
             case ERROR:
                 showError(state.getMessage());
