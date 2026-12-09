@@ -86,6 +86,12 @@
         <activity
             android:name=".feature.ticket.ui.TicketCreateActivity"
             android:exported="false" />
+        <activity
+            android:name=".feature.ticket.ui.TicketListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.ticket.ui.TicketDetailActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
