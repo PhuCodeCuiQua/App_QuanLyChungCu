@@ -1,0 +1,66 @@
+{
+  "apartments": [
+    { "id": "A-101", "code": "A-101", "floor": 1, "areaM2": 65, "maxResidents": 4, "active": true },
+    { "id": "A-102", "code": "A-102", "floor": 1, "areaM2": 70, "maxResidents": 4, "active": true },
+    { "id": "A-103", "code": "A-103", "floor": 1, "areaM2": 82, "maxResidents": 5, "active": true },
+    { "id": "A-201", "code": "A-201", "floor": 2, "areaM2": 68, "maxResidents": 4, "active": true },
+    { "id": "A-202", "code": "A-202", "floor": 2, "areaM2": 75, "maxResidents": 5, "active": true },
+    { "id": "A-203", "code": "A-203", "floor": 2, "areaM2": 90, "maxResidents": 6, "active": true },
+    { "id": "A-301", "code": "A-301", "floor": 3, "areaM2": 72, "maxResidents": 4, "active": true },
+    { "id": "A-302", "code": "A-302", "floor": 3, "areaM2": 78, "maxResidents": 5, "active": true },
+    { "id": "A-303", "code": "A-303", "floor": 3, "areaM2": 95, "maxResidents": 6, "active": true },
+    { "id": "A-401", "code": "A-401", "floor": 4, "areaM2": 88, "maxResidents": 5, "active": true }
+  ],
+  "users": [
+    { "uidKey": "ADMIN_DEMO_UID", "displayName": "Ban quản lý", "email": "admin.demo@example.com", "role": "ADMIN", "status": "ACTIVE", "apartmentId": null, "avatarUrl": null },
+    { "uidKey": "RESIDENT_01_UID", "displayName": "Nguyen Van An", "email": "resident01@example.com", "role": "RESIDENT", "status": "ACTIVE", "apartmentId": "A-101", "avatarUrl": null },
+    { "uidKey": "RESIDENT_02_UID", "displayName": "Tran Thi Bich", "email": "resident02@example.com", "role": "RESIDENT", "status": "ACTIVE", "apartmentId": "A-102", "avatarUrl": null },
+    { "uidKey": "RESIDENT_03_UID", "displayName": "Le Minh Chau", "email": "resident03@example.com", "role": "RESIDENT", "status": "ACTIVE", "apartmentId": "A-201", "avatarUrl": null },
+    { "uidKey": "RESIDENT_04_UID", "displayName": "Pham Duc Dat", "email": "resident04@example.com", "role": "RESIDENT", "status": "ACTIVE", "apartmentId": "A-301", "avatarUrl": null },
+    { "uidKey": "RESIDENT_05_UID", "displayName": "Hoang Thu Ha", "email": "resident05@example.com", "role": "RESIDENT", "status": "ACTIVE", "apartmentId": "A-401", "avatarUrl": null },
+    { "uidKey": "RESIDENT_06_UID", "displayName": "Vo Gia Bao", "email": "resident06@example.com", "role": "RESIDENT", "status": "ACTIVE", "apartmentId": "A-303", "avatarUrl": null }
+  ],
+  "invoices": [
+    { "id": "A-101_2026-10", "apartmentId": "A-101", "period": "2026-10", "electricityVnd": 500000, "waterVnd": 150000, "serviceVnd": 250000, "parkingVnd": 100000, "totalVnd": 1000000, "dueAt": "2026-10-25", "status": "PAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": "2026-10-20", "paidByUidKey": "ADMIN_DEMO_UID" },
+    { "id": "A-102_2026-10", "apartmentId": "A-102", "period": "2026-10", "electricityVnd": 480000, "waterVnd": 140000, "serviceVnd": 250000, "parkingVnd": 100000, "totalVnd": 970000, "dueAt": "2026-10-25", "status": "PAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": "2026-10-21", "paidByUidKey": "ADMIN_DEMO_UID" },
+    { "id": "A-103_2026-10", "apartmentId": "A-103", "period": "2026-10", "electricityVnd": 620000, "waterVnd": 170000, "serviceVnd": 300000, "parkingVnd": 100000, "totalVnd": 1190000, "dueAt": "2026-10-25", "status": "UNPAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": null, "paidBy": null },
+    { "id": "A-201_2026-10", "apartmentId": "A-201", "period": "2026-10", "electricityVnd": 510000, "waterVnd": 155000, "serviceVnd": 250000, "parkingVnd": 100000, "totalVnd": 1015000, "dueAt": "2026-10-25", "status": "UNPAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": null, "paidBy": null },
+    { "id": "A-202_2026-10", "apartmentId": "A-202", "period": "2026-10", "electricityVnd": 540000, "waterVnd": 160000, "serviceVnd": 280000, "parkingVnd": 100000, "totalVnd": 1080000, "dueAt": "2026-10-25", "status": "PAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": "2026-10-22", "paidByUidKey": "ADMIN_DEMO_UID" },
+    { "id": "A-203_2026-10", "apartmentId": "A-203", "period": "2026-10", "electricityVnd": 660000, "waterVnd": 180000, "serviceVnd": 300000, "parkingVnd": 100000, "totalVnd": 1240000, "dueAt": "2026-10-25", "status": "UNPAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": null, "paidBy": null },
+    { "id": "A-301_2026-10", "apartmentId": "A-301", "period": "2026-10", "electricityVnd": 530000, "waterVnd": 160000, "serviceVnd": 250000, "parkingVnd": 100000, "totalVnd": 1040000, "dueAt": "2026-10-25", "status": "PAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": "2026-10-23", "paidByUidKey": "ADMIN_DEMO_UID" },
+    { "id": "A-302_2026-10", "apartmentId": "A-302", "period": "2026-10", "electricityVnd": 560000, "waterVnd": 165000, "serviceVnd": 280000, "parkingVnd": 100000, "totalVnd": 1105000, "dueAt": "2026-10-25", "status": "UNPAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": null, "paidBy": null },
+    { "id": "A-303_2026-10", "apartmentId": "A-303", "period": "2026-10", "electricityVnd": 700000, "waterVnd": 190000, "serviceVnd": 320000, "parkingVnd": 100000, "totalVnd": 1310000, "dueAt": "2026-10-25", "status": "PAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": "2026-10-24", "paidByUidKey": "ADMIN_DEMO_UID" },
+    { "id": "A-401_2026-10", "apartmentId": "A-401", "period": "2026-10", "electricityVnd": 640000, "waterVnd": 175000, "serviceVnd": 300000, "parkingVnd": 100000, "totalVnd": 1215000, "dueAt": "2026-10-25", "status": "UNPAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": null, "paidBy": null },
+    { "id": "A-101_2026-11", "apartmentId": "A-101", "period": "2026-11", "electricityVnd": 510000, "waterVnd": 152000, "serviceVnd": 250000, "parkingVnd": 100000, "totalVnd": 1012000, "dueAt": "2026-11-25", "status": "PAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": "2026-11-20", "paidByUidKey": "ADMIN_DEMO_UID" },
+    { "id": "A-102_2026-11", "apartmentId": "A-102", "period": "2026-11", "electricityVnd": 490000, "waterVnd": 145000, "serviceVnd": 250000, "parkingVnd": 100000, "totalVnd": 985000, "dueAt": "2026-11-25", "status": "UNPAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": null, "paidBy": null },
+    { "id": "A-103_2026-11", "apartmentId": "A-103", "period": "2026-11", "electricityVnd": 630000, "waterVnd": 172000, "serviceVnd": 300000, "parkingVnd": 100000, "totalVnd": 1202000, "dueAt": "2026-11-25", "status": "UNPAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": null, "paidBy": null },
+    { "id": "A-201_2026-11", "apartmentId": "A-201", "period": "2026-11", "electricityVnd": 520000, "waterVnd": 158000, "serviceVnd": 250000, "parkingVnd": 100000, "totalVnd": 1028000, "dueAt": "2026-11-25", "status": "PAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": "2026-11-21", "paidByUidKey": "ADMIN_DEMO_UID" },
+    { "id": "A-202_2026-11", "apartmentId": "A-202", "period": "2026-11", "electricityVnd": 550000, "waterVnd": 162000, "serviceVnd": 280000, "parkingVnd": 100000, "totalVnd": 1092000, "dueAt": "2026-11-25", "status": "UNPAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": null, "paidBy": null },
+    { "id": "A-203_2026-11", "apartmentId": "A-203", "period": "2026-11", "electricityVnd": 670000, "waterVnd": 182000, "serviceVnd": 300000, "parkingVnd": 100000, "totalVnd": 1252000, "dueAt": "2026-11-25", "status": "UNPAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": null, "paidBy": null },
+    { "id": "A-301_2026-11", "apartmentId": "A-301", "period": "2026-11", "electricityVnd": 540000, "waterVnd": 162000, "serviceVnd": 250000, "parkingVnd": 100000, "totalVnd": 1052000, "dueAt": "2026-11-25", "status": "PAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": "2026-11-22", "paidByUidKey": "ADMIN_DEMO_UID" },
+    { "id": "A-302_2026-11", "apartmentId": "A-302", "period": "2026-11", "electricityVnd": 570000, "waterVnd": 168000, "serviceVnd": 280000, "parkingVnd": 100000, "totalVnd": 1118000, "dueAt": "2026-11-25", "status": "UNPAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": null, "paidBy": null },
+    { "id": "A-303_2026-11", "apartmentId": "A-303", "period": "2026-11", "electricityVnd": 710000, "waterVnd": 192000, "serviceVnd": 320000, "parkingVnd": 100000, "totalVnd": 1322000, "dueAt": "2026-11-25", "status": "PAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": "2026-11-23", "paidByUidKey": "ADMIN_DEMO_UID" },
+    { "id": "A-401_2026-11", "apartmentId": "A-401", "period": "2026-11", "electricityVnd": 650000, "waterVnd": 178000, "serviceVnd": 300000, "parkingVnd": 100000, "totalVnd": 1228000, "dueAt": "2026-11-25", "status": "UNPAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": null, "paidBy": null },
+    { "id": "A-101_2026-12", "apartmentId": "A-101", "period": "2026-12", "electricityVnd": 520000, "waterVnd": 154000, "serviceVnd": 250000, "parkingVnd": 100000, "totalVnd": 1024000, "dueAt": "2026-12-25", "status": "UNPAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": null, "paidBy": null },
+    { "id": "A-102_2026-12", "apartmentId": "A-102", "period": "2026-12", "electricityVnd": 500000, "waterVnd": 148000, "serviceVnd": 250000, "parkingVnd": 100000, "totalVnd": 998000, "dueAt": "2026-12-25", "status": "UNPAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": null, "paidBy": null },
+    { "id": "A-103_2026-12", "apartmentId": "A-103", "period": "2026-12", "electricityVnd": 640000, "waterVnd": 174000, "serviceVnd": 300000, "parkingVnd": 100000, "totalVnd": 1214000, "dueAt": "2026-12-25", "status": "UNPAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": null, "paidBy": null },
+    { "id": "A-201_2026-12", "apartmentId": "A-201", "period": "2026-12", "electricityVnd": 530000, "waterVnd": 160000, "serviceVnd": 250000, "parkingVnd": 100000, "totalVnd": 1040000, "dueAt": "2026-12-25", "status": "UNPAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": null, "paidBy": null },
+    { "id": "A-202_2026-12", "apartmentId": "A-202", "period": "2026-12", "electricityVnd": 560000, "waterVnd": 164000, "serviceVnd": 280000, "parkingVnd": 100000, "totalVnd": 1104000, "dueAt": "2026-12-25", "status": "UNPAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": null, "paidBy": null },
+    { "id": "A-203_2026-12", "apartmentId": "A-203", "period": "2026-12", "electricityVnd": 680000, "waterVnd": 184000, "serviceVnd": 300000, "parkingVnd": 100000, "totalVnd": 1264000, "dueAt": "2026-12-25", "status": "UNPAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": null, "paidBy": null },
+    { "id": "A-301_2026-12", "apartmentId": "A-301", "period": "2026-12", "electricityVnd": 550000, "waterVnd": 164000, "serviceVnd": 250000, "parkingVnd": 100000, "totalVnd": 1064000, "dueAt": "2026-12-25", "status": "UNPAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": null, "paidBy": null },
+    { "id": "A-302_2026-12", "apartmentId": "A-302", "period": "2026-12", "electricityVnd": 580000, "waterVnd": 170000, "serviceVnd": 280000, "parkingVnd": 100000, "totalVnd": 1130000, "dueAt": "2026-12-25", "status": "UNPAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": null, "paidBy": null },
+    { "id": "A-303_2026-12", "apartmentId": "A-303", "period": "2026-12", "electricityVnd": 720000, "waterVnd": 194000, "serviceVnd": 320000, "parkingVnd": 100000, "totalVnd": 1334000, "dueAt": "2026-12-25", "status": "UNPAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": null, "paidBy": null },
+    { "id": "A-401_2026-12", "apartmentId": "A-401", "period": "2026-12", "electricityVnd": 660000, "waterVnd": 180000, "serviceVnd": 300000, "parkingVnd": 100000, "totalVnd": 1240000, "dueAt": "2026-12-25", "status": "UNPAID", "createdByUidKey": "ADMIN_DEMO_UID", "paidAt": null, "paidBy": null }
+  ],
+  "announcements": [
+    { "id": "announcement-demo-01", "title": "Thông báo bảo trì thang máy", "body": "Hệ thống thang máy sẽ bảo trì từ 14:00 đến 16:00 ngày demo.", "imageUrls": [], "createdByUidKey": "ADMIN_DEMO_UID" },
+    { "id": "announcement-demo-02", "title": "Lịch thu gom rác", "body": "Ban quản lý nhắc cư dân phân loại rác tại khu vực quy định.", "imageUrls": [], "createdByUidKey": "ADMIN_DEMO_UID" },
+    { "id": "announcement-demo-03", "title": "Thông báo họp cư dân", "body": "Cuộc họp cư dân sẽ diễn ra vào Chủ nhật tại phòng sinh hoạt chung.", "imageUrls": [], "createdByUidKey": "ADMIN_DEMO_UID" }
+  ],
+  "tickets": [
+    { "id": "ticket-demo-01", "apartmentId": "A-101", "createdByUidKey": "RESIDENT_01_UID", "title": "Thang máy kẹt tầng 1", "description": "Cửa thang máy tầng 1 mở chậm.", "category": "ELEVATOR", "imageUrls": [], "status": "OPEN", "resolution": null },
+    { "id": "ticket-demo-02", "apartmentId": "A-102", "createdByUidKey": "RESIDENT_02_UID", "title": "Rò rỉ nước", "description": "Có rò rỉ tại đường ống khu vực ngoài căn hộ.", "category": "WATER", "imageUrls": [], "status": "IN_PROGRESS", "resolution": null },
+    { "id": "ticket-demo-03", "apartmentId": "A-201", "createdByUidKey": "RESIDENT_03_UID", "title": "Đèn hành lang tối", "description": "Đèn hành lang tầng 2 phía phía thang máy bị hỏng.", "category": "ELECTRIC", "imageUrls": [], "status": "RESOLVED", "resolution": "Đã thay đèn và kiểm tra hoạt động bình thường." },
+    { "id": "ticket-demo-04", "apartmentId": "A-301", "createdByUidKey": "RESIDENT_04_UID", "title": "Xe đỗ sai vị trí", "description": "Một xe đỗ sai ô quy định tại tầng hầm.", "category": "SECURITY", "imageUrls": [], "status": "OPEN", "resolution": null }
+  ]
+}
