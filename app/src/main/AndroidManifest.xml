@@ -64,6 +64,9 @@
             android:name=".feature.invoice.ui.InvoiceAdminListActivity"
             android:exported="false" />
         <activity
+            android:name=".feature.invoice.ui.DashboardActivity"
+            android:exported="false" />
+        <activity
             android:name=".feature.profile.ui.ProfileActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

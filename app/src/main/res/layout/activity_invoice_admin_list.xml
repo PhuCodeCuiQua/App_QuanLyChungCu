@@ -59,14 +59,30 @@
             android:text="@string/invoice_admin_search" />
     </LinearLayout>
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnInvoiceAdminCreate"
-        style="@style/Widget.QuanLyChungCu.Button"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/space_medium"
         android:layout_marginTop="@dimen/space_small"
-        android:text="@string/invoice_admin_create" />
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnInvoiceAdminCreate"
+            style="@style/Widget.QuanLyChungCu.Button"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/invoice_admin_create" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnInvoiceAdminDashboard"
+            style="@style/Widget.QuanLyChungCu.Button"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_small"
+            android:layout_weight="1"
+            android:text="@string/dashboard_title" />
+    </LinearLayout>
 
     <FrameLayout
         android:layout_width="match_parent"
