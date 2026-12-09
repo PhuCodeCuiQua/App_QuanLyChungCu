@@ -83,6 +83,9 @@
             android:name=".feature.announcement.ui.AnnouncementEditActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".feature.ticket.ui.TicketCreateActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

@@ -1,5 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="ticket_create_title">Tạo phản ánh</string>
+    <string name="ticket_button_back">Quay lại</string>
+    <string name="ticket_label_title">Tiêu đề</string>
+    <string name="ticket_hint_title">Nhập tiêu đề phản ánh</string>
+    <string name="ticket_error_title_required">Vui lòng nhập tiêu đề.</string>
+    <string name="ticket_label_description">Mô tả</string>
+    <string name="ticket_hint_description">Mô tả chi tiết sự việc</string>
+    <string name="ticket_error_description_required">Vui lòng nhập mô tả.</string>
+    <string name="ticket_label_category">Danh mục</string>
+    <string name="ticket_hint_category">Chọn danh mục phản ánh</string>
+    <string name="ticket_error_category_required">Vui lòng chọn danh mục.</string>
+    <string name="ticket_category_electric">Điện</string>
+    <string name="ticket_category_water">Nước</string>
+    <string name="ticket_category_elevator">Thang máy</string>
+    <string name="ticket_category_security">An ninh</string>
+    <string name="ticket_category_cleaning">Vệ sinh</string>
+    <string name="ticket_category_other">Khác</string>
+    <string name="ticket_label_images">Ảnh đính kèm</string>
+    <string name="ticket_hint_images">Có thể chọn tối đa 3 ảnh.</string>
+    <string name="ticket_button_submit">Gửi phản ánh</string>
+    <string name="ticket_error_image_limit">Chỉ được đính kèm tối đa 3 ảnh.</string>
+    <string name="ticket_submitting">Đang gửi...</string>
+    <string name="ticket_create_success">Gửi phản ánh thành công.</string>
+    <string name="ticket_error_upload_image">Không thể tải ảnh lên. Vui lòng thử lại.</string>
+    <string name="ticket_error_unassigned_apartment">Tài khoản chưa được gán căn hộ.</string>
     <string name="ticket_error_invalid_id">Mã phản ánh không hợp lệ.</string>
     <string name="ticket_error_invalid_ticket">Thông tin phản ánh không hợp lệ.</string>
     <string name="ticket_error_invalid_images">Phản ánh chỉ được có tối đa 3 ảnh.</string>
