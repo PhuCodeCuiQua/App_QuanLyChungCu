@@ -121,5 +121,13 @@ public class AppContainer {
     // ===== END invoice =====
 
     // ===== BEGIN ticket =====
+    private com.example.quanlychungcu.feature.ticket.data.TicketRepository ticketRepository;
+
+    public synchronized com.example.quanlychungcu.feature.ticket.data.TicketRepository getTicketRepository() {
+        if (ticketRepository == null) {
+            ticketRepository = new com.example.quanlychungcu.feature.ticket.data.TicketRepository(firestore);
+        }
+        return ticketRepository;
+    }
     // ===== END ticket =====
 }
