@@ -192,7 +192,64 @@ service cloud.firestore {
     // ===== END invoices =====
 
     // ===== BEGIN tickets =====
-    // Chủ khối: C (T27). Chưa có luật nên mặc định từ chối.
+    // Chủ khối: C (T27).
+    match /tickets/{ticketId} {
+      function ticketHasExactFields(d) {
+        return d.keys().hasAll([
+          'apartmentId', 'createdBy', 'title', 'description', 'category',
+          'imageUrls', 'status', 'resolution', 'createdAt', 'updatedAt'
+        ]) && d.keys().hasOnly([
+          'apartmentId', 'createdBy', 'title', 'description', 'category',
+          'imageUrls', 'status', 'resolution', 'createdAt', 'updatedAt'
+        ]);
+      }
+      function ticketHasValidCategory(category) {
+        return category in [
+          'ELECTRIC', 'WATER', 'ELEVATOR', 'SECURITY', 'CLEANING', 'OTHER'
+        ];
+      }
+      function ticketHasValidImageUrls(urls) {
+        return urls is list
+          && urls.size() <= 3
+          && (urls.size() < 1 || urls[0] is string)
+          && (urls.size() < 2 || urls[1] is string)
+          && (urls.size() < 3 || urls[2] is string);
+      }
+
+      allow read: if isAdmin()
+        || (isActiveResident() && resource.data.createdBy == request.auth.uid);
+
+      allow create: if isActiveResident()
+        && ticketHasExactFields(request.resource.data)
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.apartmentId != null
+        && request.resource.data.apartmentId == myApartmentId()
+        && request.resource.data.title is string
+        && request.resource.data.description is string
+        && ticketHasValidCategory(request.resource.data.category)
+        && ticketHasValidImageUrls(request.resource.data.imageUrls)
+        && request.resource.data.status == 'OPEN'
+        && request.resource.data.resolution == null
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status', 'resolution', 'updatedAt'])
+        && request.resource.data.updatedAt == request.time
+        && ((resource.data.status == 'OPEN'
+                && request.resource.data.status == 'IN_PROGRESS')
+            || (resource.data.status == 'IN_PROGRESS'
+                && request.resource.data.status == 'RESOLVED'))
+        && (request.resource.data.status != 'RESOLVED'
+            || (request.resource.data.resolution is string
+                && request.resource.data.resolution.size() > 0))
+        && (request.resource.data.status == 'RESOLVED'
+            || request.resource.data.resolution == null
+            || request.resource.data.resolution is string);
+
+      allow delete: if false;
+    }
     // ===== END tickets =====
 
     // ===== BEGIN default =====

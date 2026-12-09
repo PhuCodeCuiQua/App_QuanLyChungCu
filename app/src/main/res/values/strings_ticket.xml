@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ticket_error_invalid_id">Mã phản ánh không hợp lệ.</string>
+    <string name="ticket_error_invalid_ticket">Thông tin phản ánh không hợp lệ.</string>
+    <string name="ticket_error_invalid_images">Phản ánh chỉ được có tối đa 3 ảnh.</string>
+    <string name="ticket_error_invalid_category">Danh mục phản ánh không hợp lệ.</string>
+    <string name="ticket_error_invalid_apartment">Vui lòng cung cấp căn hộ hợp lệ.</string>
+    <string name="ticket_error_invalid_creator">Không xác định được người tạo phản ánh.</string>
+    <string name="ticket_error_invalid_resolution">Vui lòng nhập nội dung xử lý trước khi hoàn tất phản ánh.</string>
+    <string name="ticket_error_create">Không thể gửi phản ánh, vui lòng thử lại.</string>
+    <string name="ticket_error_load">Không thể tải danh sách phản ánh, vui lòng thử lại.</string>
+    <string name="ticket_error_update">Không thể cập nhật phản ánh, vui lòng thử lại.</string>
+</resources>
