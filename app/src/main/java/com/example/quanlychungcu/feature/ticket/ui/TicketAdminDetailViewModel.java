@@ -9,8 +9,8 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.quanlychungcu.core.common.DataCallback;
 import com.example.quanlychungcu.core.common.UiState;
 import com.example.quanlychungcu.core.model.Ticket;
-import com.example.quanlychungcu.core.model.TicketStatus;
 import com.example.quanlychungcu.feature.ticket.data.TicketRepository;
+import com.example.quanlychungcu.feature.ticket.model.TicketStatusTransition;
 
 public final class TicketAdminDetailViewModel extends ViewModel {
     private final TicketRepository repository;
@@ -37,17 +37,17 @@ public final class TicketAdminDetailViewModel extends ViewModel {
             return;
         }
 
-        String nextStatus;
+        String currentStatus = ticket.getStatus();
+        String nextStatus = TicketStatusTransition.nextStatus(currentStatus);
+        if (nextStatus == null) {
+            return;
+        }
+
         String nextResolution = ticket.getResolution();
-        if (TicketStatus.OPEN.equals(ticket.getStatus())) {
-            nextStatus = TicketStatus.IN_PROGRESS;
-        } else if (TicketStatus.IN_PROGRESS.equals(ticket.getStatus())) {
-            if (resolution == null || resolution.trim().isEmpty()) {
-                return;
-            }
-            nextStatus = TicketStatus.RESOLVED;
-            nextResolution = resolution.trim();
-        } else {
+        if (TicketStatusTransition.isResolutionRequired(nextStatus)) {
+            nextResolution = resolution == null ? null : resolution.trim();
+        }
+        if (!TicketStatusTransition.isValidUpdate(currentStatus, nextStatus, nextResolution)) {
             return;
         }
 
