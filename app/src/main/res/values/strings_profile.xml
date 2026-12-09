@@ -1,0 +1,18 @@
+<resources>
+    <string name="profile_title">Hồ sơ của tôi</string>
+    <string name="profile_back">Quay lại</string>
+    <string name="profile_avatar">Ảnh đại diện</string>
+    <string name="profile_change_avatar">Đổi ảnh đại diện</string>
+    <string name="profile_email">Email %1$s</string>
+    <string name="profile_apartment">Căn hộ %1$s</string>
+    <string name="profile_no_apartment">Chưa gán căn hộ</string>
+    <string name="profile_display_name">Tên hiển thị</string>
+    <string name="profile_save_name">Lưu tên</string>
+    <string name="profile_one_avatar">Vui lòng chỉ chọn một ảnh đại diện.</string>
+    <string name="profile_name_invalid">Nhập tên hiển thị từ 1 đến 60 ký tự.</string>
+    <string name="profile_name_saved">Đã cập nhật tên hiển thị.</string>
+    <string name="profile_avatar_saved">Đã cập nhật ảnh đại diện.</string>
+    <string name="profile_avatar_failed">Không thể tải ảnh đại diện lên. Vui lòng chọn ảnh và thử lại.</string>
+    <string name="profile_load_failed">Không tải được hồ sơ. Vui lòng thử lại.</string>
+    <string name="profile_save_failed">Không lưu được hồ sơ. Vui lòng thử lại.</string>
+</resources>
