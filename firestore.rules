@@ -58,6 +58,7 @@ service cloud.firestore {
       // Admin duyệt, khóa cư dân và gán căn hộ (không tự sửa chính mình).
       allow update: if isAdmin()
         && request.auth.uid != uid
+        && resource.data.role == 'RESIDENT'
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'apartmentId'])
         && request.resource.data.status in ['PENDING', 'ACTIVE', 'LOCKED']
         && (request.resource.data.status != 'ACTIVE'
