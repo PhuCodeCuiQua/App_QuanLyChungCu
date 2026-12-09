@@ -13,6 +13,7 @@ import com.example.quanlychungcu.core.model.Invoice;
 import com.example.quanlychungcu.feature.apartment.data.ApartmentRepository;
 import com.example.quanlychungcu.feature.invoice.data.InvoiceRepository;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 
@@ -26,6 +27,9 @@ public final class InvoiceAdminViewModel extends ViewModel {
     private final MutableLiveData<UiState<List<Invoice>>> invoicesState = new MutableLiveData<>();
     private final MutableLiveData<UiState<List<Apartment>>> apartmentsState = new MutableLiveData<>();
     private final MutableLiveData<UiState<String>> actionState = new MutableLiveData<>();
+    private final List<String> pageCursors = new ArrayList<>();
+    private String selectedPeriod;
+    private int invoiceRequestGeneration;
 
     public InvoiceAdminViewModel(InvoiceRepository invoiceRepository,
                                  ApartmentRepository apartmentRepository) {
@@ -43,6 +47,14 @@ public final class InvoiceAdminViewModel extends ViewModel {
 
     public LiveData<UiState<String>> getActionState() {
         return actionState;
+    }
+
+    public boolean hasPreviousPage() {
+        return !pageCursors.isEmpty();
+    }
+
+    public boolean hasNextPage(List<Invoice> invoices) {
+        return invoices != null && invoices.size() == InvoiceRepository.ADMIN_INVOICE_PAGE_SIZE;
     }
 
     public void loadApartments() {
@@ -68,18 +80,46 @@ public final class InvoiceAdminViewModel extends ViewModel {
 
     public void loadInvoices(String period) {
         if (period == null || !PERIOD_PATTERN.matcher(period).matches()) {
+            invoiceRequestGeneration++;
+            pageCursors.clear();
             invoicesState.setValue(UiState.error(ERR_INVALID_PERIOD));
             return;
         }
-        UiState<List<Invoice>> currentState = invoicesState.getValue();
-        if (currentState != null && currentState.getStatus() == UiState.Status.LOADING) {
+        selectedPeriod = period;
+        pageCursors.clear();
+        loadInvoicePage(null);
+    }
+
+    public void nextInvoicesPage() {
+        UiState<List<Invoice>> current = invoicesState.getValue();
+        if (current == null || current.getStatus() != UiState.Status.SUCCESS
+                || !hasNextPage(current.getData()) || isInvoicesLoading()) {
             return;
         }
+        String afterApartmentId = current.getData().get(current.getData().size() - 1).getApartmentId();
+        pageCursors.add(afterApartmentId);
+        loadInvoicePage(afterApartmentId);
+    }
 
+    public void previousInvoicesPage() {
+        if (!hasPreviousPage() || isInvoicesLoading()) {
+            return;
+        }
+        pageCursors.remove(pageCursors.size() - 1);
+        String afterApartmentId = pageCursors.isEmpty() ? null : pageCursors.get(pageCursors.size() - 1);
+        loadInvoicePage(afterApartmentId);
+    }
+
+    private void loadInvoicePage(String afterApartmentId) {
+        int generation = ++invoiceRequestGeneration;
         invoicesState.setValue(UiState.loading());
-        invoiceRepository.getInvoicesForPeriod(period, new DataCallback<List<Invoice>>() {
+        invoiceRepository.getInvoicesForPeriod(selectedPeriod, afterApartmentId,
+                new DataCallback<List<Invoice>>() {
             @Override
             public void onSuccess(List<Invoice> invoices) {
+                if (generation != invoiceRequestGeneration) {
+                    return;
+                }
                 invoicesState.setValue(invoices.isEmpty()
                         ? UiState.empty()
                         : UiState.success(invoices));
@@ -87,9 +127,16 @@ public final class InvoiceAdminViewModel extends ViewModel {
 
             @Override
             public void onError(String errorCode) {
-                invoicesState.setValue(UiState.error(errorCode));
+                if (generation == invoiceRequestGeneration) {
+                    invoicesState.setValue(UiState.error(errorCode));
+                }
             }
         });
+    }
+
+    private boolean isInvoicesLoading() {
+        UiState<List<Invoice>> current = invoicesState.getValue();
+        return current != null && current.getStatus() == UiState.Status.LOADING;
     }
 
     public void createInvoice(Invoice invoice) {

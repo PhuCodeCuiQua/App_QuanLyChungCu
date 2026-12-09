@@ -46,6 +46,8 @@ public final class InvoiceAdminListActivity extends AppCompatActivity {
     private View loadingState;
     private View emptyState;
     private View errorState;
+    private View previousPageButton;
+    private View nextPageButton;
     private RecyclerView invoiceList;
     private TextView errorMessage;
     private AlertDialogHolder createDialogHolder;
@@ -77,6 +79,8 @@ public final class InvoiceAdminListActivity extends AppCompatActivity {
         loadingState = findViewById(R.id.invoiceAdminLoading);
         emptyState = findViewById(R.id.invoiceAdminEmpty);
         errorState = findViewById(R.id.invoiceAdminError);
+        previousPageButton = findViewById(R.id.btnInvoiceAdminPrevious);
+        nextPageButton = findViewById(R.id.btnInvoiceAdminNext);
         invoiceList = findViewById(R.id.rvInvoiceAdmin);
         errorMessage = errorState.findViewById(R.id.tvErrorMessage);
         selectedPeriod = currentPeriod();
@@ -95,6 +99,8 @@ public final class InvoiceAdminListActivity extends AppCompatActivity {
         findViewById(R.id.btnInvoiceAdminCreate).setOnClickListener(view -> showCreateDialog());
         findViewById(R.id.btnInvoiceAdminDashboard).setOnClickListener(view ->
                 Routes.open(this, Routes.DASHBOARD));
+        previousPageButton.setOnClickListener(view -> viewModel.previousInvoicesPage());
+        nextPageButton.setOnClickListener(view -> viewModel.nextInvoicesPage());
         findViewById(R.id.btnRetry).setOnClickListener(view -> loadSelectedPeriod());
     }
 
@@ -122,6 +128,8 @@ public final class InvoiceAdminListActivity extends AppCompatActivity {
 
     private void renderInvoices(UiState<List<Invoice>> state) {
         hideListStates();
+        previousPageButton.setVisibility(viewModel.hasPreviousPage() ? View.VISIBLE : View.GONE);
+        nextPageButton.setVisibility(View.GONE);
         switch (state.getStatus()) {
             case LOADING:
                 loadingState.setVisibility(View.VISIBLE);
@@ -134,6 +142,8 @@ public final class InvoiceAdminListActivity extends AppCompatActivity {
             case SUCCESS:
                 adapter.submitList(state.getData());
                 invoiceList.setVisibility(View.VISIBLE);
+                nextPageButton.setVisibility(viewModel.hasNextPage(state.getData())
+                        ? View.VISIBLE : View.GONE);
                 break;
             case ERROR:
                 errorMessage.setText(InvoiceAdminViewModel.ERR_INVALID_PERIOD.equals(state.getMessage())
