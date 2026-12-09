@@ -1,5 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="ticket_admin_list_title">Quản lý phản ánh</string>
+    <string name="ticket_admin_detail_title">Chi tiết phản ánh</string>
+    <string name="ticket_label_apartment">Căn hộ</string>
+    <string name="ticket_hint_resolution">Nhập kết quả xử lý</string>
+    <string name="ticket_button_accept">Tiếp nhận</string>
+    <string name="ticket_button_resolve">Hoàn tất</string>
+    <string name="ticket_admin_updating">Đang xử lý...</string>
+    <string name="ticket_confirm_accept_title">Xác nhận tiếp nhận</string>
+    <string name="ticket_confirm_accept_message">Bạn có chắc muốn tiếp nhận phản ánh này?</string>
+    <string name="ticket_confirm_resolve_title">Xác nhận hoàn tất</string>
+    <string name="ticket_confirm_resolve_message">Bạn có chắc muốn hoàn tất phản ánh với kết quả xử lý đã nhập?</string>
+    <string name="ticket_error_resolution_required">Vui lòng nhập kết quả xử lý.</string>
+    <string name="ticket_admin_accept_success">Đã tiếp nhận phản ánh.</string>
+    <string name="ticket_admin_resolve_success">Đã hoàn tất phản ánh.</string>
+    <string name="ticket_error_status_changed">Không thể cập nhật phản ánh. Trạng thái có thể đã thay đổi ở nơi khác; hãy quay lại danh sách và tải lại.</string>
+    <string name="ticket_admin_error_default">Không thể tải danh sách phản ánh. Vui lòng thử lại.</string>
+    <string name="ticket_admin_error_missing_ticket">Không có đủ thông tin phản ánh để mở chi tiết.</string>
+    <string name="ticket_admin_empty_status">Không có phản ánh ở trạng thái %1$s.</string>
     <string name="ticket_list_title">Phản ánh của tôi</string>
     <string name="ticket_detail_title">Chi tiết phản ánh</string>
     <string name="ticket_list_empty">Bạn chưa có phản ánh nào.</string>

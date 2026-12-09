@@ -27,5 +27,6 @@ public final class IntentKeys {
 
     // ===== BEGIN ticket =====
     public static final String EXTRA_TICKET_ID = "com.example.quanlychungcu.extra.TICKET_ID";
+    public static final String EXTRA_TICKET = "com.example.quanlychungcu.extra.TICKET";
     // ===== END ticket =====
 }

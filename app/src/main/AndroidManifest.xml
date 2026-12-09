@@ -92,6 +92,12 @@
         <activity
             android:name=".feature.ticket.ui.TicketDetailActivity"
             android:exported="false" />
+        <activity
+            android:name=".feature.ticket.ui.TicketAdminListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.ticket.ui.TicketAdminDetailActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
