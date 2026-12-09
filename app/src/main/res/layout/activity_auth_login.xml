@@ -85,6 +85,15 @@
                 android:minHeight="@dimen/min_touch_target"
                 android:text="@string/auth_login_button" />
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnForgotPassword"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:minHeight="@dimen/min_touch_target"
+                android:text="@string/auth_forgot_password" />
+
             <TextView
                 android:id="@+id/tvRegister"
                 android:layout_width="match_parent"

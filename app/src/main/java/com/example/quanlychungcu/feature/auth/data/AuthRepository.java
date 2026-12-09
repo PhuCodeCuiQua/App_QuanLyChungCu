@@ -20,6 +20,21 @@ public class AuthRepository {
         this.auth = auth;
     }
 
+    public void sendPasswordResetEmail(String email, DataCallback<Void> callback) {
+        auth.sendPasswordResetEmail(email).addOnCompleteListener(task -> {
+            Exception exception = task.getException();
+            if (task.isSuccessful() || exception instanceof FirebaseAuthInvalidUserException) {
+                callback.onSuccess(null);
+            } else if (exception instanceof FirebaseNetworkException) {
+                callback.onError(ERR_NETWORK);
+            } else if (exception instanceof FirebaseTooManyRequestsException) {
+                callback.onError(ERR_TOO_MANY_REQUESTS);
+            } else {
+                callback.onError(ERR_UNKNOWN);
+            }
+        });
+    }
+
     public void signIn(String email, String password, DataCallback<String> callback) {
         auth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(task -> {

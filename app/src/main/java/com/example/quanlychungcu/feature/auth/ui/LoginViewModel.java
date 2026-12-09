@@ -14,6 +14,8 @@ public class LoginViewModel extends ViewModel {
     private final AuthRepository authRepository;
     private final MutableLiveData<UiState<String>> loginState = new MutableLiveData<>();
 
+    private final MutableLiveData<UiState<Void>> resetState = new MutableLiveData<>();
+
     public LoginViewModel(AuthRepository authRepository) {
         this.authRepository = authRepository;
     }
@@ -23,8 +25,7 @@ public class LoginViewModel extends ViewModel {
     }
 
     public void login(String email, String password) {
-        UiState<String> currentState = loginState.getValue();
-        if (currentState != null && currentState.getStatus() == UiState.Status.LOADING) {
+        if (isBusy()) {
             return;
         }
 
@@ -40,6 +41,40 @@ public class LoginViewModel extends ViewModel {
                 loginState.setValue(UiState.error(errorCode));
             }
         });
+    }
+
+    public LiveData<UiState<Void>> getResetState() {
+        return resetState;
+    }
+
+    public void resetPassword(String email) {
+        if (isBusy()) {
+            return;
+        }
+        resetState.setValue(UiState.loading());
+        authRepository.sendPasswordResetEmail(email, new DataCallback<Void>() {
+            @Override
+            public void onSuccess(Void unused) {
+                resetState.setValue(UiState.success(null));
+            }
+
+            @Override
+            public void onError(String errorCode) {
+                resetState.setValue(UiState.error(errorCode));
+            }
+        });
+    }
+
+    public void consumeResetState() {
+        resetState.setValue(null);
+    }
+
+    private boolean isBusy() {
+        return isLoading(loginState.getValue()) || isLoading(resetState.getValue());
+    }
+
+    private boolean isLoading(UiState<?> state) {
+        return state != null && state.getStatus() == UiState.Status.LOADING;
     }
 
     public void consumeState() {
