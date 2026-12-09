@@ -22,6 +22,7 @@ import com.example.quanlychungcu.core.image.ImageLoader;
 import com.example.quanlychungcu.core.model.Ticket;
 import com.example.quanlychungcu.core.model.TicketCategory;
 import com.example.quanlychungcu.core.model.TicketStatus;
+import com.example.quanlychungcu.feature.ticket.model.TicketStatusTransition;
 import com.example.quanlychungcu.core.ui.ConfirmDialog;
 import com.example.quanlychungcu.core.ui.InsetsHelper;
 import com.google.android.material.button.MaterialButton;
@@ -207,14 +208,14 @@ public final class TicketAdminDetailActivity extends AppCompatActivity {
         if (isUpdating) {
             return;
         }
-        if (TicketStatus.OPEN.equals(ticket.getStatus())) {
-            ConfirmDialog.show(this,
-                    getString(R.string.ticket_confirm_accept_title),
-                    getString(R.string.ticket_confirm_accept_message),
-                    () -> viewModel.advanceStatus(ticket.getResolution()));
-        } else if (TicketStatus.IN_PROGRESS.equals(ticket.getStatus())) {
+        String nextStatus = TicketStatusTransition.nextStatus(ticket.getStatus());
+        if (nextStatus == null) {
+            return;
+        }
+        if (TicketStatusTransition.isResolutionRequired(nextStatus)) {
             String resolution = valueOf(resolutionInput);
-            if (resolution.isEmpty()) {
+            if (!TicketStatusTransition.isValidUpdate(
+                    ticket.getStatus(), nextStatus, resolution)) {
                 resolutionLayout.setError(getString(R.string.ticket_error_resolution_required));
                 return;
             }
@@ -222,20 +223,25 @@ public final class TicketAdminDetailActivity extends AppCompatActivity {
                     getString(R.string.ticket_confirm_resolve_title),
                     getString(R.string.ticket_confirm_resolve_message),
                     () -> viewModel.advanceStatus(resolution));
+        } else {
+            ConfirmDialog.show(this,
+                    getString(R.string.ticket_confirm_accept_title),
+                    getString(R.string.ticket_confirm_accept_message),
+                    () -> viewModel.advanceStatus(ticket.getResolution()));
         }
     }
 
     private void renderActionsForStatus() {
-        boolean isOpen = TicketStatus.OPEN.equals(ticket.getStatus());
-        boolean isInProgress = TicketStatus.IN_PROGRESS.equals(ticket.getStatus());
-        boolean canAdvance = isOpen || isInProgress;
-        resolutionInputSection.setVisibility(isInProgress ? View.VISIBLE : View.GONE);
+        String nextStatus = TicketStatusTransition.nextStatus(ticket.getStatus());
+        boolean canAdvance = nextStatus != null;
+        boolean resolutionRequired = TicketStatusTransition.isResolutionRequired(nextStatus);
+        resolutionInputSection.setVisibility(resolutionRequired ? View.VISIBLE : View.GONE);
         actionPanel.setVisibility(canAdvance ? View.VISIBLE : View.GONE);
         actionButton.setEnabled(canAdvance && !isUpdating);
         if (canAdvance && !isUpdating) {
-            actionButton.setText(isOpen
-                    ? R.string.ticket_button_accept
-                    : R.string.ticket_button_resolve);
+            actionButton.setText(resolutionRequired
+                    ? R.string.ticket_button_resolve
+                    : R.string.ticket_button_accept);
         }
     }
 
