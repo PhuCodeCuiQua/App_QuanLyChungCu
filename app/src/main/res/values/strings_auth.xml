@@ -14,4 +14,8 @@
     <string name="auth_error_too_many_requests">Bạn thử quá nhiều lần, vui lòng thử lại sau</string>
     <string name="auth_error_unknown">Đăng nhập thất bại, vui lòng thử lại</string>
     <string name="auth_login_success_pending">Đăng nhập thành công</string>
+    <string name="auth_forgot_password">Quên mật khẩu?</string>
+    <string name="auth_reset_confirm">Gửi liên kết đặt lại mật khẩu tới %1$s?</string>
+    <string name="auth_reset_requested">Nếu email này đã được đăng ký, bạn sẽ nhận được liên kết đặt lại mật khẩu. Hãy kiểm tra hộp thư đến và thư rác.</string>
+    <string name="auth_reset_failed">Không gửi được yêu cầu đặt lại mật khẩu. Vui lòng thử lại.</string>
 </resources>

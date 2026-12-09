@@ -17,9 +17,11 @@ import com.example.quanlychungcu.R;
 import com.example.quanlychungcu.app.AppContainer;
 import com.example.quanlychungcu.app.ChungCuApp;
 import com.example.quanlychungcu.core.common.Routes;
+import com.example.quanlychungcu.core.ui.ConfirmDialog;
 import com.example.quanlychungcu.core.ui.InsetsHelper;
 import com.example.quanlychungcu.feature.auth.data.AuthRepository;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -30,6 +32,7 @@ public class LoginActivity extends AppCompatActivity {
     private TextInputEditText etPassword;
     private MaterialButton btnLogin;
     private TextView tvRegister;
+    private MaterialButton btnForgotPassword;
     private FrameLayout loadingView;
     private LoginViewModel viewModel;
 
@@ -43,6 +46,7 @@ public class LoginActivity extends AppCompatActivity {
         applyInsets();
         setupViewModel();
         setupListeners();
+        observeResetState();
         observeLoginState();
     }
 
@@ -63,6 +67,7 @@ public class LoginActivity extends AppCompatActivity {
         etPassword = findViewById(R.id.etPassword);
         btnLogin = findViewById(R.id.btnLogin);
         tvRegister = findViewById(R.id.tvRegister);
+        btnForgotPassword = findViewById(R.id.btnForgotPassword);
         loadingView = findViewById(R.id.viewLoading);
     }
 
@@ -83,6 +88,7 @@ public class LoginActivity extends AppCompatActivity {
                 viewModel.login(etEmail.getText().toString().trim(), etPassword.getText().toString());
             }
         });
+        btnForgotPassword.setOnClickListener(view -> confirmPasswordReset());
         tvRegister.setOnClickListener(view -> Routes.open(this, Routes.REGISTER));
     }
 
@@ -112,18 +118,63 @@ public class LoginActivity extends AppCompatActivity {
         });
     }
 
+    private void confirmPasswordReset() {
+        hideKeyboard();
+        String email = etEmail.getText() == null ? "" : etEmail.getText().toString().trim();
+        tilEmail.setError(null);
+        if (!validateEmail(email)) {
+            return;
+        }
+        ConfirmDialog.show(this, getString(R.string.auth_forgot_password),
+                getString(R.string.auth_reset_confirm, email), () -> viewModel.resetPassword(email));
+    }
+
+    private void observeResetState() {
+        viewModel.getResetState().observe(this, state -> {
+            if (state == null) {
+                return;
+            }
+            switch (state.getStatus()) {
+                case LOADING:
+                    setLoading(true);
+                    break;
+                case SUCCESS:
+                    setLoading(false);
+                    viewModel.consumeResetState();
+                    new MaterialAlertDialogBuilder(this)
+                            .setTitle(R.string.auth_forgot_password)
+                            .setMessage(R.string.auth_reset_requested)
+                            .setPositiveButton(android.R.string.ok, null)
+                            .show();
+                    break;
+                case ERROR:
+                    setLoading(false);
+                    viewModel.consumeResetState();
+                    showResetError(state.getMessage());
+                    break;
+                case EMPTY:
+                    break;
+            }
+        });
+    }
+
+    private void showResetError(String errorCode) {
+        int message = R.string.auth_reset_failed;
+        if (AuthRepository.ERR_NETWORK.equals(errorCode)) {
+            message = R.string.auth_error_network;
+        } else if (AuthRepository.ERR_TOO_MANY_REQUESTS.equals(errorCode)) {
+            message = R.string.auth_error_too_many_requests;
+        }
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+    }
+
     private boolean validateInput() {
         String email = etEmail.getText() == null ? "" : etEmail.getText().toString().trim();
         String password = etPassword.getText() == null ? "" : etPassword.getText().toString();
         tilEmail.setError(null);
         tilPassword.setError(null);
 
-        if (email.isEmpty()) {
-            tilEmail.setError(getString(R.string.auth_email_empty));
-            return false;
-        }
-        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            tilEmail.setError(getString(R.string.auth_email_invalid));
+        if (!validateEmail(email)) {
             return false;
         }
         if (password.isEmpty()) {
@@ -137,7 +188,21 @@ public class LoginActivity extends AppCompatActivity {
         return true;
     }
 
+    private boolean validateEmail(String email) {
+        if (email.isEmpty()) {
+            tilEmail.setError(getString(R.string.auth_email_empty));
+            return false;
+        }
+        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            tilEmail.setError(getString(R.string.auth_email_invalid));
+            return false;
+        }
+        return true;
+    }
+
     private void setLoading(boolean loading) {
+        btnForgotPassword.setEnabled(!loading);
+        tvRegister.setEnabled(!loading);
         btnLogin.setEnabled(!loading);
         tilEmail.setEnabled(!loading);
         etEmail.setEnabled(!loading);
