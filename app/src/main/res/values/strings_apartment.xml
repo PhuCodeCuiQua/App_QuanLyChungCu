@@ -27,4 +27,6 @@
     <string name="apartment_duplicate">Mã căn hộ này đã tồn tại.</string>
     <string name="apartment_save_failed">Không lưu được căn hộ. Vui lòng thử lại.</string>
     <string name="apartment_saved">Đã lưu căn hộ.</string>
+    <string name="apartment_mine_title">Căn hộ của tôi</string>
+    <string name="apartment_mine_unassigned">Bạn chưa được gán căn hộ. Vui lòng liên hệ ban quản lý.</string>
 </resources>

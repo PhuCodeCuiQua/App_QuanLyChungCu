@@ -3,6 +3,8 @@ package com.example.quanlychungcu.feature.apartment.data;
 import com.example.quanlychungcu.core.common.DataCallback;
 import com.example.quanlychungcu.core.model.Apartment;
 import com.example.quanlychungcu.core.model.FirestoreCollections;
+import com.example.quanlychungcu.core.model.Role;
+import com.example.quanlychungcu.core.model.UserStatus;
 import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FieldPath;
@@ -70,6 +72,27 @@ public class ApartmentRepository {
                 callback.onSuccess(apartment);
             }
         }).addOnFailureListener(exception -> callback.onError(ERR_LOAD));
+    }
+
+    public void getForResident(String uid, DataCallback<Apartment> callback) {
+        firestore.collection(FirestoreCollections.USERS).document(uid).get(Source.SERVER)
+                .addOnSuccessListener(profile -> {
+                    if (!Role.RESIDENT.equals(profile.get("role"))
+                            || !UserStatus.ACTIVE.equals(profile.get("status"))) {
+                        callback.onError(ERR_LOAD);
+                        return;
+                    }
+                    Object assignment = profile.get("apartmentId");
+                    if (assignment == null) {
+                        callback.onSuccess(null);
+                    } else if (assignment instanceof String && !((String) assignment).trim().isEmpty()
+                            && !((String) assignment).contains("/")) {
+                        get((String) assignment, callback);
+                    } else {
+                        callback.onError(ERR_LOAD);
+                    }
+                })
+                .addOnFailureListener(exception -> callback.onError(ERR_LOAD));
     }
 
     public void create(Apartment apartment, DataCallback<String> callback) {
