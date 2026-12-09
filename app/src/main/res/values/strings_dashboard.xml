@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dashboard_back">Quay lại</string>
+    <string name="dashboard_title">Tổng quan</string>
+    <string name="dashboard_receivable">Tổng phải thu</string>
+    <string name="dashboard_paid">Đã thu</string>
+    <string name="dashboard_debt">Còn nợ</string>
+    <string name="dashboard_tickets">Phản ánh đang xử lý</string>
+</resources>

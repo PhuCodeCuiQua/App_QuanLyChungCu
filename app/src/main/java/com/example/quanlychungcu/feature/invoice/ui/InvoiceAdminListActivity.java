@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.quanlychungcu.R;
 import com.example.quanlychungcu.app.ChungCuApp;
 import com.example.quanlychungcu.app.SessionManager;
+import com.example.quanlychungcu.core.common.Routes;
 import com.example.quanlychungcu.core.common.UiState;
 import com.example.quanlychungcu.core.model.Apartment;
 import com.example.quanlychungcu.core.model.Invoice;
@@ -92,6 +93,8 @@ public final class InvoiceAdminListActivity extends AppCompatActivity {
         findViewById(R.id.btnInvoiceAdminBack).setOnClickListener(view -> finish());
         findViewById(R.id.btnInvoiceAdminSearch).setOnClickListener(view -> loadSelectedPeriod());
         findViewById(R.id.btnInvoiceAdminCreate).setOnClickListener(view -> showCreateDialog());
+        findViewById(R.id.btnInvoiceAdminDashboard).setOnClickListener(view ->
+                Routes.open(this, Routes.DASHBOARD));
         findViewById(R.id.btnRetry).setOnClickListener(view -> loadSelectedPeriod());
     }
 
