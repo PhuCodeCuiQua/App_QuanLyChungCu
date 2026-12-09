@@ -70,6 +70,12 @@
         <activity
             android:name=".feature.apartment.ui.MyApartmentActivity"
             android:exported="false" />
+        <activity
+            android:name=".feature.announcement.ui.AnnouncementListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.announcement.ui.AnnouncementDetailActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

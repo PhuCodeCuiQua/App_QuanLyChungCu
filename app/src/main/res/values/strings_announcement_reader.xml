@@ -1,0 +1,9 @@
+<resources>
+    <string name="announcement_reader_back">Quay lại</string>
+    <string name="announcement_reader_detail">Chi tiết thông báo</string>
+    <string name="announcement_reader_empty">Chưa có thông báo.</string>
+    <string name="announcement_reader_unavailable">Thông báo này không còn trong bảng tin.</string>
+    <string name="announcement_reader_image_1">Ảnh đính kèm thứ nhất</string>
+    <string name="announcement_reader_image_2">Ảnh đính kèm thứ hai</string>
+    <string name="announcement_reader_image_3">Ảnh đính kèm thứ ba</string>
+</resources>

@@ -97,6 +97,16 @@ public class AppContainer {
     // ===== END profile =====
 
     // ===== BEGIN announcement =====
+    private com.example.quanlychungcu.feature.announcement.data.AnnouncementRepository announcementRepository;
+
+    public synchronized com.example.quanlychungcu.feature.announcement.data.AnnouncementRepository getAnnouncementRepository(
+            android.content.Context context) {
+        if (announcementRepository == null) {
+            announcementRepository = new com.example.quanlychungcu.feature.announcement.data.AnnouncementRepository(
+                    firestore, context);
+        }
+        return announcementRepository;
+    }
     // ===== END announcement =====
 
     // ===== BEGIN invoice =====
