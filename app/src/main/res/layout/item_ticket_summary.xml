@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clickable="true"
+    android:focusable="true"
+    android:minHeight="@dimen/min_touch_target"
+    android:orientation="vertical"
+    android:padding="@dimen/space_medium">
+
+    <TextView
+        android:id="@+id/tvTicketSummaryTitle"
+        style="@style/TextAppearance.QuanLyChungCu.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        android:id="@+id/tvTicketSummaryCategory"
+        style="@style/TextAppearance.QuanLyChungCu.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_small" />
+
+    <TextView
+        android:id="@+id/tvTicketSummaryStatus"
+        style="@style/TextAppearance.QuanLyChungCu.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_small" />
+
+    <TextView
+        android:id="@+id/tvTicketSummaryCreatedAtLabel"
+        style="@style/TextAppearance.QuanLyChungCu.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_small"
+        android:text="@string/ticket_label_created_at" />
+
+    <TextView
+        android:id="@+id/tvTicketSummaryCreatedAt"
+        style="@style/TextAppearance.QuanLyChungCu.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+</LinearLayout>

@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/layoutTicketDetailRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="@dimen/space_medium">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTicketDetailBack"
+            style="@style/Widget.QuanLyChungCu.Button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/min_touch_target"
+            android:text="@string/ticket_button_back" />
+
+        <TextView
+            android:id="@+id/tvTicketDetailScreenTitle"
+            style="@style/TextAppearance.QuanLyChungCu.Title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ScrollView
+            android:id="@+id/scrollTicketDetailContent"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/space_medium">
+
+                <TextView
+                    android:id="@+id/tvTicketDetailTitle"
+                    style="@style/TextAppearance.QuanLyChungCu.Title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:id="@+id/tvTicketDetailCategoryLabel"
+                    style="@style/TextAppearance.QuanLyChungCu.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_small"
+                    android:text="@string/ticket_label_category" />
+
+                <TextView
+                    android:id="@+id/tvTicketDetailCategory"
+                    style="@style/TextAppearance.QuanLyChungCu.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_small" />
+
+                <TextView
+                    android:id="@+id/tvTicketDetailStatus"
+                    style="@style/TextAppearance.QuanLyChungCu.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_small" />
+
+                <TextView
+                    android:id="@+id/tvTicketDetailCreatedAtLabel"
+                    style="@style/TextAppearance.QuanLyChungCu.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_small"
+                    android:text="@string/ticket_label_created_at" />
+
+                <TextView
+                    android:id="@+id/tvTicketDetailCreatedAt"
+                    style="@style/TextAppearance.QuanLyChungCu.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:id="@+id/tvTicketDetailDescriptionLabel"
+                    style="@style/TextAppearance.QuanLyChungCu.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:text="@string/ticket_label_description" />
+
+                <TextView
+                    android:id="@+id/tvTicketDetailDescription"
+                    style="@style/TextAppearance.QuanLyChungCu.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <LinearLayout
+                    android:id="@+id/layoutTicketDetailResolution"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/tvTicketDetailResolutionLabel"
+                        style="@style/TextAppearance.QuanLyChungCu.Body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ticket_label_resolution" />
+
+                    <TextView
+                        android:id="@+id/tvTicketDetailResolution"
+                        style="@style/TextAppearance.QuanLyChungCu.Body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/layoutTicketDetailImages"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/tvTicketDetailImagesLabel"
+                        style="@style/TextAppearance.QuanLyChungCu.Body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ticket_label_images" />
+
+                    <ImageView
+                        android:id="@+id/ivTicketDetailImageOne"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:adjustViewBounds="true"
+                        android:contentDescription="@string/ticket_image_description"
+                        android:minHeight="@dimen/min_touch_target"
+                        android:scaleType="centerCrop"
+                        android:visibility="gone" />
+
+                    <ImageView
+                        android:id="@+id/ivTicketDetailImageTwo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:adjustViewBounds="true"
+                        android:contentDescription="@string/ticket_image_description"
+                        android:minHeight="@dimen/min_touch_target"
+                        android:scaleType="centerCrop"
+                        android:visibility="gone" />
+
+                    <ImageView
+                        android:id="@+id/ivTicketDetailImageThree"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:adjustViewBounds="true"
+                        android:contentDescription="@string/ticket_image_description"
+                        android:minHeight="@dimen/min_touch_target"
+                        android:scaleType="centerCrop"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <include
+            android:id="@+id/viewLoading"
+            layout="@layout/view_loading"
+            android:visibility="gone" />
+
+        <include
+            android:id="@+id/viewError"
+            layout="@layout/view_error"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>

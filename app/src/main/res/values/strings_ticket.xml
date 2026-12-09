@@ -1,5 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="ticket_list_title">Phản ánh của tôi</string>
+    <string name="ticket_detail_title">Chi tiết phản ánh</string>
+    <string name="ticket_list_empty">Bạn chưa có phản ánh nào.</string>
+    <string name="ticket_error_default">Không thể tải thông tin phản ánh. Vui lòng thử lại.</string>
+    <string name="ticket_error_not_found">Không tìm thấy phản ánh này.</string>
+    <string name="ticket_error_missing_id">Không xác định được mã phản ánh.</string>
+    <string name="ticket_button_create">Tạo phản ánh</string>
+    <string name="ticket_status_open">Mới gửi</string>
+    <string name="ticket_status_in_progress">Đang xử lý</string>
+    <string name="ticket_status_resolved">Đã xử lý</string>
+    <string name="ticket_label_created_at">Ngày tạo</string>
+    <string name="ticket_label_resolution">Kết quả xử lý</string>
+    <string name="ticket_value_unavailable">Chưa có thông tin</string>
+    <string name="ticket_image_description">Ảnh đính kèm phản ánh</string>
     <string name="ticket_create_title">Tạo phản ánh</string>
     <string name="ticket_button_back">Quay lại</string>
     <string name="ticket_label_title">Tiêu đề</string>
