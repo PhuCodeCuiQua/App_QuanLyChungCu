@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_app_label">Quản lý chung cư</string>
+    <string name="home_chevron" translatable="false">›</string>
+    <string name="home_resident_tag">Cư dân</string>
+    <string name="home_resident_hero">Cần ban quản lý hỗ trợ?</string>
+    <string name="home_resident_body">Gửi phản ánh về sự cố hoặc vấn đề tại chung cư.</string>
+    <string name="home_resident_section">Tiện ích cư dân</string>
+    <string name="home_my_apartment_hint">Thông tin căn hộ</string>
+    <string name="home_invoice_resident_hint">Tra cứu theo kỳ</string>
+    <string name="home_announcement_list_hint">Thông báo chung cư</string>
+    <string name="home_ticket_list_hint">Theo dõi tiến độ</string>
+    <string name="home_admin_tag">Ban quản lý</string>
+    <string name="home_admin_hero">Tài khoản cư dân</string>
+    <string name="home_admin_body">Xem hồ sơ đăng ký, duyệt cư dân và gán căn hộ.</string>
+    <string name="home_admin_section">Công cụ quản lý</string>
+    <string name="home_admin_overview">Tổng quan quản lý</string>
+    <string name="home_apartments_hint">Danh sách và cập nhật</string>
+    <string name="home_invoice_admin_hint">Hóa đơn và thu phí</string>
+    <string name="home_announcement_manage_hint">Đăng và chỉnh sửa tin</string>
+    <string name="home_ticket_admin_hint">Cập nhật tiến độ</string>
+</resources>
