@@ -29,7 +29,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_small"
-            android:hint="@string/invoice_admin_period_hint">
+            android:hint="@string/invoice_admin_period_hint"
+            style="@style/Widget.QuanLyChungCu.FeatureField">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etInvoiceCreatePeriod"
@@ -44,7 +45,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_small"
-            android:hint="@string/invoice_admin_due_date">
+            android:hint="@string/invoice_admin_due_date"
+            style="@style/Widget.QuanLyChungCu.FeatureField">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etInvoiceDueDate"
@@ -67,7 +69,8 @@
             android:id="@+id/tilInvoiceElectricity"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="@string/invoice_admin_electricity">
+            android:hint="@string/invoice_admin_electricity"
+            style="@style/Widget.QuanLyChungCu.FeatureField">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etInvoiceElectricity"
@@ -82,7 +85,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_small"
-            android:hint="@string/invoice_admin_water">
+            android:hint="@string/invoice_admin_water"
+            style="@style/Widget.QuanLyChungCu.FeatureField">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etInvoiceWater"
@@ -97,7 +101,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_small"
-            android:hint="@string/invoice_admin_service">
+            android:hint="@string/invoice_admin_service"
+            style="@style/Widget.QuanLyChungCu.FeatureField">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etInvoiceService"
@@ -112,7 +117,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_small"
-            android:hint="@string/invoice_admin_parking">
+            android:hint="@string/invoice_admin_parking"
+            style="@style/Widget.QuanLyChungCu.FeatureField">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etInvoiceParking"
