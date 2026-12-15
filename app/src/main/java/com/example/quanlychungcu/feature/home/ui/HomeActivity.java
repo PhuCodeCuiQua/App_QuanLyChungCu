@@ -1,11 +1,13 @@
 package com.example.quanlychungcu.feature.home.ui;
 
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.WindowCompat;
 
 import com.example.quanlychungcu.R;
 import com.example.quanlychungcu.app.ChungCuApp;
@@ -56,6 +58,9 @@ abstract class HomeActivity extends AppCompatActivity {
 
     private void applyInsets() {
         InsetsHelper.applySystemBarsPadding(this, findViewById(R.id.homeRoot));
+        int nightMode = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+                .setAppearanceLightStatusBars(nightMode != Configuration.UI_MODE_NIGHT_YES);
     }
 
     private void setupLogout() {

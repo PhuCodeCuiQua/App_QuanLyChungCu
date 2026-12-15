@@ -3,97 +3,144 @@
     android:id="@+id/homeRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="@dimen/space_large">
+        android:paddingHorizontal="24dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="24dp">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:accessibilityHeading="true"
+        <TextView style="@style/Home.Brand"
+            android:text="@string/home_app_label" />
+        <View style="@style/Home.Divider" android:layout_marginTop="14dp" />
+
+        <TextView style="@style/Home.Role"
+            android:text="@string/home_resident_tag" />
+        <TextView style="@style/Home.Title"
             android:text="@string/home_resident_title"
-            android:textAppearance="@style/TextAppearance.QuanLyChungCu.Title" />
+            android:accessibilityHeading="true" />
 
-        <TextView
-            android:id="@+id/tvHomeDisplayName"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_small"
-            android:textAppearance="@style/TextAppearance.QuanLyChungCu.Body"
-            android:visibility="gone" />
+        <LinearLayout style="@style/Home.Row" android:gravity="end|center_vertical"
+            android:minHeight="@dimen/min_touch_target">
+            <TextView
+                android:id="@+id/tvHomeDisplayName"
+                style="@style/Home.Body"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:visibility="gone" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnHomeProfile"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/min_touch_target"
+                android:text="@string/home_profile" />
+        </LinearLayout>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnHomeMyApartment"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_large"
-            android:gravity="start|center_vertical"
-            android:minHeight="@dimen/min_touch_target"
-            android:text="@string/home_my_apartment" />
+        <LinearLayout style="@style/Home.Feature"
+            android:backgroundTint="?attr/colorSecondaryContainer">
+            <TextView style="@style/Home.FeatureTitle"
+                android:text="@string/home_resident_hero" />
+            <TextView style="@style/Home.FeatureBody"
+                android:text="@string/home_resident_body" />
+            <LinearLayout style="@style/Home.Row" android:layout_marginTop="12dp">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnHomeTicketCreate"
+                    style="@style/Widget.Material3.Button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/min_touch_target"
+                    android:text="@string/home_ticket_create" />
+            </LinearLayout>
+        </LinearLayout>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnHomeAnnouncementList"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_small"
-            android:gravity="start|center_vertical"
-            android:minHeight="@dimen/min_touch_target"
-            android:text="@string/home_announcement_list" />
+        <TextView style="@style/Home.Section"
+            android:text="@string/home_resident_section"
+            android:accessibilityHeading="true" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnHomeInvoiceResident"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_small"
-            android:gravity="start|center_vertical"
-            android:minHeight="@dimen/min_touch_target"
-            android:text="@string/home_invoice_resident" />
+        <LinearLayout style="@style/Home.Row"
+            android:layout_marginTop="10dp"
+            android:baselineAligned="false">
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnHomeMyApartment"
+                style="@style/Home.Tile"
+                android:layout_marginStart="0dp"
+                android:contentDescription="@string/home_my_apartment">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnHomeTicketList"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_small"
-            android:gravity="start|center_vertical"
-            android:minHeight="@dimen/min_touch_target"
-            android:text="@string/home_ticket_list" />
+                <LinearLayout style="@style/Home.TileContent">
+                    <TextView style="@style/Home.Chevron"
+                android:text="@string/home_chevron" />
+                    <TextView style="@style/Home.TileTitle"
+                android:text="@string/home_my_apartment" />
+                    <TextView style="@style/Home.TileSubtitle"
+                android:text="@string/home_my_apartment_hint" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnHomeTicketCreate"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_small"
-            android:gravity="start|center_vertical"
-            android:minHeight="@dimen/min_touch_target"
-            android:text="@string/home_ticket_create" />
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnHomeInvoiceResident"
+                style="@style/Home.Tile"
+                android:layout_marginStart="10dp"
+                android:contentDescription="@string/home_invoice_resident">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnHomeProfile"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_small"
-            android:gravity="start|center_vertical"
-            android:minHeight="@dimen/min_touch_target"
-            android:text="@string/home_profile" />
+                <LinearLayout style="@style/Home.TileContent">
+                    <TextView style="@style/Home.Chevron"
+                android:text="@string/home_chevron" />
+                    <TextView style="@style/Home.TileTitle"
+                android:text="@string/home_invoice_resident" />
+                    <TextView style="@style/Home.TileSubtitle"
+                android:text="@string/home_invoice_resident_hint" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
 
+        <LinearLayout style="@style/Home.Row"
+            android:layout_marginTop="10dp"
+            android:baselineAligned="false">
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnHomeAnnouncementList"
+                style="@style/Home.Tile"
+                android:layout_marginStart="0dp"
+                android:contentDescription="@string/home_announcement_list">
+
+                <LinearLayout style="@style/Home.TileContent">
+                    <TextView style="@style/Home.Chevron"
+                android:text="@string/home_chevron" />
+                    <TextView style="@style/Home.TileTitle"
+                android:text="@string/home_announcement_list" />
+                    <TextView style="@style/Home.TileSubtitle"
+                android:text="@string/home_announcement_list_hint" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnHomeTicketList"
+                style="@style/Home.Tile"
+                android:layout_marginStart="10dp"
+                android:contentDescription="@string/home_ticket_list">
+
+                <LinearLayout style="@style/Home.TileContent">
+                    <TextView style="@style/Home.Chevron"
+                android:text="@string/home_chevron" />
+                    <TextView style="@style/Home.TileTitle"
+                android:text="@string/home_ticket_list" />
+                    <TextView style="@style/Home.TileSubtitle"
+                android:text="@string/home_ticket_list_hint" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <View style="@style/Home.Divider" android:layout_marginTop="20dp" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnHomeLogout"
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_medium"
             android:minHeight="@dimen/min_touch_target"
             android:text="@string/home_logout" />
-
     </LinearLayout>
 </ScrollView>
