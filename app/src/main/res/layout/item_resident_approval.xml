@@ -2,16 +2,18 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?attr/selectableItemBackground"
+    android:background="@drawable/bg_feature_card"
     android:minHeight="@dimen/min_touch_target"
     android:orientation="vertical"
-    android:padding="@dimen/space_medium">
+    android:padding="@dimen/space_medium"
+    android:layout_marginBottom="@dimen/space_small"
+    android:foreground="?attr/selectableItemBackground">
 
     <TextView
         android:id="@+id/tvResidentApprovalName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textAppearance="@style/TextAppearance.QuanLyChungCu.Title" />
+        android:textAppearance="@style/TextAppearance.QuanLyChungCu.FeatureCardTitle" />
 
     <TextView
         android:id="@+id/tvResidentApprovalEmail"

@@ -5,7 +5,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:padding="@dimen/space_medium">
+    android:padding="@dimen/space_medium"
+    android:background="?attr/colorSurface">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -13,14 +14,12 @@
         android:orientation="vertical">
 
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            style="@style/Widget.QuanLyChungCu.FeatureHeader"
+            android:paddingHorizontal="0dp">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnTicketCreateBack"
-                style="@style/Widget.QuanLyChungCu.Button"
+                style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/min_touch_target"
@@ -28,11 +27,12 @@
 
             <TextView
                 android:id="@+id/tvTicketCreateScreenTitle"
-                style="@style/TextAppearance.QuanLyChungCu.Title"
-                android:layout_width="0dp"
+                android:textAppearance="@style/TextAppearance.QuanLyChungCu.FeatureTitle"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center" />
+                android:accessibilityHeading="true" />
+
+            <View style="@style/Home.Divider" android:layout_marginTop="@dimen/space_small" />
         </LinearLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -41,13 +41,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_medium"
             android:hint="@string/ticket_label_title"
-            android:minHeight="@dimen/min_touch_target">
+            app:placeholderText="@string/ticket_hint_title"
+            android:minHeight="@dimen/min_touch_target"
+            style="@style/Widget.QuanLyChungCu.FeatureField">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etTicketTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="@string/ticket_hint_title"
                 android:inputType="textCapSentences"
                 android:minHeight="@dimen/min_touch_target" />
         </com.google.android.material.textfield.TextInputLayout>
@@ -58,14 +59,15 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_medium"
             android:hint="@string/ticket_label_description"
-            android:minHeight="@dimen/min_touch_target">
+            app:placeholderText="@string/ticket_hint_description"
+            android:minHeight="@dimen/min_touch_target"
+            style="@style/Widget.QuanLyChungCu.FeatureField">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etTicketDescription"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="top"
-                android:hint="@string/ticket_hint_description"
                 android:inputType="textCapSentences|textMultiLine"
                 android:minHeight="@dimen/min_touch_target"
                 android:minLines="5" />
@@ -78,6 +80,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_medium"
             android:hint="@string/ticket_label_category"
+            app:placeholderText="@string/ticket_hint_category"
             android:minHeight="@dimen/min_touch_target"
             app:endIconMode="dropdown_menu">
 
@@ -85,7 +88,6 @@
                 android:id="@+id/actvTicketCategory"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="@string/ticket_hint_category"
                 android:inputType="none"
                 android:minHeight="@dimen/min_touch_target" />
         </com.google.android.material.textfield.TextInputLayout>

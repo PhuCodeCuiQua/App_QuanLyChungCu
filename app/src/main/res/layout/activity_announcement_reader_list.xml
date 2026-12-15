@@ -3,14 +3,11 @@
     android:id="@+id/announcementReaderRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="?attr/colorSurface">
 
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="@dimen/space_small">
+        style="@style/Widget.QuanLyChungCu.FeatureHeader">
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAnnouncementReaderBack"
             style="@style/Widget.Material3.Button.TextButton"
@@ -19,12 +16,13 @@
             android:minHeight="@dimen/min_touch_target"
             android:text="@string/announcement_reader_back" />
         <TextView
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:accessibilityHeading="true"
             android:text="@string/home_announcement_list"
-            android:textAppearance="@style/TextAppearance.QuanLyChungCu.Title" />
+            android:textAppearance="@style/TextAppearance.QuanLyChungCu.FeatureTitle" />
+
+        <View style="@style/Home.Divider" android:layout_marginTop="@dimen/space_small" />
     </LinearLayout>
 
     <FrameLayout

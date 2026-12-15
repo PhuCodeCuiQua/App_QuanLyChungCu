@@ -5,7 +5,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:padding="@dimen/space_medium">
+    android:padding="@dimen/space_medium"
+    android:background="?attr/colorSurface">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -13,14 +14,12 @@
         android:orientation="vertical">
 
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            style="@style/Widget.QuanLyChungCu.FeatureHeader"
+            android:paddingHorizontal="0dp">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAnnouncementEditBack"
-                style="@style/Widget.QuanLyChungCu.Button"
+                style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/min_touch_target"
@@ -28,11 +27,12 @@
 
             <TextView
                 android:id="@+id/tvAnnouncementEditScreenTitle"
-                style="@style/TextAppearance.QuanLyChungCu.Title"
-                android:layout_width="0dp"
+                android:textAppearance="@style/TextAppearance.QuanLyChungCu.FeatureTitle"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center" />
+                android:accessibilityHeading="true" />
+
+            <View style="@style/Home.Divider" android:layout_marginTop="@dimen/space_small" />
         </LinearLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -41,7 +41,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_medium"
             android:minHeight="@dimen/min_touch_target"
-            android:hint="@string/announcement_label_title">
+            android:hint="@string/announcement_label_title"
+            style="@style/Widget.QuanLyChungCu.FeatureField">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etAnnouncementTitle"
@@ -57,7 +58,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_medium"
             android:minHeight="@dimen/min_touch_target"
-            android:hint="@string/announcement_label_body">
+            android:hint="@string/announcement_label_body"
+            style="@style/Widget.QuanLyChungCu.FeatureField">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etAnnouncementBody"
