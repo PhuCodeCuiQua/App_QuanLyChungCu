@@ -158,6 +158,30 @@ public final class InvoiceRepository {
                 .addOnFailureListener(exception -> callback.onError(ERR_LOAD));
     }
 
+    public void getAllInvoicesForPeriod(String period, DataCallback<List<Invoice>> callback) {
+        Query query = firestore.collection(FirestoreCollections.INVOICES)
+                .whereEqualTo("period", period)
+                .orderBy("apartmentId", Query.Direction.ASCENDING)
+                .limit(ADMIN_INVOICE_PAGE_SIZE);
+        loadInvoicePages(query, query, new ArrayList<>(), callback);
+    }
+
+    private void loadInvoicePages(Query baseQuery, Query pageQuery, List<DocumentSnapshot> documents,
+                                  DataCallback<List<Invoice>> callback) {
+        pageQuery.get(com.google.firebase.firestore.Source.SERVER)
+                .addOnSuccessListener(page -> {
+                    List<DocumentSnapshot> pageDocuments = page.getDocuments();
+                    documents.addAll(pageDocuments);
+                    if (pageDocuments.size() < ADMIN_INVOICE_PAGE_SIZE) {
+                        deliverInvoices(documents, callback);
+                    } else {
+                        DocumentSnapshot last = pageDocuments.get(pageDocuments.size() - 1);
+                        loadInvoicePages(baseQuery, baseQuery.startAfter(last), documents, callback);
+                    }
+                })
+                .addOnFailureListener(exception -> callback.onError(ERR_LOAD));
+    }
+
     private void deliverInvoices(List<DocumentSnapshot> documents,
                                  DataCallback<List<Invoice>> callback) {
         List<Invoice> invoices = new ArrayList<>();

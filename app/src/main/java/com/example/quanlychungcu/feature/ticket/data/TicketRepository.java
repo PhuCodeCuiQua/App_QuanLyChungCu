@@ -102,6 +102,16 @@ public final class TicketRepository {
                         callback.onError(applicationContext.getString(R.string.ticket_error_load)));
     }
 
+    public void countTicketsByStatus(String status, DataCallback<Long> callback) {
+        firestore.collection(FirestoreCollections.TICKETS)
+                .whereEqualTo("status", status)
+                .count()
+                .get(com.google.firebase.firestore.AggregateSource.SERVER)
+                .addOnSuccessListener(snapshot -> callback.onSuccess(snapshot.getCount()))
+                .addOnFailureListener(exception ->
+                        callback.onError(applicationContext.getString(R.string.ticket_error_load)));
+    }
+
     public void updateStatus(String ticketId, String newStatus, String resolution,
                              DataCallback<Void> callback) {
         if (ticketId == null || ticketId.trim().isEmpty()) {

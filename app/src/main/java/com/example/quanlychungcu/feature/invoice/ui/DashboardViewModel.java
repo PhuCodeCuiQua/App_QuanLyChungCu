@@ -10,7 +10,6 @@ import com.example.quanlychungcu.core.common.DataCallback;
 import com.example.quanlychungcu.core.common.UiState;
 import com.example.quanlychungcu.core.model.Invoice;
 import com.example.quanlychungcu.core.model.InvoiceStatus;
-import com.example.quanlychungcu.core.model.Ticket;
 import com.example.quanlychungcu.core.model.TicketStatus;
 import com.example.quanlychungcu.feature.invoice.data.InvoiceRepository;
 import com.example.quanlychungcu.feature.ticket.data.TicketRepository;
@@ -49,7 +48,7 @@ public final class DashboardViewModel extends ViewModel {
         final boolean[] invoiceLoadFailed = {false};
 
         for (String period : periods) {
-            invoiceRepository.getInvoicesForPeriod(period, new DataCallback<List<Invoice>>() {
+            invoiceRepository.getAllInvoicesForPeriod(period, new DataCallback<List<Invoice>>() {
                 @Override
                 public void onSuccess(List<Invoice> invoices) {
                     if (invoices != null) {
@@ -63,8 +62,12 @@ public final class DashboardViewModel extends ViewModel {
                         }
                     }
                     invoiceLoadsRemaining[0]--;
-                    if (invoiceLoadsRemaining[0] == 0 && !invoiceLoadFailed[0]) {
-                        loadInProgressTickets(summary);
+                    if (invoiceLoadsRemaining[0] == 0) {
+                        if (invoiceLoadFailed[0]) {
+                            summaryState.setValue(UiState.error(ERR_LOAD));
+                        } else {
+                            loadInProgressTickets(summary);
+                        }
                     }
                 }
 
@@ -81,11 +84,11 @@ public final class DashboardViewModel extends ViewModel {
     }
 
     private void loadInProgressTickets(DashboardSummary summary) {
-        ticketRepository.getTicketsByStatus(TicketStatus.IN_PROGRESS,
-                new DataCallback<List<Ticket>>() {
+        ticketRepository.countTicketsByStatus(TicketStatus.IN_PROGRESS,
+                new DataCallback<Long>() {
                     @Override
-                    public void onSuccess(List<Ticket> tickets) {
-                        summary.inProgressTickets = tickets == null ? 0 : tickets.size();
+                    public void onSuccess(Long count) {
+                        summary.inProgressTickets = count;
                         summaryState.setValue(UiState.success(summary));
                     }
 
@@ -112,7 +115,7 @@ public final class DashboardViewModel extends ViewModel {
         private long totalReceivableVnd;
         private long totalPaidVnd;
         private long totalDebtVnd;
-        private int inProgressTickets;
+        private long inProgressTickets;
 
         public long getTotalReceivableVnd() {
             return totalReceivableVnd;
@@ -126,7 +129,7 @@ public final class DashboardViewModel extends ViewModel {
             return totalDebtVnd;
         }
 
-        public int getInProgressTickets() {
+        public long getInProgressTickets() {
             return inProgressTickets;
         }
     }
