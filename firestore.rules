@@ -253,6 +253,66 @@ service cloud.firestore {
     }
     // ===== END tickets =====
 
+    // ===== BEGIN parking =====
+    match /parkingRequests/{requestId} {
+      function validSubmission(d) {
+        return isActiveResident()
+          && d.keys().hasAll(['apartmentId', 'createdBy', 'plate', 'vehicleType',
+            'status', 'reason', 'submittedAt', 'reviewedAt', 'reviewedBy'])
+          && d.keys().hasOnly(['apartmentId', 'createdBy', 'plate', 'vehicleType',
+            'status', 'reason', 'submittedAt', 'reviewedAt', 'reviewedBy'])
+          && d.apartmentId is string
+          && d.apartmentId == myApartmentId()
+          && get(/databases/$(database)/documents/apartments/$(d.apartmentId)).data.active == true
+          && d.createdBy == request.auth.uid
+          && d.plate is string && d.plate.matches('[A-Z0-9]{5,12}')
+          && d.plate.matches('.*[0-9].*')
+          && requestId == d.apartmentId + '_' + d.plate
+          && d.vehicleType in ['CAR', 'MOTORBIKE']
+          && d.status == 'PENDING' && d.reason == null
+          && d.submittedAt == request.time && d.reviewedBy == null && d.reviewedAt == null;
+      }
+
+      function validReview(d) {
+        let platePath = /databases/$(database)/documents/approvedParkingPlates/$(resource.data.plate);
+        return isAdmin()
+          && resource.data.status == 'PENDING'
+          && d.reviewedBy == request.auth.uid && d.reviewedAt == request.time
+          && d.diff(resource.data).affectedKeys()
+              .hasOnly(['status', 'reason', 'reviewedBy', 'reviewedAt'])
+          && ((d.status == 'APPROVED' && d.reason == null
+                && !exists(platePath) && getAfter(platePath).data.requestId == requestId)
+              || (d.status == 'REJECTED' && d.reason is string
+                && d.reason.size() >= 1 && d.reason.size() <= 200));
+      }
+
+      allow read: if isAdmin()
+        || (isActiveResident() && resource.data.apartmentId == myApartmentId());
+      allow create: if validSubmission(request.resource.data);
+      allow update: if validReview(request.resource.data)
+        || (resource.data.status == 'REJECTED'
+          && resource.data.apartmentId == myApartmentId()
+          && validSubmission(request.resource.data));
+      allow delete: if false;
+    }
+
+    match /approvedParkingPlates/{plate} {
+      function matchesApproval(id) {
+        let requestPath = /databases/$(database)/documents/parkingRequests/$(id);
+        return get(requestPath).data.status == 'PENDING'
+          && getAfter(requestPath).data.status == 'APPROVED'
+          && getAfter(requestPath).data.plate == plate;
+      }
+
+      allow get: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['requestId'])
+        && request.resource.data.requestId is string
+        && matchesApproval(request.resource.data.requestId);
+      allow list, update, delete: if false;
+    }
+    // ===== END parking =====
+
     // ===== BEGIN default =====
     match /{document=**} {
       allow read, write: if false;

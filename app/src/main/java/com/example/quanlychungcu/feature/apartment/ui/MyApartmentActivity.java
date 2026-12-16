@@ -6,6 +6,7 @@ import android.widget.TextView;
 import com.example.quanlychungcu.R;
 import com.example.quanlychungcu.app.ChungCuApp;
 import com.example.quanlychungcu.app.SessionManager;
+import com.example.quanlychungcu.core.common.Routes;
 import com.example.quanlychungcu.core.common.UiState;
 import com.example.quanlychungcu.core.model.Apartment;
 import com.example.quanlychungcu.core.model.Role;
@@ -51,6 +52,9 @@ public class MyApartmentActivity extends ApartmentActivity {
         setContentView(R.layout.activity_apartment_detail);
         text(R.id.tvApartmentTitle).setText(R.string.apartment_mine_title);
         show(findViewById(R.id.btnApartmentEdit), false);
+        show(findViewById(R.id.btnApartmentParking), true);
+        findViewById(R.id.btnApartmentParking).setOnClickListener(
+                view -> Routes.open(this, Routes.PARKING));
         viewModel = getApartmentViewModel();
         findViewById(R.id.btnRetry).setOnClickListener(view -> loadApartment());
     }

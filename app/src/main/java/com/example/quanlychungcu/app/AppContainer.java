@@ -5,6 +5,8 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.example.quanlychungcu.feature.auth.data.AuthRepository;
 import com.example.quanlychungcu.feature.invoice.data.InvoiceRepository;
 
+import com.example.quanlychungcu.feature.parking.data.ParkingRepository;
+
 public class AppContainer {
     /*
      * Mẫu Repository lazy: field private và getter synchronized
@@ -119,6 +121,17 @@ public class AppContainer {
         return invoiceRepository;
     }
     // ===== END invoice =====
+
+    // ===== BEGIN parking =====
+    private ParkingRepository parkingRepository;
+
+    public synchronized ParkingRepository getParkingRepository() {
+        if (parkingRepository == null) {
+            parkingRepository = new ParkingRepository(firestore);
+        }
+        return parkingRepository;
+    }
+    // ===== END parking =====
 
     // ===== BEGIN ticket =====
     private com.example.quanlychungcu.feature.ticket.data.TicketRepository ticketRepository;

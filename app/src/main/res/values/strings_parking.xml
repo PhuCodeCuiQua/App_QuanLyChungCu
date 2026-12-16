@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="parking_resident_title">Đăng ký gửi xe</string>
+    <string name="parking_admin_title">Quản lý gửi xe</string>
+    <string name="parking_admin_intro">Tra cứu biển số hoặc xử lý các yêu cầu đang chờ.</string>
+    <string name="parking_apartment">Căn hộ %1$s</string>
+    <string name="parking_plate">Biển số xe</string>
+    <string name="parking_motorbike">Xe máy</string>
+    <string name="parking_car">Ô tô</string>
+    <string name="parking_submit">Gửi yêu cầu</string>
+    <string name="parking_search">Tra cứu biển số</string>
+    <string name="parking_refresh">Làm mới</string>
+    <string name="parking_pending_list">Yêu cầu chờ duyệt</string>
+    <string name="parking_back">Quay lại</string>
+    <string name="parking_entries">Hồ sơ gửi xe</string>
+    <string name="parking_loading">Đang tải hồ sơ…</string>
+    <string name="parking_empty">Chưa có hồ sơ phù hợp.</string>
+    <string name="parking_load_error">Không tải được hồ sơ. Vui lòng thử lại.</string>
+    <string name="parking_no_apartment">Bạn cần được gán căn hộ trước khi đăng ký gửi xe.</string>
+    <string name="parking_invalid_plate">Nhập biển số từ 5 đến 12 ký tự chữ hoặc số, có ít nhất một chữ số.</string>
+    <string name="parking_approved">Đã duyệt</string>
+    <string name="parking_pending">Chờ duyệt</string>
+    <string name="parking_rejected">Từ chối</string>
+    <string name="parking_reviewed">Đã cập nhật yêu cầu.</string>
+    <string name="parking_submitted">Đã gửi yêu cầu đăng ký xe.</string>
+    <string name="parking_save_error">Không cập nhật được yêu cầu. Vui lòng thử lại.</string>
+    <string name="parking_submit_error">Không gửi được yêu cầu. Kiểm tra xem biển số đã được đăng ký cho căn hộ này chưa.</string>
+    <string name="parking_plate_used">Biển số này đã được duyệt cho một căn hộ.</string>
+    <string name="parking_already_reviewed">Yêu cầu đã thay đổi. Vui lòng kiểm tra lại.</string>
+    <string name="parking_approve">Duyệt</string>
+    <string name="parking_reject">Từ chối</string>
+    <string name="parking_approve_title">Duyệt đăng ký gửi xe</string>
+    <string name="parking_reject_title">Từ chối đăng ký gửi xe</string>
+    <string name="parking_approve_message">Duyệt biển số %1$s cho căn hộ %2$s?</string>
+    <string name="parking_reason">Lý do từ chối</string>
+    <string name="parking_reason_required">Vui lòng nhập lý do từ chối.</string>
+    <string name="parking_reason_value">Lý do: %1$s</string>
+    <string name="parking_card_details">Căn %1$s · %2$s · %3$s</string>
+</resources>

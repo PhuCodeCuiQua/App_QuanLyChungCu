@@ -82,6 +82,16 @@
                     android:textAppearance="@style/TextAppearance.QuanLyChungCu.Body" />
 
                 <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnApartmentParking"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:minHeight="@dimen/min_touch_target"
+                    android:text="@string/parking_resident_title"
+                    android:visibility="gone" />
+
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnApartmentEdit"
                     style="@style/Widget.QuanLyChungCu.Button"
                     android:layout_width="wrap_content"

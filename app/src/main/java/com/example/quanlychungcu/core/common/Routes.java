@@ -27,6 +27,7 @@ public final class Routes {
     public static final String INVOICE_RESIDENT = "INVOICE_RESIDENT";
     public static final String DASHBOARD = "DASHBOARD";
     public static final String TICKET_ADMIN = "TICKET_ADMIN";
+    public static final String PARKING = "PARKING";
     public static final String TICKET_LIST = "TICKET_LIST";
     public static final String TICKET_CREATE = "TICKET_CREATE";
 
@@ -48,6 +49,7 @@ public final class Routes {
         ROUTES.put(INVOICE_RESIDENT, "com.example.quanlychungcu.feature.invoice.ui.InvoiceResidentListActivity");
         ROUTES.put(DASHBOARD, "com.example.quanlychungcu.feature.invoice.ui.DashboardActivity");
         ROUTES.put(TICKET_ADMIN, "com.example.quanlychungcu.feature.ticket.ui.TicketAdminListActivity");
+        ROUTES.put(PARKING, "com.example.quanlychungcu.feature.parking.ui.ParkingActivity");
         ROUTES.put(TICKET_LIST, "com.example.quanlychungcu.feature.ticket.ui.TicketListActivity");
         ROUTES.put(TICKET_CREATE, "com.example.quanlychungcu.feature.ticket.ui.TicketCreateActivity");
     }

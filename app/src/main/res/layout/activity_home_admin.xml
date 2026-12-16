@@ -127,6 +127,15 @@
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHomeParking"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:minHeight="@dimen/min_touch_target"
+            android:text="@string/parking_admin_title" />
+
         <View style="@style/Home.Divider" android:layout_marginTop="20dp" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnHomeLogout"
