@@ -9,6 +9,8 @@ import com.example.quanlychungcu.core.model.Limits;
 import com.example.quanlychungcu.core.model.Ticket;
 import com.example.quanlychungcu.core.model.TicketCategory;
 import com.example.quanlychungcu.core.model.TicketStatus;
+import com.example.quanlychungcu.feature.ticket.model.TicketEvent;
+import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -16,6 +18,8 @@ import com.google.firebase.firestore.ListenerRegistration;
 import com.google.firebase.firestore.Query;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -69,9 +73,21 @@ public final class TicketRepository {
         ticket.setCreatedAt(null);
         ticket.setUpdatedAt(null);
 
+        Map<String, Object> fields = new HashMap<>();
+        fields.put("apartmentId", ticket.getApartmentId());
+        fields.put("createdBy", ticket.getCreatedBy());
+        fields.put("title", ticket.getTitle());
+        fields.put("description", ticket.getDescription());
+        fields.put("category", ticket.getCategory());
+        fields.put("imageUrls", ticket.getImageUrls());
+        fields.put("status", TicketStatus.OPEN);
+        fields.put("resolution", null);
+        fields.put("createdAt", FieldValue.serverTimestamp());
+        fields.put("updatedAt", FieldValue.serverTimestamp());
+
         firestore.collection(FirestoreCollections.TICKETS)
                 .document(ticketId)
-                .set(ticket)
+                .set(fields)
                 .addOnSuccessListener(unused -> callback.onSuccess(ticketId))
                 .addOnFailureListener(exception ->
                         callback.onError(applicationContext.getString(R.string.ticket_error_create)));
@@ -112,6 +128,51 @@ public final class TicketRepository {
                         callback.onError(applicationContext.getString(R.string.ticket_error_load)));
     }
 
+    public void getOverdueTickets(DataCallback<List<Ticket>> callback) {
+        firestore.collection(FirestoreCollections.TICKETS)
+                .whereIn("status", Arrays.asList(TicketStatus.OPEN, TicketStatus.IN_PROGRESS))
+                .whereLessThan("dueAt", new Date())
+                .orderBy("dueAt")
+                .limit(LIST_LIMIT)
+                .get()
+                .addOnSuccessListener(result -> deliverTickets(result.getDocuments(), callback))
+                .addOnFailureListener(error -> callback.onError(applicationContext.getString(R.string.ticket_error_load)));
+    }
+
+    public ListenerRegistration listenHistory(String ticketId, DataCallback<List<TicketEvent>> callback) {
+        return firestore.collection(FirestoreCollections.TICKETS).document(ticketId)
+                .collection("history").orderBy("createdAt", Query.Direction.DESCENDING).limit(LIST_LIMIT)
+                .addSnapshotListener((result, error) -> {
+                    if (error != null || result == null) {
+                        callback.onError(applicationContext.getString(R.string.ticket_error_load));
+                    } else {
+                        callback.onSuccess(result.toObjects(TicketEvent.class));
+                    }
+                });
+    }
+
+    public void assign(String ticketId, String assignee, Date dueAt, DataCallback<Void> callback) {
+        Map<String, Object> updates = new HashMap<>();
+        updates.put("assignee", assignee);
+        updates.put("dueAt", dueAt);
+        saveWithHistory(ticketId, "ASSIGNMENT", updates, callback);
+    }
+
+    private void saveWithHistory(String ticketId, String kind, Map<String, Object> updates,
+                                 DataCallback<Void> callback) {
+        DocumentReference ticket = firestore.collection(FirestoreCollections.TICKETS).document(ticketId);
+        DocumentReference history = ticket.collection("history").document();
+        Map<String, Object> event = new HashMap<>(updates);
+        event.put("kind", kind);
+        event.put("createdAt", FieldValue.serverTimestamp());
+        updates.put("lastEventId", history.getId());
+        updates.put("updatedAt", FieldValue.serverTimestamp());
+        firestore.batch().update(ticket, updates).set(history, event).commit()
+                .addOnSuccessListener(unused -> callback.onSuccess(null))
+                .addOnFailureListener(error ->
+                        callback.onError(applicationContext.getString(R.string.ticket_error_update)));
+    }
+
     public void updateStatus(String ticketId, String newStatus, String resolution,
                              DataCallback<Void> callback) {
         if (ticketId == null || ticketId.trim().isEmpty()) {
@@ -127,14 +188,7 @@ public final class TicketRepository {
         Map<String, Object> updates = new HashMap<>();
         updates.put("status", newStatus);
         updates.put("resolution", resolution);
-        updates.put("updatedAt", FieldValue.serverTimestamp());
-
-        firestore.collection(FirestoreCollections.TICKETS)
-                .document(ticketId)
-                .update(updates)
-                .addOnSuccessListener(unused -> callback.onSuccess(null))
-                .addOnFailureListener(exception ->
-                        callback.onError(applicationContext.getString(R.string.ticket_error_update)));
+        saveWithHistory(ticketId, "STATUS", updates, callback);
     }
 
     private void deliverTickets(List<DocumentSnapshot> documents,

@@ -26,9 +26,7 @@
 
             <TextView
                 android:id="@+id/tvInvoiceResidentStatus"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.QuanLyChungCu.Caption" />
+                style="@style/Widget.QuanLyChungCu.ServiceStatus" />
         </LinearLayout>
 
         <TextView

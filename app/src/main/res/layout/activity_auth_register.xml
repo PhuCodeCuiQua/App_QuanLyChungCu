@@ -3,7 +3,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/registerRoot"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface">
 
     <ScrollView
         android:layout_width="0dp"
@@ -17,21 +18,51 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center_vertical"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
             android:orientation="vertical"
-            android:padding="@dimen/space_large">
+            android:paddingHorizontal="@dimen/space_large"
+            android:paddingTop="32dp"
+            android:paddingBottom="@dimen/space_large">
 
-            <TextView
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="@string/auth_register_title"
-                android:textAppearance="@style/TextAppearance.QuanLyChungCu.Title" />
+                android:layout_marginBottom="@dimen/space_small"
+                android:background="@drawable/bg_home_feature"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/auth_subtitle"
+                    android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
+                    android:textColor="?attr/colorOnSecondaryContainer"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_small"
+                    android:accessibilityHeading="true"
+                    android:text="@string/auth_register_title"
+                    android:textColor="?attr/colorOnSecondaryContainer"
+                    android:textSize="29sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_small"
+                    android:text="@string/auth_register_intro"
+                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                    android:textColor="?attr/colorOnSecondaryContainer" />
+            </LinearLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilDisplayName"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.QuanLyChungCu.FeatureField"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_large"
@@ -50,7 +81,7 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilEmail"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.QuanLyChungCu.FeatureField"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_large"
@@ -69,7 +100,7 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilPassword"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.QuanLyChungCu.FeatureField"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_medium"
@@ -89,7 +120,7 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilConfirmPassword"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.QuanLyChungCu.FeatureField"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_medium"
@@ -116,15 +147,15 @@
                 android:minHeight="@dimen/min_touch_target"
                 android:text="@string/auth_register_title" />
 
-            <TextView
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/tvBackToLogin"
+                style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_small"
                 android:gravity="center"
                 android:minHeight="@dimen/min_touch_target"
-                android:text="@string/auth_register_back_to_login"
-                android:textAppearance="@style/TextAppearance.QuanLyChungCu.Body" />
+                android:text="@string/auth_register_back_to_login" />
         </LinearLayout>
     </ScrollView>
 

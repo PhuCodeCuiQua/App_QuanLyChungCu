@@ -18,14 +18,12 @@
             android:text="@string/invoice_resident_back" />
 
         <TextView
+            style="@style/Widget.QuanLyChungCu.ServiceScreenTitle"
             android:id="@+id/tvInvoiceResidentTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:accessibilityHeading="true"
-            android:text="@string/invoice_resident_title"
-            android:textAppearance="@style/TextAppearance.QuanLyChungCu.FeatureTitle" />
-
-        <View style="@style/Home.Divider" android:layout_marginTop="@dimen/space_small" />
+            android:text="@string/invoice_resident_title" />
     </LinearLayout>
 
     <TextView
@@ -33,6 +31,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingHorizontal="@dimen/space_medium"
+        android:paddingTop="@dimen/space_small"
         android:paddingBottom="@dimen/space_small"
         android:textAppearance="@style/TextAppearance.QuanLyChungCu.Body" />
 

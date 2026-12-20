@@ -67,4 +67,16 @@
     <string name="ticket_error_create">Không thể gửi phản ánh, vui lòng thử lại.</string>
     <string name="ticket_error_load">Không thể tải danh sách phản ánh, vui lòng thử lại.</string>
     <string name="ticket_error_update">Không thể cập nhật phản ánh, vui lòng thử lại.</string>
+    <string name="ticket_assign">Phân công xử lý</string>
+    <string name="ticket_assignee">Người hoặc bộ phận phụ trách</string>
+    <string name="ticket_assignee_required">Nhập người hoặc bộ phận phụ trách.</string>
+    <string name="ticket_pick_due">Chọn hạn xử lý</string>
+    <string name="ticket_assignment_summary">Phụ trách: %1$s\nHạn xử lý: %2$s</string>
+    <string name="ticket_assignment_saved">Đã lưu phân công và hạn xử lý.</string>
+    <string name="ticket_unassigned">Chưa phân công</string>
+    <string name="ticket_overdue">Quá hạn</string>
+    <string name="ticket_history">Lịch sử cập nhật</string>
+    <string name="ticket_history_loading">Đang tải lịch sử…</string>
+    <string name="ticket_history_empty">Chưa có cập nhật.</string>
+    <string name="ticket_history_error">Không tải được lịch sử cập nhật.</string>
 </resources>

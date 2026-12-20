@@ -10,6 +10,7 @@ import com.example.quanlychungcu.core.common.DataCallback;
 import com.example.quanlychungcu.core.common.UiState;
 import com.example.quanlychungcu.core.model.Ticket;
 import com.example.quanlychungcu.feature.ticket.data.TicketRepository;
+import com.example.quanlychungcu.feature.ticket.model.TicketEvent;
 import com.google.firebase.firestore.ListenerRegistration;
 
 import java.util.List;
@@ -19,6 +20,8 @@ public final class TicketDetailViewModel extends ViewModel {
     private final String uid;
     private final String ticketId;
     private final MutableLiveData<UiState<Ticket>> ticket = new MutableLiveData<>();
+    private final MutableLiveData<UiState<List<TicketEvent>>> history = new MutableLiveData<>();
+    private ListenerRegistration historyListener;
     private ListenerRegistration listenerRegistration;
     private int listenGeneration;
 
@@ -32,6 +35,8 @@ public final class TicketDetailViewModel extends ViewModel {
         return ticket;
     }
 
+    public LiveData<UiState<List<TicketEvent>>> getHistory() { return history; }
+
     public void loadTicket() {
         removeListener();
         int generation = ++listenGeneration;
@@ -41,6 +46,19 @@ public final class TicketDetailViewModel extends ViewModel {
             ticket.setValue(UiState.error(null));
             return;
         }
+
+        history.setValue(UiState.loading());
+        historyListener = repository.listenHistory(ticketId, new DataCallback<List<TicketEvent>>() {
+            @Override public void onSuccess(List<TicketEvent> events) {
+                if (generation == listenGeneration) {
+                    history.setValue(events.isEmpty() ? UiState.empty() : UiState.success(events));
+                }
+            }
+
+            @Override public void onError(String message) {
+                if (generation == listenGeneration) history.setValue(UiState.error(message));
+            }
+        });
 
         listenerRegistration = repository.listenMyTickets(uid, new DataCallback<List<Ticket>>() {
             @Override
@@ -69,6 +87,10 @@ public final class TicketDetailViewModel extends ViewModel {
     }
 
     private void removeListener() {
+        if (historyListener != null) {
+            historyListener.remove();
+            historyListener = null;
+        }
         if (listenerRegistration != null) {
             listenerRegistration.remove();
             listenerRegistration = null;

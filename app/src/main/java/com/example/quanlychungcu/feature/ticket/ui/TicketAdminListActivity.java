@@ -144,6 +144,7 @@ public final class TicketAdminListActivity extends AppCompatActivity {
     }
 
     private String statusForChip(int chipId) {
+        if (chipId == R.id.chipTicketAdminOverdue) return TicketAdminListViewModel.OVERDUE;
         if (chipId == R.id.chipTicketAdminOpen) {
             return TicketStatus.OPEN;
         }
@@ -157,6 +158,7 @@ public final class TicketAdminListActivity extends AppCompatActivity {
     }
 
     private String statusLabel(String status) {
+        if (TicketAdminListViewModel.OVERDUE.equals(status)) return getString(R.string.ticket_overdue);
         if (TicketStatus.OPEN.equals(status)) {
             return getString(R.string.ticket_status_open);
         }

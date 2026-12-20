@@ -1,0 +1,27 @@
+<resources>
+    <string name="payment_title">Đối soát thu phí</string>
+    <string name="payment_back">Quay lại</string>
+    <string name="payment_invoice">Căn %1$s · Kỳ %2$s\nTổng tiền: %3$s đ · %4$s</string>
+    <string name="payment_reference">Mã giao dịch hoặc số phiếu thu</string>
+    <string name="payment_reference_error">Nhập 1–100 ký tự: chữ, số, dấu chấm, gạch hoặc dấu /.</string>
+    <string name="payment_reason">Lý do xác nhận nhầm</string>
+    <string name="payment_reason_error">Nhập lý do điều chỉnh (tối đa 250 ký tự).</string>
+    <string name="payment_reverse">Hủy xác nhận thu</string>
+    <string name="payment_reverse_message">Hóa đơn sẽ trở về trạng thái chưa thu. Lần xác nhận cũ và bằng chứng vẫn được giữ trong lịch sử.</string>
+    <string name="payment_attach">Đính kèm ảnh bằng chứng</string>
+    <string name="payment_replace_proof">Đổi ảnh bằng chứng</string>
+    <string name="payment_remove_proof">Bỏ ảnh đính kèm</string>
+    <string name="payment_proof_ready">Đã đính kèm ảnh bằng chứng.</string>
+    <string name="payment_proof_error">Không đọc được ảnh hoặc ảnh sau khi nén vượt 250 KB.</string>
+    <string name="payment_view_proof">Xem bằng chứng</string>
+    <string name="payment_history">Lịch sử đối soát (30 mục gần nhất)</string>
+    <string name="payment_no_history">Chưa có sự kiện đối soát.</string>
+    <string name="payment_event_confirmed">Đã xác nhận thu · Mã %1$s</string>
+    <string name="payment_event_reversed">Đã hủy xác nhận · Lý do: %1$s</string>
+    <string name="payment_event_details">%1$s\n%2$s\nNgười thực hiện: %3$s</string>
+    <string name="payment_saved">Đã lưu đối soát.</string>
+    <string name="payment_reload">Làm mới</string>
+    <string name="payment_loading">Đang xử lý…</string>
+    <string name="payment_error">Không tải hoặc lưu được. Bấm Làm mới để kiểm tra trạng thái mới nhất.</string>
+    <string name="payment_empty_message"> </string>
+</resources>

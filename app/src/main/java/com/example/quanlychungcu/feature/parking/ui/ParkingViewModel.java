@@ -10,6 +10,7 @@ import com.example.quanlychungcu.feature.parking.data.ParkingRepository;
 import com.example.quanlychungcu.feature.parking.model.ParkingRequest;
 
 import java.util.Comparator;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
@@ -71,6 +72,18 @@ public final class ParkingViewModel extends ViewModel {
         if (isSaving()) return;
         operation.setValue(UiState.loading());
         repository.review(entry, uid, approved, reason, mutation());
+    }
+
+    public void requestEnd(ParkingRequest entry, String plate, String type) {
+        if (isSaving()) return;
+        operation.setValue(UiState.loading());
+        repository.requestEnd(entry, uid, plate, type, mutation());
+    }
+
+    public void confirmEnd(ParkingRequest entry, Date endDate) {
+        if (isSaving()) return;
+        operation.setValue(UiState.loading());
+        repository.confirmEnd(entry, uid, endDate, mutation());
     }
 
     public void consumeOperation() { operation.setValue(UiState.empty()); }

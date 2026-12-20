@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="amenity_header">#163448</color>
+    <color name="amenity_header_secondary">#D7E8F0</color>
+    <color name="amenity_action">#00685F</color>
+    <color name="amenity_pool_surface">#D8F0FF</color>
+    <color name="amenity_pool_ink">#124565</color>
+    <color name="amenity_gym_surface">#D8F5E7</color>
+    <color name="amenity_gym_ink">#164F3D</color>
+    <color name="amenity_pending_surface">#FFF0CC</color>
+    <color name="amenity_pending_ink">#644500</color>
+
+    <style name="Widget.QuanLyChungCu.AmenityTile" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minHeight">64dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:padding">@dimen/space_medium</item>
+        <item name="android:background">@drawable/bg_amenity_surface</item>
+        <item name="android:textAppearance">@style/TextAppearance.Material3.TitleMedium</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

@@ -17,6 +17,9 @@ public class AdminHomeActivity extends HomeActivity {
 
     @Override
     protected void setupMenu() {
+        bindRoute(R.id.btnHomeAmenity, Routes.AMENITIES);
+        bindRoute(R.id.btnHomeCardRequest, Routes.RESIDENT_CARDS);
+        bindRoute(R.id.btnHomeMove, Routes.MOVING);
         bindRoute(R.id.btnHomeParking, Routes.PARKING);
         bindRoute(R.id.btnHomeApartments, Routes.APARTMENTS);
         bindRoute(R.id.btnHomeResidentApproval, Routes.RESIDENT_APPROVAL);

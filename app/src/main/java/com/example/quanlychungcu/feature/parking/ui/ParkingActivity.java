@@ -1,10 +1,12 @@
 package com.example.quanlychungcu.feature.parking.ui;
 
+import android.app.DatePickerDialog;
 import android.os.Bundle;
 import android.text.InputFilter;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.RadioGroup;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -20,6 +22,7 @@ import com.example.quanlychungcu.core.common.UiState;
 import com.example.quanlychungcu.core.model.Role;
 import com.example.quanlychungcu.core.model.UserStatus;
 import com.example.quanlychungcu.core.ui.InsetsHelper;
+import com.example.quanlychungcu.core.ui.ServiceRequestStatus;
 import com.example.quanlychungcu.feature.parking.data.ParkingRepository;
 import com.example.quanlychungcu.feature.parking.model.ParkingRequest;
 import com.google.android.material.button.MaterialButton;
@@ -27,9 +30,14 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.Date;
 import java.util.List;
 
 public final class ParkingActivity extends AppCompatActivity {
+    private static final ZoneId PARKING_ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
     private ParkingViewModel viewModel;
     private boolean admin;
     private String apartmentId;
@@ -143,11 +151,18 @@ public final class ParkingActivity extends AppCompatActivity {
         View card = getLayoutInflater().inflate(R.layout.item_parking_request, rows, false);
         ((TextView) card.findViewById(R.id.tvParkingCardPlate)).setText(entry.plate);
         int type = ParkingRequest.CAR.equals(entry.vehicleType) ? R.string.parking_car : R.string.parking_motorbike;
-        int status = ParkingRequest.APPROVED.equals(entry.status) ? R.string.parking_approved
-                : ParkingRequest.REJECTED.equals(entry.status) ? R.string.parking_rejected
-                : R.string.parking_pending;
+        int status;
+        switch (entry.status) {
+            case ParkingRequest.APPROVED: status = R.string.parking_approved; break;
+            case ParkingRequest.REJECTED: status = R.string.parking_rejected; break;
+            case ParkingRequest.END_PENDING: status = entry.replacementPlate == null
+                    ? R.string.parking_end_pending : R.string.parking_change_pending; break;
+            case ParkingRequest.ENDED: status = R.string.parking_ended; break;
+            default: status = R.string.parking_pending; break;
+        }
         ((TextView) card.findViewById(R.id.tvParkingCardDetails)).setText(
-                getString(R.string.parking_card_details, entry.apartmentId, getString(type), getString(status)));
+                getString(R.string.parking_card_details, entry.apartmentId, getString(type)));
+        ServiceRequestStatus.bind(card.findViewById(R.id.tvParkingCardStatus), status, entry.status);
         TextView reason = card.findViewById(R.id.tvParkingCardReason);
         if (entry.reason != null && !entry.reason.isEmpty()) {
             reason.setText(getString(R.string.parking_reason_value, entry.reason));
@@ -158,7 +173,96 @@ public final class ParkingActivity extends AppCompatActivity {
             card.findViewById(R.id.btnParkingApprove).setOnClickListener(view -> review(entry, true));
             card.findViewById(R.id.btnParkingReject).setOnClickListener(view -> review(entry, false));
         }
+        if (entry.endedOn != null) {
+            String date = entry.endedOn.toInstant().atZone(PARKING_ZONE).toLocalDate()
+                    .format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+            reason.setText(getString(R.string.parking_ended_on, date));
+            reason.setVisibility(View.VISIBLE);
+        } else if (entry.replacementPlate != null) {
+            reason.setText(getString(R.string.parking_replacement_plate, entry.replacementPlate));
+            reason.setVisibility(View.VISIBLE);
+        }
+        bindLifecycleActions(card, entry);
+
         rows.addView(card);
+    }
+
+    private void bindLifecycleActions(View card, ParkingRequest entry) {
+        MaterialButton first = card.findViewById(R.id.btnParkingReject);
+        MaterialButton second = card.findViewById(R.id.btnParkingApprove);
+        if (!admin && ParkingRequest.APPROVED.equals(entry.status)) {
+            card.findViewById(R.id.parkingReviewActions).setVisibility(View.VISIBLE);
+            first.setText(R.string.parking_stop);
+            first.setOnClickListener(view -> new MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.parking_stop)
+                    .setMessage(R.string.parking_end_notice)
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .setPositiveButton(R.string.parking_submit,
+                            (dialog, which) -> viewModel.requestEnd(entry, null, null))
+                    .show());
+            second.setText(R.string.parking_change);
+            second.setOnClickListener(view -> showReplacementDialog(entry));
+        } else if (admin && ParkingRequest.END_PENDING.equals(entry.status)) {
+            card.findViewById(R.id.parkingReviewActions).setVisibility(View.VISIBLE);
+            first.setVisibility(View.GONE);
+            second.setText(R.string.parking_confirm_end);
+            second.setOnClickListener(view -> showEndDatePicker(entry));
+        } else if (!admin && ParkingRequest.ENDED.equals(entry.status) && entry.replacementPlate != null) {
+            card.findViewById(R.id.parkingReviewActions).setVisibility(View.VISIBLE);
+            first.setVisibility(View.GONE);
+            second.setText(R.string.parking_prepare_replacement);
+            second.setOnClickListener(view -> {
+                plateInput.setText(entry.replacementPlate);
+                plateLayout.setError(null);
+                RadioGroup types = findViewById(R.id.rgParkingType);
+                types.check(ParkingRequest.CAR.equals(entry.replacementType)
+                        ? R.id.rbParkingCar : R.id.rbParkingMotorbike);
+                ((ScrollView) findViewById(R.id.parkingRoot)).smoothScrollTo(0, 0);
+            });
+        }
+    }
+
+    private void showReplacementDialog(ParkingRequest entry) {
+        View content = getLayoutInflater().inflate(R.layout.dialog_parking_change, null);
+        TextInputLayout layout = content.findViewById(R.id.tilParkingPlate);
+        TextInputEditText input = content.findViewById(R.id.etParkingPlate);
+        RadioGroup types = content.findViewById(R.id.rgParkingType);
+        androidx.appcompat.app.AlertDialog dialog = new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.parking_change)
+                .setView(content)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.parking_submit, null)
+                .show();
+        dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
+            String plate = ParkingViewModel.normalizePlate(input.getText().toString());
+            if (!ParkingViewModel.validPlate(plate) || plate.equals(entry.plate)) {
+                layout.setError(getString(plate.equals(entry.plate)
+                        ? R.string.parking_same_plate : R.string.parking_invalid_plate));
+                return;
+            }
+            String type = types.getCheckedRadioButtonId() == R.id.rbParkingCar
+                    ? ParkingRequest.CAR : ParkingRequest.MOTORBIKE;
+            dialog.dismiss();
+            viewModel.requestEnd(entry, plate, type);
+        });
+    }
+
+    private void showEndDatePicker(ParkingRequest entry) {
+        if (viewModel.isSaving()) return;
+        LocalDate today = LocalDate.now(PARKING_ZONE);
+        DatePickerDialog picker = new DatePickerDialog(this, (view, year, month, day) -> {
+            LocalDate date = LocalDate.of(year, month + 1, day);
+            Date endedOn = Date.from(date.atStartOfDay(PARKING_ZONE).toInstant());
+            viewModel.confirmEnd(entry, endedOn);
+        }, today.getYear(), today.getMonthValue() - 1, today.getDayOfMonth());
+        picker.setTitle(R.string.parking_confirm_end);
+        ZoneId deviceZone = ZoneId.systemDefault();
+        picker.getDatePicker().setMaxDate(today.atStartOfDay(deviceZone).toInstant().toEpochMilli());
+        if (entry.reviewedAt != null) {
+            LocalDate firstDay = entry.reviewedAt.toInstant().atZone(PARKING_ZONE).toLocalDate();
+            picker.getDatePicker().setMinDate(firstDay.atStartOfDay(deviceZone).toInstant().toEpochMilli());
+        }
+        picker.show();
     }
 
     private void review(ParkingRequest entry, boolean approve) {
@@ -193,7 +297,7 @@ public final class ParkingActivity extends AppCompatActivity {
         action.setEnabled(state.getStatus() != UiState.Status.LOADING);
         if (state.getStatus() == UiState.Status.SUCCESS) {
             if (!admin) plateInput.setText("");
-            Toast.makeText(this, admin ? R.string.parking_reviewed : R.string.parking_submitted,
+            Toast.makeText(this, admin ? R.string.parking_reviewed : R.string.parking_updated,
                     Toast.LENGTH_SHORT).show();
             viewModel.consumeOperation();
         } else if (state.getStatus() == UiState.Status.ERROR) {

@@ -9,6 +9,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.example.quanlychungcu.core.ui.ServiceRequestStatus;
 import com.example.quanlychungcu.R;
 import com.example.quanlychungcu.app.ChungCuApp;
 import com.example.quanlychungcu.app.SessionManager;
@@ -16,6 +17,7 @@ import com.example.quanlychungcu.core.common.IntentKeys;
 import com.example.quanlychungcu.core.common.UiState;
 import com.example.quanlychungcu.core.image.ImageLoader;
 import com.example.quanlychungcu.core.model.Ticket;
+import com.example.quanlychungcu.feature.ticket.model.TicketEvent;
 import com.example.quanlychungcu.core.model.TicketCategory;
 import com.example.quanlychungcu.core.model.TicketStatus;
 import com.example.quanlychungcu.core.ui.InsetsHelper;
@@ -99,6 +101,7 @@ public final class TicketDetailActivity extends AppCompatActivity {
 
     private void observeViewModel() {
         viewModel.getTicket().observe(this, this::renderTicket);
+        viewModel.getHistory().observe(this, this::renderHistory);
     }
 
     private void loadData() {
@@ -129,8 +132,7 @@ public final class TicketDetailActivity extends AppCompatActivity {
         title.setText(valueOrUnavailable(ticket.getTitle()));
         description.setText(valueOrUnavailable(ticket.getDescription()));
         category.setText(categoryLabel(ticket.getCategory()));
-        status.setText(statusLabel(ticket.getStatus()));
-        status.setTextColor(getColor(statusColor(ticket.getStatus())));
+        ServiceRequestStatus.bind(status, statusLabel(ticket.getStatus()), ticket.getStatus());
         createdAt.setText(ticket.getCreatedAt() == null
                 ? getString(R.string.ticket_value_unavailable)
                 : new SimpleDateFormat("dd/MM/yyyy HH:mm", new Locale("vi", "VN"))
@@ -143,6 +145,35 @@ public final class TicketDetailActivity extends AppCompatActivity {
             resolution.setText(resolutionText);
         }
         bindImages(ticket.getImageUrls());
+    }
+
+    private void renderHistory(UiState<List<TicketEvent>> state) {
+        TextView history = findViewById(R.id.tvTicketHistory);
+        if (state.getStatus() == UiState.Status.LOADING) {
+            history.setText(R.string.ticket_history_loading);
+        } else if (state.getStatus() == UiState.Status.ERROR) {
+            history.setText(R.string.ticket_history_error);
+        } else if (state.getStatus() == UiState.Status.EMPTY) {
+            history.setText(R.string.ticket_history_empty);
+        } else {
+            SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy HH:mm", new Locale("vi", "VN"));
+            format.setTimeZone(java.util.TimeZone.getTimeZone("Asia/Ho_Chi_Minh"));
+            StringBuilder text = new StringBuilder();
+            for (TicketEvent event : state.getData()) {
+                if (text.length() > 0) text.append("\n\n");
+                if (event.createdAt != null) text.append(format.format(event.createdAt)).append('\n');
+                if ("ASSIGNMENT".equals(event.kind) && event.dueAt != null) {
+                    text.append(getString(R.string.ticket_assignment_summary, event.assignee,
+                            format.format(event.dueAt)));
+                } else {
+                    text.append(statusLabel(event.status));
+                    if (event.resolution != null && !event.resolution.isEmpty()) {
+                        text.append('\n').append(event.resolution);
+                    }
+                }
+            }
+            history.setText(text);
+        }
     }
 
     private void bindImages(List<String> imageUrls) {
@@ -199,18 +230,6 @@ public final class TicketDetailActivity extends AppCompatActivity {
         return valueOrUnavailable(value);
     }
 
-    private int statusColor(String value) {
-        if (TicketStatus.OPEN.equals(value)) {
-            return R.color.status_open;
-        }
-        if (TicketStatus.IN_PROGRESS.equals(value)) {
-            return R.color.status_in_progress;
-        }
-        if (TicketStatus.RESOLVED.equals(value)) {
-            return R.color.status_resolved;
-        }
-        return R.color.on_surface;
-    }
 
     private String valueOrUnavailable(String value) {
         return value == null || value.isEmpty()

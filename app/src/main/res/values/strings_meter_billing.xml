@@ -1,0 +1,34 @@
+<resources>
+    <string name="meter_back">Quay lại</string>
+    <string name="meter_title">Chốt chỉ số và lập hóa đơn</string>
+    <string name="meter_intro">Nhập đơn giá và phí dùng chung cho đợt này. Chỉ số dùng số nguyên theo kWh và m³.</string>
+    <string name="meter_period">Kỳ hóa đơn (YYYY-MM)</string>
+    <string name="meter_electric_rate">Đơn giá điện (đ/kWh)</string>
+    <string name="meter_water_rate">Đơn giá nước (đ/m³)</string>
+    <string name="meter_service">Phí dịch vụ/căn (đ, tùy chọn)</string>
+    <string name="meter_parking">Phí gửi xe/căn (đ, tùy chọn)</string>
+    <string name="meter_due">Hạn thanh toán: %1$s</string>
+    <string name="meter_due_label">Chọn hạn thanh toán</string>
+    <string name="meter_preview">Xem trước</string>
+    <string name="meter_issue">Phát hành hóa đơn</string>
+    <string name="meter_preview_required">Xem trước để kiểm tra chỉ số và hóa đơn trùng.</string>
+    <string name="meter_number_error">Nhập số nguyên từ 0 đến %1$d.</string>
+    <string name="meter_period_error">Nhập kỳ theo dạng YYYY-MM.</string>
+    <string name="meter_loading">Đang xử lý…</string>
+    <string name="meter_load_error">Không tải hoặc lưu được dữ liệu. Bấm Xem trước để thử lại.</string>
+    <string name="meter_duplicate">Đã có hóa đơn kỳ này</string>
+    <string name="meter_missing">Thiếu chỉ số điện hoặc nước</string>
+    <string name="meter_invalid_amount">Tổng bằng 0 hoặc có khoản vượt giới hạn</string>
+    <string name="meter_amounts">Điện %1$s đ · Nước %2$s đ\nDịch vụ %3$s đ · Gửi xe %4$s đ\nTổng %5$s đ</string>
+    <string name="meter_preview_summary">Đủ điều kiện: %1$d · Thiếu chỉ số: %2$d\nĐã có hóa đơn: %3$d · Số tiền không hợp lệ: %4$d\nTổng dự kiến: %5$s đ</string>
+    <string name="meter_edit">Nhập hoặc sửa chỉ số</string>
+    <string name="meter_edit_title">Chốt chỉ số căn %1$s</string>
+    <string name="meter_save">Lưu chỉ số</string>
+    <string name="meter_decreasing">Chỉ số cuối kỳ phải lớn hơn hoặc bằng chỉ số đầu kỳ.</string>
+    <string name="meter_issue_message">Phát hành cho %1$d căn đủ điều kiện trong bản xem trước?</string>
+    <string name="meter_result">Đã phát hành: %1$d · Trùng khi phát hành: %2$d · Không phát hành được: %3$d. Có thể xem trước lại để thử lại các căn chưa phát hành.</string>
+    <string name="meter_electric_start">Điện đầu kỳ (kWh)</string>
+    <string name="meter_electric_end">Điện cuối kỳ (kWh)</string>
+    <string name="meter_water_start">Nước đầu kỳ (m³)</string>
+    <string name="meter_water_end">Nước cuối kỳ (m³)</string>
+</resources>

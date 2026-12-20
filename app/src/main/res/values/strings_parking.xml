@@ -35,5 +35,18 @@
     <string name="parking_reason">Lý do từ chối</string>
     <string name="parking_reason_required">Vui lòng nhập lý do từ chối.</string>
     <string name="parking_reason_value">Lý do: %1$s</string>
-    <string name="parking_card_details">Căn %1$s · %2$s · %3$s</string>
+    <string name="parking_card_details">Căn %1$s · %2$s</string>
+    <string name="parking_stop">Ngừng gửi</string>
+    <string name="parking_change">Đổi xe</string>
+    <string name="parking_end_notice">Biển số sẽ được giải phóng khi Admin xác nhận ngày kết thúc.</string>
+    <string name="parking_change_notice">Sau khi Admin xác nhận kết thúc xe cũ, bạn có thể gửi đăng ký xe thay thế từ lịch sử.</string>
+    <string name="parking_same_plate">Biển số xe thay thế phải khác biển số hiện tại.</string>
+    <string name="parking_confirm_end">Xác nhận ngày kết thúc</string>
+    <string name="parking_end_pending">Chờ ngừng gửi</string>
+    <string name="parking_change_pending">Chờ đổi xe</string>
+    <string name="parking_ended">Đã kết thúc</string>
+    <string name="parking_ended_on">Ngày kết thúc: %1$s</string>
+    <string name="parking_replacement_plate">Biển số thay thế: %1$s</string>
+    <string name="parking_prepare_replacement">Điền thông tin xe thay thế</string>
+    <string name="parking_updated">Đã lưu yêu cầu.</string>
 </resources>

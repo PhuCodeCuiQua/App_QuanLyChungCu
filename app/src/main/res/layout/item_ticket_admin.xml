@@ -47,10 +47,7 @@
 
     <TextView
         android:id="@+id/tvTicketAdminStatus"
-        style="@style/TextAppearance.QuanLyChungCu.Body"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_small" />
+        style="@style/Widget.QuanLyChungCu.ServiceStatus" />
 
     <TextView
         android:id="@+id/tvTicketAdminCreatedAtLabel"

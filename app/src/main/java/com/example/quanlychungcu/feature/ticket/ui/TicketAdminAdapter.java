@@ -7,9 +7,9 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.quanlychungcu.core.ui.ServiceRequestStatus;
 import com.example.quanlychungcu.R;
 import com.example.quanlychungcu.core.model.Ticket;
 import com.example.quanlychungcu.core.model.TicketCategory;
@@ -44,8 +44,7 @@ public final class TicketAdminAdapter
         holder.title.setText(valueOrUnavailable(context, ticket.getTitle()));
         holder.apartment.setText(valueOrUnavailable(context, ticket.getApartmentId()));
         holder.category.setText(categoryLabel(context, ticket.getCategory()));
-        holder.status.setText(statusLabel(context, ticket.getStatus()));
-        holder.status.setTextColor(ContextCompat.getColor(context, statusColor(ticket.getStatus())));
+        ServiceRequestStatus.bind(holder.status, statusLabel(context, ticket.getStatus()), ticket.getStatus());
         holder.createdAt.setText(ticket.getCreatedAt() == null
                 ? context.getString(R.string.ticket_value_unavailable)
                 : new SimpleDateFormat("dd/MM/yyyy HH:mm", new Locale("vi", "VN"))
@@ -101,18 +100,6 @@ public final class TicketAdminAdapter
         return valueOrUnavailable(context, status);
     }
 
-    private int statusColor(String status) {
-        if (TicketStatus.OPEN.equals(status)) {
-            return R.color.status_open;
-        }
-        if (TicketStatus.IN_PROGRESS.equals(status)) {
-            return R.color.status_in_progress;
-        }
-        if (TicketStatus.RESOLVED.equals(status)) {
-            return R.color.status_resolved;
-        }
-        return R.color.on_surface;
-    }
 
     private String valueOrUnavailable(Context context, String value) {
         return value == null || value.isEmpty()

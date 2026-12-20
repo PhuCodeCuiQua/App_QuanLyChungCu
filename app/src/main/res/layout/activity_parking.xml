@@ -19,76 +19,89 @@
             android:layout_height="wrap_content"
             android:minHeight="@dimen/min_touch_target"
             android:text="@string/parking_back" />
-        <LinearLayout
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.QuanLyChungCu.ServiceHeader"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_home_feature"
-            android:orientation="vertical"
-            android:padding="@dimen/space_medium">
+            android:layout_height="wrap_content">
 
-            <TextView
-                android:id="@+id/tvParkingTitle"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:accessibilityHeading="true"
-                android:textAppearance="@style/TextAppearance.QuanLyChungCu.FeatureTitle" />
-            <TextView
-                android:id="@+id/tvParkingSubtitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
-        </LinearLayout>
+                android:orientation="vertical"
+                android:padding="@dimen/space_large">
 
-        <LinearLayout
-            android:id="@+id/parkingForm"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_large"
-            android:orientation="vertical">
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilParkingPlate"
-                style="@style/Widget.QuanLyChungCu.FeatureField"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="@string/parking_plate">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etParkingPlate"
+                <TextView
+                    android:id="@+id/tvParkingTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textCapCharacters"
-                    android:minHeight="@dimen/min_touch_target" />
-            </com.google.android.material.textfield.TextInputLayout>
-            <RadioGroup
-                android:id="@+id/rgParkingType"
+                    android:accessibilityHeading="true"
+                    android:textAppearance="@style/TextAppearance.QuanLyChungCu.ServiceTitle" />
+                <TextView
+                    android:id="@+id/tvParkingSubtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_small"
+                    android:textAppearance="@style/TextAppearance.QuanLyChungCu.ServiceSubtitle" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/parkingForm"
+            style="@style/Widget.QuanLyChungCu.ServiceForm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium">
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:checkedButton="@+id/rbParkingMotorbike"
-                android:orientation="horizontal">
+                android:orientation="vertical"
+                android:padding="@dimen/space_medium">
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilParkingPlate"
+                    style="@style/Widget.QuanLyChungCu.FeatureField"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/parking_plate">
 
-                <com.google.android.material.radiobutton.MaterialRadioButton
-                    android:id="@+id/rbParkingMotorbike"
-                    android:layout_width="wrap_content"
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etParkingPlate"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textCapCharacters"
+                        android:minHeight="@dimen/min_touch_target" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <RadioGroup
+                    android:id="@+id/rgParkingType"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:checkedButton="@+id/rbParkingMotorbike"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.radiobutton.MaterialRadioButton
+                        android:id="@+id/rbParkingMotorbike"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="@dimen/min_touch_target"
+                        android:text="@string/parking_motorbike" />
+                    <com.google.android.material.radiobutton.MaterialRadioButton
+                        android:id="@+id/rbParkingCar"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="@dimen/min_touch_target"
+                        android:text="@string/parking_car" />
+                </RadioGroup>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnParkingAction"
+                    android:layout_marginTop="@dimen/space_small"
+                    style="@style/Widget.QuanLyChungCu.ServiceAction"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:minHeight="@dimen/min_touch_target"
-                    android:text="@string/parking_motorbike" />
-                <com.google.android.material.radiobutton.MaterialRadioButton
-                    android:id="@+id/rbParkingCar"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:minHeight="@dimen/min_touch_target"
-                    android:text="@string/parking_car" />
-            </RadioGroup>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnParkingAction"
-                style="@style/Widget.QuanLyChungCu.Button"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="@dimen/min_touch_target"
-                android:text="@string/parking_submit" />
-        </LinearLayout>
+                    android:text="@string/parking_submit" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <View style="@style/Home.Divider" android:layout_marginTop="@dimen/space_medium" />
 

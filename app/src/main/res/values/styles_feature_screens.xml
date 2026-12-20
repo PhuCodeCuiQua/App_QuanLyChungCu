@@ -33,4 +33,44 @@
         <item name="boxCornerRadiusBottomStart">12dp</item>
         <item name="boxCornerRadiusBottomEnd">12dp</item>
     </style>
+    <style name="Widget.QuanLyChungCu.ServiceHeader" parent="Widget.QuanLyChungCu.FeatureCard">
+        <item name="cardBackgroundColor">@color/amenity_header</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <style name="Widget.QuanLyChungCu.ServiceForm" parent="Widget.QuanLyChungCu.FeatureCard">
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainerLow</item>
+    </style>
+
+    <style name="Widget.QuanLyChungCu.ServiceAction" parent="Widget.QuanLyChungCu.Button">
+        <item name="backgroundTint">@color/amenity_action</item>
+        <item name="android:textColor">@android:color/white</item>
+    </style>
+
+    <style name="TextAppearance.QuanLyChungCu.ServiceTitle" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.QuanLyChungCu.ServiceSubtitle" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/amenity_header_secondary</item>
+    </style>
+
+    <style name="Widget.QuanLyChungCu.ServiceStatus" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_small</item>
+        <item name="android:layout_marginBottom">@dimen/space_small</item>
+        <item name="android:background">@drawable/bg_amenity_surface</item>
+        <item name="android:paddingHorizontal">@dimen/space_medium</item>
+        <item name="android:paddingVertical">4dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.Material3.LabelLarge</item>
+    </style>
+    <style name="Widget.QuanLyChungCu.ServiceScreenTitle" parent="">
+        <item name="android:background">@drawable/bg_amenity_surface</item>
+        <item name="android:backgroundTint">@color/amenity_header</item>
+        <item name="android:padding">@dimen/space_large</item>
+        <item name="android:textAppearance">@style/TextAppearance.QuanLyChungCu.ServiceTitle</item>
+        <item name="android:accessibilityHeading">true</item>
+    </style>
 </resources>

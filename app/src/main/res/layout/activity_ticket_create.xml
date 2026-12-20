@@ -26,13 +26,11 @@
                 android:text="@string/ticket_button_back" />
 
             <TextView
+                style="@style/Widget.QuanLyChungCu.ServiceScreenTitle"
                 android:id="@+id/tvTicketCreateScreenTitle"
-                android:textAppearance="@style/TextAppearance.QuanLyChungCu.FeatureTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:accessibilityHeading="true" />
-
-            <View style="@style/Home.Divider" android:layout_marginTop="@dimen/space_small" />
         </LinearLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -115,7 +113,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnTicketSubmit"
-            style="@style/Widget.QuanLyChungCu.Button"
+            style="@style/Widget.QuanLyChungCu.ServiceAction"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_large"

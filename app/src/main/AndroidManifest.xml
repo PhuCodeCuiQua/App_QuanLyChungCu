@@ -104,6 +104,24 @@
         <activity
             android:name=".feature.parking.ui.ParkingActivity"
             android:exported="false" />
+        <activity
+            android:name=".feature.invoice.ui.MeterBillingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.invoice.ui.PaymentReconciliationActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.moving.ui.MoveActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.cards.ui.CardRequestActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.amenities.ui.AmenityActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.notifications.ui.ResidentNotificationsActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

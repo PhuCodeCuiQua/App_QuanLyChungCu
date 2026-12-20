@@ -20,13 +20,11 @@
             android:text="@string/ticket_button_back" />
 
         <TextView
+            style="@style/Widget.QuanLyChungCu.ServiceScreenTitle"
             android:id="@+id/tvTicketDetailScreenTitle"
-            android:textAppearance="@style/TextAppearance.QuanLyChungCu.FeatureTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:accessibilityHeading="true" />
-
-        <View style="@style/Home.Divider" android:layout_marginTop="@dimen/space_small" />
     </LinearLayout>
 
     <FrameLayout
@@ -71,10 +69,7 @@
 
                 <TextView
                     android:id="@+id/tvTicketDetailStatus"
-                    style="@style/TextAppearance.QuanLyChungCu.Body"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_small" />
+                    style="@style/Widget.QuanLyChungCu.ServiceStatus" />
 
                 <TextView
                     android:id="@+id/tvTicketDetailCreatedAtLabel"
@@ -125,6 +120,21 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content" />
                 </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:accessibilityHeading="true"
+                    android:text="@string/ticket_history"
+                    android:textAppearance="@style/TextAppearance.QuanLyChungCu.FeatureCardTitle" />
+
+                <TextView
+                    android:id="@+id/tvTicketHistory"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_small"
+                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
 
                 <LinearLayout
                     android:id="@+id/layoutTicketDetailImages"

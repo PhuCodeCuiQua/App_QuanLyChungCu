@@ -20,13 +20,11 @@
             android:text="@string/ticket_button_back" />
 
         <TextView
+            style="@style/Widget.QuanLyChungCu.ServiceScreenTitle"
             android:id="@+id/tvTicketAdminDetailScreenTitle"
-            android:textAppearance="@style/TextAppearance.QuanLyChungCu.FeatureTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:accessibilityHeading="true" />
-
-        <View style="@style/Home.Divider" android:layout_marginTop="@dimen/space_small" />
     </LinearLayout>
 
     <ScrollView
@@ -80,10 +78,7 @@
 
             <TextView
                 android:id="@+id/tvTicketAdminDetailStatus"
-                style="@style/TextAppearance.QuanLyChungCu.Body"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_small" />
+                style="@style/Widget.QuanLyChungCu.ServiceStatus" />
 
             <TextView
                 android:id="@+id/tvTicketAdminDetailCreatedAtLabel"
@@ -98,6 +93,21 @@
                 style="@style/TextAppearance.QuanLyChungCu.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/tvTicketAssignment"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_medium"
+                android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTicketAssign"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/min_touch_target"
+                android:text="@string/ticket_assign" />
 
             <TextView
                 android:id="@+id/tvTicketAdminDetailDescriptionLabel"
@@ -203,7 +213,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnTicketAdminAction"
-                    style="@style/Widget.QuanLyChungCu.Button"
+                    style="@style/Widget.QuanLyChungCu.ServiceAction"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_medium"

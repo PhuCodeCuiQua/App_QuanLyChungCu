@@ -4,13 +4,18 @@ import com.example.quanlychungcu.core.common.DataCallback;
 import com.example.quanlychungcu.feature.parking.model.ParkingRequest;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 public final class ParkingRepository {
     public static final String PLATE_IN_USE = "PLATE_IN_USE";
@@ -28,11 +33,23 @@ public final class ParkingRepository {
         } else if (plate != null) {
             query = query.whereEqualTo("plate", plate);
         } else {
-            query = query.whereEqualTo("status", ParkingRequest.PENDING);
+            query = query.whereIn("status", Arrays.asList(ParkingRequest.PENDING, ParkingRequest.END_PENDING));
         }
-        query.limit(50).get()
-                .addOnSuccessListener(result -> callback.onSuccess(result.toObjects(ParkingRequest.class)))
-                .addOnFailureListener(error -> callback.onError(""));
+        query.limit(50).get().addOnSuccessListener(result -> {
+            List<ParkingRequest> entries = new ArrayList<>(result.toObjects(ParkingRequest.class));
+            entries.removeIf(entry -> ParkingRequest.ENDED.equals(entry.status));
+            if (apartmentId == null && plate == null) {
+                callback.onSuccess(entries);
+                return;
+            }
+            String key = apartmentId != null ? "apartmentId" : "plate";
+            String value = apartmentId != null ? apartmentId : plate;
+            firestore.collection("parkingHistory").whereEqualTo(key, value).limit(50).get()
+                    .addOnSuccessListener(history -> {
+                        entries.addAll(history.toObjects(ParkingRequest.class));
+                        callback.onSuccess(entries);
+                    }).addOnFailureListener(error -> callback.onError(""));
+        }).addOnFailureListener(error -> callback.onError(""));
     }
 
     public void submit(String apartmentId, String uid, String plate, String type,
@@ -79,6 +96,54 @@ public final class ParkingRepository {
             return null;
         });
         complete(task, callback);
+    }
+
+
+    public void requestEnd(ParkingRequest entry, String uid, String replacementPlate,
+                           String replacementType, DataCallback<Void> callback) {
+        DocumentReference request = firestore.collection("parkingRequests").document(entry.id);
+        String historyId = firestore.collection("parkingHistory").document().getId();
+        complete(firestore.<Void>runTransaction(transaction -> {
+            ParkingRequest current = transaction.get(request).toObject(ParkingRequest.class);
+            if (current == null || !ParkingRequest.APPROVED.equals(current.status)
+                    || !Objects.equals(current.submittedAt, entry.submittedAt)) {
+                throw new IllegalStateException(ALREADY_REVIEWED);
+            }
+            Map<String, Object> update = new HashMap<>();
+            update.put("status", ParkingRequest.END_PENDING);
+            update.put("endRequestId", historyId);
+            update.put("endRequestedBy", uid);
+            update.put("endRequestedAt", FieldValue.serverTimestamp());
+            update.put("replacementPlate", replacementPlate);
+            update.put("replacementType", replacementType);
+            transaction.update(request, update);
+            return null;
+        }), callback);
+    }
+
+    public void confirmEnd(ParkingRequest entry, String uid, Date endDate, DataCallback<Void> callback) {
+        DocumentReference request = firestore.collection("parkingRequests").document(entry.id);
+        DocumentReference registry = firestore.collection("approvedParkingPlates").document(entry.plate);
+        complete(firestore.<Void>runTransaction(transaction -> {
+            DocumentSnapshot snapshot = transaction.get(request);
+            ParkingRequest current = snapshot.toObject(ParkingRequest.class);
+            if (current == null || !ParkingRequest.END_PENDING.equals(current.status)
+                    || !Objects.equals(entry.endRequestId, current.endRequestId)) {
+                throw new IllegalStateException(ALREADY_REVIEWED);
+            }
+            Map<String, Object> end = new HashMap<>();
+            end.put("status", ParkingRequest.ENDED);
+            end.put("endedOn", endDate);
+            end.put("endedAt", FieldValue.serverTimestamp());
+            end.put("endedBy", uid);
+
+            Map<String, Object> history = new HashMap<>(snapshot.getData());
+            history.putAll(end);
+            transaction.update(request, end);
+            transaction.set(firestore.collection("parkingHistory").document(current.endRequestId), history);
+            transaction.delete(registry);
+            return null;
+        }), callback);
     }
 
     private void complete(Task<Void> task, DataCallback<Void> callback) {

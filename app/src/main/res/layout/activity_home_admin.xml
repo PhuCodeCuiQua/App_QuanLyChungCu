@@ -136,6 +136,33 @@
             android:minHeight="@dimen/min_touch_target"
             android:text="@string/parking_admin_title" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHomeMove"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_small"
+            android:minHeight="@dimen/min_touch_target"
+            android:text="@string/move_admin_title" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHomeCardRequest"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_small"
+            android:minHeight="@dimen/min_touch_target"
+            android:text="@string/card_admin_title" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHomeAmenity"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_small"
+            android:minHeight="@dimen/min_touch_target"
+            android:text="@string/amenity_admin_title" />
+
         <View style="@style/Home.Divider" android:layout_marginTop="20dp" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnHomeLogout"
