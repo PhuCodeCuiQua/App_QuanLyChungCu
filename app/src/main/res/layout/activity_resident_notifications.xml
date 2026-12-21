@@ -9,10 +9,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="@dimen/space_large">
+        android:padding="@dimen/space_medium">
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnNotificationBack"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/Portal.Back"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:minHeight="@dimen/min_touch_target"
@@ -21,9 +21,10 @@
             android:id="@+id/tvNotificationHeading"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textAppearance="@style/TextAppearance.QuanLyChungCu.FeatureTitle"
+            style="@style/Widget.QuanLyChungCu.ServiceScreenTitle"
             android:text="@string/notification_title"
             android:accessibilityHeading="true" />
+        <include layout="@layout/news_search" />
         <TextView
             android:id="@+id/tvNotificationUnreadCount"
             android:layout_width="match_parent"

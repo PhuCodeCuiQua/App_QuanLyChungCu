@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="amenity_header">#163448</color>
-    <color name="amenity_header_secondary">#D7E8F0</color>
-    <color name="amenity_action">#00685F</color>
+    <color name="amenity_header">@color/portal_ink</color>
+    <color name="amenity_header_secondary">@color/portal_soft</color>
+    <color name="amenity_action">@color/portal_accent</color>
     <color name="amenity_pool_surface">#D8F0FF</color>
     <color name="amenity_pool_ink">#124565</color>
     <color name="amenity_gym_surface">#D8F5E7</color>

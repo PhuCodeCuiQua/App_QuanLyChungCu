@@ -99,6 +99,7 @@ public final class ResidentNotificationRepository {
             default:
                 if (!"APPROVED".equals(state) && !"REJECTED".equals(state)) return null;
                 label = kind == Kind.PARKING ? doc.getString("plate")
+                        : kind == Kind.MOVING ? doc.getString("direction")
                         : kind == Kind.CARD ? doc.getString("type")
                         : kind == Kind.AMENITY ? doc.getString("amenity") : null;
                 break;

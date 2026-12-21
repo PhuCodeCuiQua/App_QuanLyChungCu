@@ -125,7 +125,9 @@ public class ProfileActivity extends AppCompatActivity {
             nameInput.setText(user.getDisplayName());
             nameBound = true;
         }
-        ((TextView) findViewById(R.id.tvProfileEmail)).setText(getString(R.string.profile_email, user.getEmail()));
+        String email = user.getEmail();
+        ((TextView) findViewById(R.id.tvProfileEmail)).setText(email == null || email.trim().isEmpty()
+                ? getString(R.string.profile_no_email) : getString(R.string.profile_email, email));
         String apartment = user.getApartmentId();
         ((TextView) findViewById(R.id.tvProfileApartment)).setText(apartment == null
                 ? getString(R.string.profile_no_apartment) : getString(R.string.profile_apartment, apartment));
@@ -133,7 +135,7 @@ public class ProfileActivity extends AppCompatActivity {
         if (!Objects.equals(url, renderedAvatarUrl)) {
             renderedAvatarUrl = url;
             avatar.setTag(null);
-            avatar.setImageResource(android.R.drawable.ic_menu_myplaces);
+            avatar.setImageResource(R.drawable.ic_portal_avatar);
             if (url != null && !url.isEmpty()) {
                 IMAGE_LOADER.load(avatar, url, avatar.getLayoutParams().width);
             }

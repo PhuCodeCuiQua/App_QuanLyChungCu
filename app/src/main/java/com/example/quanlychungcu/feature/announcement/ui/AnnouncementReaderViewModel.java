@@ -53,23 +53,10 @@ class AnnouncementReaderViewModel extends ViewModel {
             return;
         }
         detail.setValue(UiState.loading());
-        repository.getLatest(new DataCallback<List<Announcement>>() {
-            @Override
-            public void onSuccess(List<Announcement> items) {
-                for (Announcement item : items) {
-                    if (id.equals(item.getId())) {
-                        detail.setValue(UiState.success(item));
-                        return;
-                    }
-                }
-                detail.setValue(UiState.empty());
-            }
-
-            @Override
-            public void onError(String message) {
-                detail.setValue(UiState.error(message));
-            }
-        });
+        repository.getDetail(id).addOnSuccessListener(doc -> {
+            Announcement item = doc.toObject(Announcement.class);
+            detail.setValue(item == null ? UiState.empty() : UiState.success(item));
+        }).addOnFailureListener(error -> detail.setValue(UiState.error("Không thể tải bản tin.")));
     }
 
     private boolean isLoading(UiState<?> state) {

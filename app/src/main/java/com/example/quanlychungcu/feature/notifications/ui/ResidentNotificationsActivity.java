@@ -1,6 +1,7 @@
 package com.example.quanlychungcu.feature.notifications.ui;
 
 import android.content.SharedPreferences;
+import com.example.quanlychungcu.feature.announcement.ui.NewsSearch;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.LinearLayout;
@@ -70,6 +71,9 @@ public final class ResidentNotificationsActivity extends AppCompatActivity {
                         session.getUid(), session.getApartmentId()));
             }
         }).get(ResidentNotificationsViewModel.class);
+        NewsSearch.watch(this, () -> {
+            if (model.rows.getValue() != null) render(model.rows.getValue());
+        });
         model.rows.observe(this, this::render);
         model.loading.observe(this, ignored -> renderMessage());
         model.error.observe(this, ignored -> renderMessage());
@@ -91,7 +95,7 @@ public final class ResidentNotificationsActivity extends AppCompatActivity {
         } else if (Boolean.TRUE.equals(model.loading.getValue())) {
             message.setText(R.string.notification_loading);
         } else if (list.getChildCount() == 0) {
-            message.setText(R.string.notification_empty);
+            message.setText(NewsSearch.query(this).isEmpty() ? R.string.notification_empty : R.string.news_none);
         } else {
             message.setText("");
         }
@@ -103,6 +107,7 @@ public final class ResidentNotificationsActivity extends AppCompatActivity {
         list.removeAllViews();
         DateFormat dates = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT,
                 new Locale("vi", "VN"));
+        String term = NewsSearch.query(this);
         int unread = 0;
         for (Entry item : entries) {
             View row = getLayoutInflater().inflate(R.layout.item_resident_notification, list, false);
@@ -116,6 +121,7 @@ public final class ResidentNotificationsActivity extends AppCompatActivity {
                 unread++;
                 row.findViewById(R.id.tvNotificationUnread).setVisibility(View.VISIBLE);
             }
+            if (!term.isEmpty() && !NewsSearch.normalize(title(item) + " " + body).contains(term)) continue;
             row.setOnClickListener(view -> open(item));
             list.addView(row);
         }
@@ -135,7 +141,12 @@ public final class ResidentNotificationsActivity extends AppCompatActivity {
                             : R.string.notification_in_progress));
             case PARKING: return getString(R.string.notification_parking, value, decision);
             case PARKING_ENDED: return getString(R.string.notification_parking_ended, value);
-            case MOVING: return getString(R.string.notification_moving, decision);
+            case MOVING:
+                if ("IN".equals(value) || "OUT".equals(value)) {
+                    return getString(R.string.move_decision,
+                            getString("IN".equals(value) ? R.string.move_in : R.string.move_out), decision);
+                }
+                return getString(R.string.notification_moving, decision);
             case CARD: return getString(R.string.notification_card, decision);
             case AMENITY: return getString(R.string.notification_amenity, decision);
             default: throw new IllegalStateException();

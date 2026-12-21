@@ -19,7 +19,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAnnouncementEditBack"
-                style="@style/Widget.Material3.Button.TextButton"
+                style="@style/Portal.Back"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/min_touch_target"
@@ -27,12 +27,10 @@
 
             <TextView
                 android:id="@+id/tvAnnouncementEditScreenTitle"
-                android:textAppearance="@style/TextAppearance.QuanLyChungCu.FeatureTitle"
+                style="@style/Widget.QuanLyChungCu.ServiceScreenTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:accessibilityHeading="true" />
-
-            <View style="@style/Home.Divider" android:layout_marginTop="@dimen/space_small" />
         </LinearLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -106,6 +104,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_small" />
 
+        <CheckBox android:id="@+id/newsPinned" android:text="@string/news_pin"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" />
+        <Button android:id="@+id/newsAttach" android:text="@string/news_attach"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <Button android:id="@+id/newsRemove" android:text="@string/news_remove"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAnnouncementSave"
             style="@style/Widget.QuanLyChungCu.Button"

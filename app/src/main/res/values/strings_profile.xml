@@ -3,7 +3,8 @@
     <string name="profile_back">Quay lại</string>
     <string name="profile_avatar">Ảnh đại diện</string>
     <string name="profile_change_avatar">Đổi ảnh đại diện</string>
-    <string name="profile_email">Email %1$s</string>
+    <string name="profile_no_email">Chưa cập nhật email</string>
+    <string name="profile_email">Email · %1$s</string>
     <string name="profile_apartment">Căn hộ %1$s</string>
     <string name="profile_no_apartment">Chưa gán căn hộ</string>
     <string name="profile_display_name">Tên hiển thị</string>

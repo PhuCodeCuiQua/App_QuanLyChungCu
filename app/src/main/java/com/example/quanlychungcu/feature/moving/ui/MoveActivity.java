@@ -3,7 +3,12 @@ package com.example.quanlychungcu.feature.moving.ui;
 import android.app.DatePickerDialog;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.CheckBox;
+import android.widget.EditText;
+import android.widget.RadioGroup;
+import android.widget.ScrollView;
 import android.widget.LinearLayout;
+import com.example.quanlychungcu.feature.parking.ui.ParkingViewModel;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -41,6 +46,9 @@ public final class MoveActivity extends AppCompatActivity {
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm");
 
     private boolean admin;
+    private RadioGroup direction;
+    private CheckBox noVehicle;
+    private EditText assets, carrier, plate, contact, phone;
     private String apartment;
     private LocalDate day;
     private Integer hour;
@@ -74,11 +82,29 @@ public final class MoveActivity extends AppCompatActivity {
             message.setText(R.string.move_no_apartment);
             return;
         }
+        if (!admin) {
+            direction = findViewById(R.id.moveDirection);
+            noVehicle = findViewById(R.id.moveNoVehicle);
+            assets = findViewById(R.id.etMoveAssets);
+            carrier = findViewById(R.id.etMoveCarrier);
+            plate = findViewById(R.id.etMovePlate);
+            contact = findViewById(R.id.etMoveName);
+            phone = findViewById(R.id.etMovePhone);
+            noVehicle.setOnCheckedChangeListener((view, checked) -> {
+                plate.setEnabled(!checked);
+                plate.setError(null);
+            });
+            findViewById(R.id.btnMoveNew).setOnClickListener(v ->
+                    formVisible(findViewById(R.id.moveForm).getVisibility() != View.VISIBLE));
+            formVisible(state == null || !state.getBoolean("collapsed"));
+        }
         setupModel(app, session.getUid());
     }
 
     @Override protected void onSaveInstanceState(Bundle state) {
         super.onSaveInstanceState(state);
+        if (day == null) return;
+        state.putBoolean("collapsed", findViewById(R.id.moveForm).getVisibility() == View.GONE);
         state.putString("date", day.toString());
         if (hour != null) state.putInt("hour", hour);
     }
@@ -172,12 +198,56 @@ public final class MoveActivity extends AppCompatActivity {
                 }).show();
     }
 
+    private void formVisible(boolean visible) {
+        findViewById(R.id.moveForm).setVisibility(visible ? View.VISIBLE : View.GONE);
+        TextView toggle = findViewById(R.id.btnMoveNew);
+        toggle.setVisibility(View.VISIBLE);
+        toggle.setText(visible ? R.string.move_history : R.string.move_new);
+    }
+
+    private void resetForm() {
+        direction.clearCheck();
+        noVehicle.setChecked(false);
+        for (EditText input : new EditText[]{assets, carrier, plate, contact, phone}) input.setText("");
+        hour = null;
+        showSelection();
+        formVisible(false);
+        ((ScrollView) findViewById(R.id.moveRoot)).scrollTo(0, 0);
+    }
+
+    private void error(EditText input, int messageId) {
+        input.requestFocus();
+        input.setError(getString(messageId));
+    }
+
     private void send() {
+        int selected = direction.getCheckedRadioButtonId();
+        if (selected == View.NO_ID) {
+            ((ScrollView) findViewById(R.id.moveRoot)).smoothScrollTo(0, 0);
+            Toast.makeText(this, R.string.move_need_direction, Toast.LENGTH_LONG).show();
+            return;
+        }
+        MoveRequest request = new MoveRequest();
+        request.direction = selected == R.id.moveIn ? "IN" : "OUT";
+        request.assets = assets.getText().toString().trim();
+        request.carrier = carrier.getText().toString().trim();
+        request.contactName = contact.getText().toString().trim();
+        request.contactPhone = MoveRequest.phone(phone.getText().toString());
+        request.plate = noVehicle.isChecked() ? "" : ParkingViewModel.normalizePlate(plate.getText().toString());
+        if (request.assets.isEmpty()) { error(assets, R.string.move_required); return; }
+        if (request.carrier.isEmpty()) { error(carrier, R.string.move_required); return; }
+        if (!noVehicle.isChecked() && !ParkingViewModel.validPlate(request.plate)) {
+            error(plate, R.string.move_bad_plate);
+            return;
+        }
+        if (request.contactName.isEmpty()) { error(contact, R.string.move_required); return; }
+        if (!MoveRequest.validPhone(request.contactPhone)) { error(phone, R.string.move_bad_phone); return; }
         if (hour == null || !start(hour).isAfter(ZonedDateTime.now(VIETNAM))) {
             Toast.makeText(this, R.string.move_choose_future, Toast.LENGTH_LONG).show();
             return;
         }
-        model.submit(Date.from(start(hour).toInstant()));
+        request.startAt = Date.from(start(hour).toInstant());
+        model.submit(request);
     }
 
     private void render(UiState<List<MoveRequest>> state) {
@@ -196,6 +266,16 @@ public final class MoveActivity extends AppCompatActivity {
     private void bindRow(MoveRequest entry) {
         View row = getLayoutInflater().inflate(R.layout.item_move_request, list, false);
         ZonedDateTime time = entry.startAt.toInstant().atZone(VIETNAM);
+        int label = "IN".equals(entry.direction) ? R.string.move_in
+                : "OUT".equals(entry.direction) ? R.string.move_out : R.string.move_legacy;
+        ((TextView) row.findViewById(R.id.tvMoveDirection)).setText(label);
+        if (label != R.string.move_legacy) {
+            TextView details = row.findViewById(R.id.tvMoveDetails);
+            details.setText(getString(R.string.move_details, entry.assets, entry.carrier,
+                    entry.plate == null || entry.plate.isEmpty() ? getString(R.string.move_without_vehicle) : entry.plate,
+                    entry.contactName, entry.contactPhone));
+            details.setVisibility(View.VISIBLE);
+        }
         ((TextView) row.findViewById(R.id.tvMoveRowTitle)).setText(getString(
                 R.string.move_booking, entry.apartmentId, time.format(DAY), range(time)));
         int state = MoveRequest.APPROVED.equals(entry.status) ? R.string.move_approved
@@ -213,8 +293,8 @@ public final class MoveActivity extends AppCompatActivity {
             approve.setOnClickListener(view -> {
                 if (model.isWorking()) return;
                 new MaterialAlertDialogBuilder(this).setTitle(R.string.move_approve)
-                        .setMessage(getString(R.string.move_approve_message, entry.apartmentId, range(time)))
-                        .setNegativeButton(android.R.string.cancel, null)
+                        .setMessage(getString(R.string.move_review_confirm, getString(label), entry.apartmentId, time.format(DAY), range(time)))
+                        .setNegativeButton(R.string.common_cancel, null)
                         .setPositiveButton(R.string.move_approve,
                                 (dialog, which) -> model.review(entry, true, null)).show();
             });
@@ -230,7 +310,7 @@ public final class MoveActivity extends AppCompatActivity {
         TextInputEditText input = content.findViewById(R.id.etMoveReason);
         androidx.appcompat.app.AlertDialog dialog = new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.move_reject).setView(content)
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(R.string.common_cancel, null)
                 .setPositiveButton(R.string.move_reject, null).show();
         dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
             String reason = input.getText().toString().trim();
@@ -251,7 +331,10 @@ public final class MoveActivity extends AppCompatActivity {
         int id = admin ? R.string.move_review_error : R.string.move_submit_error;
         if (state.getStatus() == UiState.Status.SUCCESS) {
             switch (state.getData()) {
-                case SAVED: id = admin ? R.string.move_review_saved : R.string.move_sent; break;
+                case SAVED:
+                    if (!admin) resetForm();
+                    id = admin ? R.string.move_review_saved : R.string.move_sent;
+                    break;
                 case BOOKED: id = R.string.move_slot_booked; break;
                 case EXPIRED: id = R.string.move_slot_expired; break;
                 case CHANGED: id = R.string.move_changed; break;

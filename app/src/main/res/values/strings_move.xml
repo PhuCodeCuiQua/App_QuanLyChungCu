@@ -35,4 +35,27 @@
     <string name="move_slot_booked">Khung giờ này đã được duyệt cho yêu cầu khác.</string>
     <string name="move_slot_expired">Khung giờ đã bắt đầu.</string>
     <string name="move_changed">Yêu cầu đã được xử lý.</string>
+    <string name="move_direction">Chiều vận chuyển</string>
+    <string name="move_in">Chuyển vào</string>
+    <string name="move_out">Chuyển ra</string>
+    <string name="move_need_direction">Chọn chuyển vào hoặc chuyển ra.</string>
+    <string name="move_goods">Tài sản và số lượng</string>
+    <string name="move_assets_hint">Mỗi dòng một loại, ví dụ 1 tủ lạnh, 2 ghế.</string>
+    <string name="move_carrier">Đơn vị vận chuyển</string>
+    <string name="move_carrier_hint">Nếu tự vận chuyển, nhập “Tự chuyển”.</string>
+    <string name="move_plate">Biển số xe</string>
+    <string name="move_without_vehicle">Không dùng xe</string>
+    <string name="move_contact">Họ tên người liên hệ</string>
+    <string name="move_phone">Số điện thoại liên hệ</string>
+    <string name="move_time">Lịch sử dụng thang máy</string>
+    <string name="move_required">Vui lòng nhập thông tin này.</string>
+    <string name="move_bad_phone">Nhập số điện thoại Việt Nam có 10–11 chữ số, bắt đầu bằng 0 hoặc +84.</string>
+    <string name="move_bad_plate">Nhập biển số xe, ví dụ 51C-123.45.</string>
+    <string name="move_details">Tài sản\n%1$s\n\nVận chuyển · %2$s\nXe · %3$s\nLiên hệ · %4$s · %5$s</string>
+    <string name="move_decision">%1$s · %2$s</string>
+    <string name="move_history">Xem lịch đã gửi</string>
+    <string name="move_new">Đăng ký lượt chuyển đồ</string>
+    <string name="move_privacy">Thông tin được chia sẻ với Ban quản lý và cư dân cùng căn hộ.</string>
+    <string name="move_legacy">Lịch chuyển đồ trước đây</string>
+    <string name="move_review_confirm">%1$s · Căn %2$s\n%3$s · %4$s\n\nDuyệt lịch sử dụng thang máy này?</string>
 </resources>

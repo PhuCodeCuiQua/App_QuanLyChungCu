@@ -1,27 +1,42 @@
 package com.example.quanlychungcu.feature.home.ui;
 
 import android.content.Intent;
-import android.content.res.Configuration;
+import com.example.quanlychungcu.feature.chat.ui.ChatAlerts;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
+import android.graphics.Typeface;
 import android.view.View;
 import android.widget.TextView;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.view.WindowCompat;
 
 import com.example.quanlychungcu.R;
 import com.example.quanlychungcu.app.ChungCuApp;
 import com.example.quanlychungcu.app.SessionManager;
 import com.example.quanlychungcu.core.common.Routes;
 import com.example.quanlychungcu.core.model.UserStatus;
+import com.example.quanlychungcu.core.model.Role;
 import com.example.quanlychungcu.core.ui.ConfirmDialog;
 import com.example.quanlychungcu.core.ui.InsetsHelper;
 import com.example.quanlychungcu.feature.auth.ui.LoginActivity;
 import com.example.quanlychungcu.feature.auth.ui.SplashActivity;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 
 abstract class HomeActivity extends AppCompatActivity {
+    private ChatAlerts chatAlerts;
     private SessionManager sessionManager;
     private TextView displayNameView;
+    private final OnBackPressedCallback servicesBack = new OnBackPressedCallback(false) {
+        @Override public void handleOnBackPressed() {
+            showServices(false);
+        }
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,6 +44,7 @@ abstract class HomeActivity extends AppCompatActivity {
         initViews();
         applyInsets();
         setupMenu();
+        setupTabs(savedInstanceState);
         setupLogout();
     }
 
@@ -37,7 +53,10 @@ abstract class HomeActivity extends AppCompatActivity {
         super.onStart();
         if (!showCurrentSession()) {
             returnToAuth();
-        }
+        } else if (chatAlerts == null) {
+            chatAlerts = new ChatAlerts(findViewById(R.id.btnHomeChat),
+                    ChungCuApp.from(this).getChatRepository(), sessionManager);
+        } else chatAlerts.refresh();
     }
 
     protected abstract int getHomeLayout();
@@ -58,9 +77,72 @@ abstract class HomeActivity extends AppCompatActivity {
 
     private void applyInsets() {
         InsetsHelper.applySystemBarsPadding(this, findViewById(R.id.homeRoot));
-        int nightMode = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
-        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
-                .setAppearanceLightStatusBars(nightMode != Configuration.UI_MODE_NIGHT_YES);
+    }
+
+    private void setupTabs(Bundle state) {
+        getOnBackPressedDispatcher().addCallback(this, servicesBack);
+        bindRoute(R.id.btnHomeHotline, Routes.HOTLINE);
+        bindRoute(R.id.btnHomeMembers, Routes.MEMBERS);
+        bindRoute(R.id.btnHomeVisits, Routes.VISITS);
+        bindRoute(R.id.btnServiceVisits, Routes.VISITS);
+        bindRoute(R.id.btnServiceMembers, Routes.MEMBERS);
+        bindRoute(R.id.btnHomeChat, Routes.CHAT);
+        bindRoute(R.id.btnHomeRating, Routes.RATINGS);
+        bindRoute(R.id.btnHomeSurvey, Routes.SURVEYS);
+        findViewById(R.id.btnHomeOverviewTab).setOnClickListener(view -> showServices(false));
+        findViewById(R.id.btnHomeServicesTab).setOnClickListener(view -> showServices(true));
+        findViewById(R.id.btnHomeAllServices).setOnClickListener(view -> showServices(true));
+        int[] serviceIds = {R.id.btnHomeParking, R.id.btnHomeMove, R.id.btnHomeCardRequest,
+                R.id.btnHomeAmenity, R.id.btnHomePoolInfo, R.id.btnHomeGymInfo};
+        for (int id : serviceIds) {
+            MaterialButton row = findViewById(id);
+            if (row == null) continue;
+            String title = row.getText().toString();
+            SpannableString label = new SpannableString(title + "\n" + row.getTag());
+            label.setSpan(new StyleSpan(Typeface.BOLD), 0, title.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            label.setSpan(new ForegroundColorSpan(getColor(R.color.portal_muted)),
+                    title.length() + 1, label.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            row.setText(label);
+        }
+        showServices(state != null && state.getBoolean("homeServicesVisible"));
+    }
+
+    private void showServices(boolean visible) {
+        findViewById(R.id.homeOverview).setVisibility(visible ? View.GONE : View.VISIBLE);
+        findViewById(R.id.homeServices).setVisibility(visible ? View.VISIBLE : View.GONE);
+        servicesBack.setEnabled(visible);
+        updateTab(R.id.btnHomeOverviewTab, !visible);
+        updateTab(R.id.btnHomeServicesTab, visible);
+    }
+
+    private void updateTab(int id, boolean selected) {
+        MaterialButton tab = findViewById(id);
+        tab.setSelected(selected);
+        tab.setBackgroundTintList(ColorStateList.valueOf(
+                getColor(selected ? R.color.portal_soft : android.R.color.transparent)));
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        state.putBoolean("homeServicesVisible", servicesBack.isEnabled());
+    }
+
+    protected final void bindWalkIn(int id, int title) {
+        findViewById(id).setOnClickListener(view -> {
+            BottomSheetDialog sheet = new BottomSheetDialog(this);
+            View content = getLayoutInflater().inflate(R.layout.sheet_home_walk_in, null);
+            ((TextView) content.findViewById(R.id.tvHomeWalkInTitle)).setText(title);
+            content.findViewById(R.id.btnHomeWalkInClose).setOnClickListener(button -> sheet.dismiss());
+            sheet.setContentView(content);
+            sheet.setCanceledOnTouchOutside(true);
+            sheet.show();
+        });
+    }
+
+    @Override protected void onDestroy() {
+        if (chatAlerts != null) chatAlerts.stop(!sessionManager.hasSession());
+        super.onDestroy();
     }
 
     private void setupLogout() {
@@ -77,11 +159,10 @@ abstract class HomeActivity extends AppCompatActivity {
         }
 
         String name = sessionManager.getDisplayName();
-        if (name == null || name.trim().isEmpty()) {
-            displayNameView.setVisibility(View.GONE);
-        } else {
-            displayNameView.setText(name);
-            displayNameView.setVisibility(View.VISIBLE);
+        if (name != null && !name.trim().isEmpty()) displayNameView.setText(name);
+        String apartment = sessionManager.getApartmentId();
+        if (Role.RESIDENT.equals(getRequiredRole()) && apartment != null && !apartment.isEmpty()) {
+            ((TextView) findViewById(R.id.tvHomeContext)).setText(getString(R.string.portal_apartment, apartment));
         }
         return true;
     }

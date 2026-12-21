@@ -10,7 +10,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:gravity="center"
-        android:orientation="vertical">
+        android:orientation="vertical" android:padding="16dp" android:background="@drawable/bg_feature_card">
 
         <TextView
             android:id="@+id/tvErrorMessage"

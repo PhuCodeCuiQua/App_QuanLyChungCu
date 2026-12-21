@@ -30,6 +30,12 @@ public final class Routes {
     public static final String NOTIFICATIONS = "NOTIFICATIONS";
     public static final String AMENITIES = "AMENITIES";
     public static final String RESIDENT_CARDS = "RESIDENT_CARDS";
+    public static final String HOTLINE = "HOTLINE";
+    public static final String MEMBERS = "MEMBERS";
+    public static final String VISITS = "VISITS";
+    public static final String CHAT = "CHAT";
+    public static final String RATINGS = "RATINGS";
+    public static final String SURVEYS = "SURVEYS";
     public static final String MOVING = "MOVING";
     public static final String PARKING = "PARKING";
     public static final String TICKET_LIST = "TICKET_LIST";
@@ -56,6 +62,12 @@ public final class Routes {
         ROUTES.put(NOTIFICATIONS, "com.example.quanlychungcu.feature.notifications.ui.ResidentNotificationsActivity");
         ROUTES.put(AMENITIES, "com.example.quanlychungcu.feature.amenities.ui.AmenityActivity");
         ROUTES.put(RESIDENT_CARDS, "com.example.quanlychungcu.feature.cards.ui.CardRequestActivity");
+        ROUTES.put(HOTLINE, "com.example.quanlychungcu.feature.hotline.ui.HotlineActivity");
+        ROUTES.put(MEMBERS, "com.example.quanlychungcu.feature.members.ui.MemberActivity");
+        ROUTES.put(VISITS, "com.example.quanlychungcu.feature.visits.ui.VisitActivity");
+        ROUTES.put(CHAT, "com.example.quanlychungcu.feature.chat.ui.ChatActivity");
+        ROUTES.put(RATINGS, "com.example.quanlychungcu.feature.rating.ui.RatingActivity");
+        ROUTES.put(SURVEYS, "com.example.quanlychungcu.feature.survey.ui.SurveyActivity");
         ROUTES.put(MOVING, "com.example.quanlychungcu.feature.moving.ui.MoveActivity");
         ROUTES.put(PARKING, "com.example.quanlychungcu.feature.parking.ui.ParkingActivity");
         ROUTES.put(TICKET_LIST, "com.example.quanlychungcu.feature.ticket.ui.TicketListActivity");

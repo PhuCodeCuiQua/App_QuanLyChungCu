@@ -10,7 +10,7 @@
         style="@style/Widget.QuanLyChungCu.FeatureHeader">
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAnnouncementReaderBack"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/Portal.Back"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:minHeight="@dimen/min_touch_target"
@@ -20,9 +20,7 @@
             android:layout_height="wrap_content"
             android:accessibilityHeading="true"
             android:text="@string/announcement_reader_detail"
-            android:textAppearance="@style/TextAppearance.QuanLyChungCu.FeatureTitle" />
-
-        <View style="@style/Home.Divider" android:layout_marginTop="@dimen/space_small" />
+            style="@style/Widget.QuanLyChungCu.ServiceScreenTitle" />
     </LinearLayout>
 
     <FrameLayout
@@ -62,6 +60,9 @@
                     android:layout_marginTop="@dimen/space_small"
                     android:textAppearance="@style/TextAppearance.QuanLyChungCu.Body" />
 
+                <Button android:id="@+id/newsDownload" android:text="@string/news_download"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:visibility="gone" />
                 <ImageView
                     android:id="@+id/ivAnnouncementReaderFirst"
                     android:layout_width="match_parent"

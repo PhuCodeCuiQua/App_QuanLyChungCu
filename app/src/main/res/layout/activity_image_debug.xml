@@ -10,7 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/image_debug_title"
-        android:textAppearance="@style/TextAppearance.QuanLyChungCu.Title" />
+        style="@style/Widget.QuanLyChungCu.ServiceScreenTitle" />
 
     <com.example.quanlychungcu.core.image.ImageAttachmentView
         android:id="@+id/imageAttachmentView"

@@ -1,0 +1,28 @@
+<resources>
+    <string name="hotline_title">Hotline và danh bạ</string>
+    <string name="hotline_back">Quay lại</string>
+    <string name="hotline_local">Liên hệ chung cư</string>
+    <string name="hotline_emergency">Khẩn cấp · Việt Nam</string>
+    <string name="hotline_office">Ban quản lý</string>
+    <string name="hotline_security">Bảo vệ</string>
+    <string name="hotline_technical">Kỹ thuật</string>
+    <string name="hotline_rescue">Sự cố, thiên tai</string>
+    <string name="hotline_police">Công an</string>
+    <string name="hotline_fire">Cứu hỏa, cứu nạn</string>
+    <string name="hotline_medical">Cấp cứu y tế</string>
+    <string name="hotline_missing">Chưa cập nhật</string>
+    <string name="hotline_add">Thêm</string>
+    <string name="hotline_edit">Sửa</string>
+    <string name="hotline_call">Gọi</string>
+    <string name="hotline_remove">Gỡ số</string>
+    <string name="hotline_confirm">Gỡ số %1$s của %2$s?</string>
+    <string name="hotline_save">Lưu</string>
+    <string name="hotline_phone">Số điện thoại</string>
+    <string name="hotline_invalid">Nhập số Việt Nam hợp lệ hoặc tổng đài 1800, 1900</string>
+    <string name="hotline_loading">Đang tải danh bạ…</string>
+    <string name="hotline_retry">Không tải được danh bạ. Chạm để thử lại.</string>
+    <string name="hotline_saving">Đang lưu…</string>
+    <string name="hotline_failed">Không lưu được số. Vui lòng thử lại.</string>
+    <string name="hotline_unavailable">Máy không có ứng dụng điện thoại.</string>
+    <item type="id" name="hotlineInput"/>
+</resources>

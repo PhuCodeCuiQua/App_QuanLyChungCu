@@ -31,12 +31,19 @@ public final class MoveRepository {
                         com.google.android.gms.tasks.Tasks.forResult(result.toObjects(MoveRequest.class)));
     }
 
-    public Task<Void> submit(String apartment, String uid, Date startAt) {
+    public Task<Void> submit(String apartment, String uid, MoveRequest request) {
+        Date startAt = request.startAt;
         String key = Long.toString(startAt.getTime());
         Map<String, Object> data = new HashMap<>();
         data.put("apartmentId", apartment);
         data.put("createdBy", uid);
         data.put("startAt", startAt);
+        data.put("direction", request.direction);
+        data.put("assets", request.assets);
+        data.put("carrier", request.carrier);
+        data.put("plate", request.plate);
+        data.put("contactName", request.contactName);
+        data.put("contactPhone", request.contactPhone);
         data.put("status", MoveRequest.PENDING);
         data.put("reason", null);
         data.put("reviewedAt", null);

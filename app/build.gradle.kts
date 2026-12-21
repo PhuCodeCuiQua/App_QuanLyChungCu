@@ -36,6 +36,8 @@ android {
 dependencies {
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
+    implementation("com.journeyapps:zxing-android-embedded:4.3.0")
+    implementation("com.google.zxing:core:3.5.3")
     implementation(libs.constraintlayout)
     implementation(libs.material)
     implementation(libs.recyclerview)

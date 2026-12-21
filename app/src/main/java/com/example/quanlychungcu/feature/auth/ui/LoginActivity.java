@@ -128,7 +128,7 @@ public class LoginActivity extends AppCompatActivity {
         AlertDialog dialog = new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.auth_forgot_password)
                 .setView(content)
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(R.string.common_cancel, null)
                 .setPositiveButton(R.string.auth_reset_send, null)
                 .create();
         dialog.setOnShowListener(ignored -> dialog.getButton(AlertDialog.BUTTON_POSITIVE)

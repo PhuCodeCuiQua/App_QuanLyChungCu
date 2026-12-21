@@ -19,6 +19,25 @@ public class AnnouncementDetailActivity extends AnnouncementReaderActivity {
             R.id.ivAnnouncementReaderFirst, R.id.ivAnnouncementReaderSecond, R.id.ivAnnouncementReaderThird
     };
     private String id;
+    private final androidx.activity.result.ActivityResultLauncher<String> savePdf =
+            registerForActivityResult(new androidx.activity.result.contract.ActivityResultContracts.CreateDocument("application/pdf"), uri -> {
+                if (uri == null || !hasResidentSession()) return;
+                com.example.quanlychungcu.app.ChungCuApp.from(this).getAnnouncementRepository(this)
+                        .getPdf(id).addOnCompleteListener(task -> new Thread(() -> {
+                            int message = R.string.news_failed;
+                            if (task.isSuccessful() && task.getResult().getBlob("data") != null) {
+                                try (java.io.OutputStream out = getContentResolver().openOutputStream(uri)) {
+                                    out.write(task.getResult().getBlob("data").toBytes());
+                                    message = R.string.news_saved;
+                                } catch (java.io.IOException | RuntimeException error) {
+                                    message = R.string.news_failed;
+                                }
+                            }
+                            int result = message;
+                            runOnUiThread(() -> android.widget.Toast.makeText(getApplicationContext(), result,
+                                    android.widget.Toast.LENGTH_LONG).show());
+                        }).start());
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -61,7 +80,10 @@ public class AnnouncementDetailActivity extends AnnouncementReaderActivity {
     }
 
     private void bind(Announcement announcement) {
-        ((TextView) findViewById(R.id.tvAnnouncementReaderTitle)).setText(announcement.getTitle());
+        ((TextView) findViewById(R.id.tvAnnouncementReaderTitle)).setText(NewsSearch.heading(announcement));
+        View download = findViewById(R.id.newsDownload);
+        download.setVisibility(announcement.hasPdf ? View.VISIBLE : View.GONE);
+        download.setOnClickListener(v -> savePdf.launch("ban-tin-" + id + ".pdf"));
         ((TextView) findViewById(R.id.tvAnnouncementReaderBody)).setText(announcement.getBody());
         AnnouncementReaderAdapter.showDate(findViewById(R.id.tvAnnouncementReaderDate), announcement.getCreatedAt());
         List<String> urls = announcement.getImageUrls();

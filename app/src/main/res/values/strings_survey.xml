@@ -1,0 +1,32 @@
+<resources>
+    <string name="survey_title">Khảo sát ý kiến</string>
+    <string name="survey_back">Quay lại</string>
+    <string name="survey_refresh">Làm mới</string>
+    <string name="survey_new">Tạo khảo sát</string>
+    <string name="survey_question">Câu hỏi khảo sát</string>
+    <string name="survey_options">Phương án trả lời</string>
+    <string name="survey_hint">Nhập 2–5 phương án khác nhau, mỗi dòng một phương án (tối đa 100 ký tự).</string>
+    <string name="survey_deadline">Chọn ngày và giờ kết thúc</string>
+    <string name="survey_until">Hạn trả lời · %1$s (giờ Việt Nam)</string>
+    <string name="survey_expired">Đã kết thúc · %1$s</string>
+    <string name="survey_bad_deadline">Chọn thời hạn trong tương lai.</string>
+    <string name="survey_required">Vui lòng nhập câu hỏi.</string>
+    <string name="survey_publish">Đăng khảo sát</string>
+    <string name="survey_admin">Chọn khảo sát để xem số phiếu và tỷ lệ từng phương án.</string>
+    <string name="survey_resident">Chọn một phương án cho mỗi khảo sát. Bạn chỉ có thể gửi một lần.</string>
+    <string name="survey_results">Xem thống kê</string>
+    <string name="survey_open">Xem và trả lời</string>
+    <string name="survey_view">Xem khảo sát</string>
+    <string name="survey_empty">Chưa có khảo sát.</string>
+    <string name="survey_loading">Đang tải…</string>
+    <string name="survey_error">Không thể tải khảo sát. Hãy thử làm mới.</string>
+    <string name="survey_create_error">Chưa đăng được. Kiểm tra thời hạn và kết nối.</string>
+    <string name="survey_vote_error">Chưa ghi nhận phiếu mới. Hãy kiểm tra kết nối, thời hạn và phiếu đã gửi.</string>
+    <string name="survey_voted">Đã ghi nhận câu trả lời</string>
+    <string name="survey_created">Đã đăng khảo sát</string>
+    <string name="survey_send">Gửi câu trả lời</string>
+    <string name="survey_answer">Bạn đã chọn · %1$s</string>
+    <string name="survey_total">Tổng số phiếu · %1$d</string>
+    <string name="survey_count">%1$s — %2$d phiếu (%3$d%%)</string>
+    <string name="survey_close">Đóng</string>
+</resources>

@@ -1,0 +1,14 @@
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent"
+    android:layout_height="wrap_content" android:layout_marginTop="12dp" app:cardBackgroundColor="?attr/colorSurfaceContainerLowest"
+    app:cardCornerRadius="18dp" app:strokeWidth="1dp" app:strokeColor="?attr/colorOutlineVariant" app:cardElevation="0dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+        <TextView android:id="@+id/surveyName" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="18sp" android:textStyle="bold" android:textColor="@color/portal_ink" />
+        <TextView android:id="@+id/surveyTime" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginVertical="8dp" android:textColor="@color/portal_muted" />
+        <Button android:id="@+id/surveyOpen" android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:backgroundTint="@color/portal_soft" android:textColor="@color/portal_link" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

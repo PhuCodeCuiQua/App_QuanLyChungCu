@@ -14,7 +14,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAnnouncementAdminBack"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/Portal.Back"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:minHeight="@dimen/min_touch_target"
@@ -22,7 +22,7 @@
 
         <TextView
             android:id="@+id/tvAnnouncementAdminScreenTitle"
-            android:textAppearance="@style/TextAppearance.QuanLyChungCu.FeatureTitle"
+            style="@style/Widget.QuanLyChungCu.ServiceScreenTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/announcement_admin_title"
@@ -35,10 +35,9 @@
             android:layout_height="wrap_content"
             android:minHeight="@dimen/min_touch_target"
             android:text="@string/announcement_button_create" />
-
-        <View style="@style/Home.Divider" android:layout_marginTop="@dimen/space_small" />
     </LinearLayout>
 
+    <include layout="@layout/news_search" />
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"

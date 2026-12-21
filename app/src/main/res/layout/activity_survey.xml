@@ -1,0 +1,39 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/surveyRoot" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/portal_canvas" android:fillViewport="true">
+    <LinearLayout android:orientation="vertical" android:padding="16dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <Button android:id="@+id/surveyBack" style="@style/Portal.Back"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/survey_back" />
+            <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+            <Button android:id="@+id/surveyRefresh" style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/survey_refresh" />
+        </LinearLayout>
+        <TextView style="@style/Widget.QuanLyChungCu.ServiceScreenTitle" android:text="@string/survey_title" />
+        <TextView android:id="@+id/surveyIntro" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/portal_muted" android:textSize="15sp" android:layout_marginVertical="12dp" />
+        <Button android:id="@+id/surveyNew" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:visibility="gone" android:text="@string/survey_new" app:backgroundTint="@color/portal_accent" android:textColor="#FFFFFF" />
+        <LinearLayout android:id="@+id/surveyForm" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:visibility="gone" android:background="@color/portal_soft" android:padding="12dp">
+            <EditText android:id="@+id/surveyQuestion" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="@string/survey_question" android:textColor="@color/portal_ink" android:textColorHint="@color/portal_muted"
+                android:minHeight="48dp" android:maxLength="240" android:inputType="textCapSentences" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/survey_hint"
+                android:layout_marginTop="10dp" android:textColor="@color/portal_muted" />
+            <EditText android:id="@+id/surveyOptions" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/portal_ink" android:textColorHint="@color/portal_muted" android:minLines="3"
+                android:gravity="top" android:hint="@string/survey_options" android:inputType="textMultiLine|textCapSentences" />
+            <Button android:id="@+id/surveyDeadline" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/survey_deadline" android:textColor="@color/portal_link" style="@style/Widget.Material3.Button.OutlinedButton" />
+            <Button android:id="@+id/surveyPublish" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/survey_publish" app:backgroundTint="@color/portal_accent" android:textColor="#FFFFFF" />
+        </LinearLayout>
+        <TextView android:id="@+id/surveyStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/portal_muted" android:accessibilityLiveRegion="polite" />
+        <LinearLayout android:id="@+id/surveyRows" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </LinearLayout>
+</ScrollView>

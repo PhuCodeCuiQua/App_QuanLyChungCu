@@ -1,0 +1,18 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/visitRoot" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/portal_canvas" android:fillViewport="true">
+    <LinearLayout android:orientation="vertical" android:padding="16dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <Button android:id="@+id/visitBack" style="@style/Portal.Back"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/visit_back" />
+            <Space android:layout_width="0dp" android:layout_weight="1" android:layout_height="1dp"/>
+            <Button android:id="@+id/visitReload" style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/visit_reload"/>
+        </LinearLayout>
+        <TextView style="@style/Widget.QuanLyChungCu.ServiceScreenTitle" android:text="@string/visit_title"/>
+        <LinearLayout android:id="@+id/visitList" android:orientation="vertical"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </LinearLayout>
+</ScrollView>

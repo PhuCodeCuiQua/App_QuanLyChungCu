@@ -129,6 +129,17 @@ public final class TicketDetailActivity extends AppCompatActivity {
     }
 
     private void bindTicket(Ticket ticket) {
+        android.view.View rate = findViewById(R.id.btnTicketRating);
+        boolean eligible = TicketStatus.RESOLVED.equals(ticket.getStatus())
+                && ChungCuApp.from(this).getSessionManager().getUid().equals(ticket.getCreatedBy());
+        rate.setVisibility(eligible ? android.view.View.VISIBLE : android.view.View.GONE);
+        rate.setOnClickListener(v -> {
+            Bundle extras = new Bundle();
+            extras.putString(IntentKeys.EXTRA_TICKET_ID, ticketId);
+            extras.putString("ticketTitle", ticket.getTitle());
+            com.example.quanlychungcu.core.common.Routes.open(this,
+                    com.example.quanlychungcu.core.common.Routes.RATINGS, extras);
+        });
         title.setText(valueOrUnavailable(ticket.getTitle()));
         description.setText(valueOrUnavailable(ticket.getDescription()));
         category.setText(categoryLabel(ticket.getCategory()));

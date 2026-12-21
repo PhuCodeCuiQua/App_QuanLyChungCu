@@ -143,4 +143,36 @@ public class AppContainer {
         return ticketRepository;
     }
     // ===== END ticket =====
+
+    // ===== BEGIN survey =====
+    public com.example.quanlychungcu.feature.survey.data.SurveyRepository getSurveyRepository() {
+        return new com.example.quanlychungcu.feature.survey.data.SurveyRepository(firestore);
+    }
+    // ===== END survey =====
+
+    // ===== BEGIN rating =====
+    public com.example.quanlychungcu.feature.rating.data.RatingRepository getRatingRepository() {
+        return new com.example.quanlychungcu.feature.rating.data.RatingRepository(firestore);
+    }
+    // ===== END rating =====
+
+    // ===== BEGIN chat =====
+    public com.example.quanlychungcu.feature.chat.data.ChatRepository getChatRepository() {
+        return new com.example.quanlychungcu.feature.chat.data.ChatRepository(firestore);
+    }
+    // ===== END chat =====
+
+    // ===== BEGIN hotline =====
+    public com.example.quanlychungcu.feature.hotline.data.HotlineRepository getHotlineRepository() {
+        return new com.example.quanlychungcu.feature.hotline.data.HotlineRepository(firestore);
+    }
+    // ===== END hotline =====
+
+    public com.example.quanlychungcu.feature.visits.data.VisitRepository getVisitRepository() {
+        return new com.example.quanlychungcu.feature.visits.data.VisitRepository(firestore);
+    }
+
+    public com.example.quanlychungcu.feature.members.data.MemberRepository getMemberRepository() {
+        return new com.example.quanlychungcu.feature.members.data.MemberRepository(firestore);
+    }
 }

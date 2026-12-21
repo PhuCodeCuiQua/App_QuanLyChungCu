@@ -7,7 +7,6 @@ import com.example.quanlychungcu.core.common.UiState;
 import com.example.quanlychungcu.feature.moving.data.MoveRepository;
 import com.example.quanlychungcu.feature.moving.model.MoveRequest;
 
-import java.util.Date;
 import java.util.List;
 
 public final class MoveViewModel extends ViewModel {
@@ -44,10 +43,10 @@ public final class MoveViewModel extends ViewModel {
         });
     }
 
-    void submit(Date startAt) {
+    void submit(MoveRequest request) {
         if (isWorking()) return;
         operation.setValue(UiState.loading());
-        repository.submit(apartment, uid, startAt)
+        repository.submit(apartment, uid, request)
                 .addOnCompleteListener(task -> finish(task.isSuccessful() ? MoveRepository.Outcome.SAVED : null));
     }
 

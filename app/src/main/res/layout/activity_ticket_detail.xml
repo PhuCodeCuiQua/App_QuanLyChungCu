@@ -13,7 +13,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnTicketDetailBack"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/Portal.Back"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:minHeight="@dimen/min_touch_target"
@@ -42,7 +42,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:paddingTop="@dimen/space_medium"
+                android:padding="@dimen/space_medium"
                 android:layout_margin="@dimen/space_medium"
                 android:background="@drawable/bg_feature_card">
 
@@ -121,6 +121,9 @@
                         android:layout_height="wrap_content" />
                 </LinearLayout>
 
+                <Button android:id="@+id/btnTicketRating" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:visibility="gone"
+                    android:text="@string/rating_ticket" android:layout_marginTop="12dp" />
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

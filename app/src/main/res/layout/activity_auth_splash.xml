@@ -4,6 +4,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <include layout="@layout/view_loading" />
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:src="@drawable/portal_garden" android:scaleType="centerCrop" android:importantForAccessibility="no"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="#AA103D32" android:orientation="vertical" android:gravity="center">
+        <TextView style="@style/Home.Title" android:text="@string/home_app_label" android:textColor="@color/white"/>
+        <ProgressBar android:layout_width="36dp" android:layout_height="36dp"
+            android:layout_marginTop="24dp" android:indeterminateTint="@color/white"
+            android:contentDescription="@string/common_loading"/>
+    </LinearLayout>
 
 </FrameLayout>
