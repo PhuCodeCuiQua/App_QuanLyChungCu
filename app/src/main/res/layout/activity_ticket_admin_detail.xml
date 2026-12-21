@@ -22,6 +22,7 @@
         <TextView
             style="@style/Widget.QuanLyChungCu.ServiceScreenTitle"
             android:id="@+id/tvTicketAdminDetailScreenTitle"
+            android:text="@string/ticket_admin_detail_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:accessibilityHeading="true" />
@@ -199,10 +200,21 @@
                 android:orientation="vertical"
                 android:visibility="gone">
 
-                <include
+                <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilTicketAdminResolution"
-                    layout="@layout/view_text_input"
-                    android:hint="@string/ticket_label_resolution" />
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/ticket_label_resolution">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="top"
+                        android:hint="@string/ticket_hint_resolution"
+                        android:inputType="textCapSentences|textMultiLine"
+                        android:minLines="4" />
+                </com.google.android.material.textfield.TextInputLayout>
             </LinearLayout>
 
             <LinearLayout

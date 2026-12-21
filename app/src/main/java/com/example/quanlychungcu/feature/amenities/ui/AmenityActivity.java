@@ -1,15 +1,14 @@
 package com.example.quanlychungcu.feature.amenities.ui;
 
 import android.app.DatePickerDialog;
-import android.content.res.ColorStateList;
 import android.os.Bundle;
+import com.example.quanlychungcu.core.ui.ServiceRequestStatus;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 
@@ -24,7 +23,6 @@ import com.example.quanlychungcu.core.ui.InsetsHelper;
 import com.example.quanlychungcu.feature.amenities.data.AmenityRepository;
 import com.example.quanlychungcu.feature.amenities.model.AmenityRequest;
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
@@ -214,18 +212,9 @@ public final class AmenityActivity extends AppCompatActivity {
         boolean pending = AmenityRequest.PENDING.equals(entry.status);
         boolean bookable = AmenityRequest.COMMUNITY.equals(entry.amenity);
         TextView status = row.findViewById(R.id.tvAmenityRowStatus);
-        status.setText(pending && !bookable ? R.string.amenity_walk_in_status : state);
-        int background = ContextCompat.getColor(this, R.color.amenity_pending_surface);
-        int foreground = ContextCompat.getColor(this, R.color.amenity_pending_ink);
-        if (state == R.string.amenity_approved || (pending && !bookable)) {
-            background = ContextCompat.getColor(this, R.color.amenity_gym_surface);
-            foreground = ContextCompat.getColor(this, R.color.amenity_gym_ink);
-        } else if (state == R.string.amenity_rejected) {
-            background = MaterialColors.getColor(status, com.google.android.material.R.attr.colorErrorContainer);
-            foreground = MaterialColors.getColor(status, com.google.android.material.R.attr.colorOnErrorContainer);
-        }
-        status.setBackgroundTintList(ColorStateList.valueOf(background));
-        status.setTextColor(foreground);
+        boolean walkIn = pending && !bookable;
+        ServiceRequestStatus.bind(status, walkIn ? R.string.amenity_walk_in_status : state,
+                walkIn ? AmenityRequest.APPROVED : entry.status);
         TextView reason = row.findViewById(R.id.tvAmenityRowReason);
         if (entry.reason != null && !entry.reason.isEmpty()) {
             reason.setVisibility(View.VISIBLE);

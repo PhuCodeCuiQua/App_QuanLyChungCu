@@ -22,6 +22,25 @@ public final class AmenityRepository {
         this.firestore = firestore;
     }
 
+    private DocumentReference hours(boolean pool) {
+        return firestore.collection("amenityHours").document(pool ? "pool" : "gym");
+    }
+
+    public com.google.firebase.firestore.ListenerRegistration watchHours(boolean pool,
+            com.google.firebase.firestore.EventListener<DocumentSnapshot> listener) {
+        return hours(pool).addSnapshotListener(com.google.firebase.firestore.MetadataChanges.INCLUDE, listener);
+    }
+
+    public Task<Void> saveHours(boolean pool, String open, String close) {
+        Map<String, String> data = new HashMap<>();
+        data.put("open", open);
+        data.put("close", close);
+        return firestore.runTransaction(transaction -> {
+            transaction.set(hours(pool), data);
+            return null;
+        });
+    }
+
     public Task<List<AmenityRequest>> list(String apartment, boolean onlyPending) {
         Query query = firestore.collection("amenityRequests");
         if (apartment != null) query = query.whereEqualTo("apartmentId", apartment);

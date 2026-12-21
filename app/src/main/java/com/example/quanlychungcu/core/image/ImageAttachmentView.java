@@ -3,11 +3,10 @@ package com.example.quanlychungcu.core.image;
 import android.content.Context;
 import android.net.Uri;
 import android.util.AttributeSet;
-import android.view.Gravity;
+import android.view.LayoutInflater;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 
 import com.example.quanlychungcu.R;
 import com.google.android.material.button.MaterialButton;
@@ -29,24 +28,16 @@ public final class ImageAttachmentView extends LinearLayout {
 
     public ImageAttachmentView(Context context, AttributeSet attrs) {
         super(context, attrs);
-        setOrientation(VERTICAL);
+        LayoutInflater.from(context).inflate(R.layout.view_image_attachment, this, true);
+        thumbnails = findViewById(R.id.attachmentThumbnails);
+        addButton = findViewById(R.id.btnChooseAttachment);
+        addButton.setOnClickListener(
+                view -> {
+                    if (addClickListener != null) {
+                        addClickListener.onAddClick();
+                    }
+                });
 
-        thumbnails = new LinearLayout(context);
-        thumbnails.setOrientation(HORIZONTAL);
-        addView(thumbnails, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
-
-        addButton = new MaterialButton(context);
-        addButton.setText(R.string.image_choose);
-        addButton.setMinHeight((int) getResources().getDimension(R.dimen.min_touch_target));
-        addButton.setOnClickListener(view -> {
-            if (addClickListener != null) {
-                addClickListener.onAddClick();
-            }
-        });
-
-        LayoutParams buttonParams = new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
-        buttonParams.topMargin = (int) getResources().getDimension(R.dimen.space_small);
-        addView(addButton, buttonParams);
         render();
     }
 
@@ -78,50 +69,34 @@ public final class ImageAttachmentView extends LinearLayout {
 
     private void render() {
         thumbnails.removeAllViews();
-        float density = getResources().getDisplayMetrics().density;
-        int size = (int) (96 * density);
-
         for (int index = 0; index < selectedUris.size(); index++) {
-            Uri uri = selectedUris.get(index);
-            FrameLayout item = new FrameLayout(getContext());
-            LayoutParams itemParams = new LayoutParams(size, size);
-            itemParams.rightMargin = (int) getResources().getDimension(R.dimen.space_small);
-            item.setLayoutParams(itemParams);
-
-            ImageView thumbnail = new ImageView(getContext());
-            thumbnail.setLayoutParams(new FrameLayout.LayoutParams(
-                    LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
-            thumbnail.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            thumbnail.setImageURI(uri);
-            item.addView(thumbnail);
-
-            TextView remove = new TextView(getContext());
-            FrameLayout.LayoutParams removeParams = new FrameLayout.LayoutParams(size / 3, size / 3);
-            removeParams.gravity = Gravity.TOP | Gravity.END;
-            remove.setLayoutParams(removeParams);
-            remove.setGravity(Gravity.CENTER);
-            remove.setText("X");
-            remove.setContentDescription(getResources().getString(R.string.image_remove));
-            int removeIndex = index;
-            remove.setOnClickListener(view -> {
-                if (removeIndex < selectedUris.size()) {
-                    selectedUris.remove(removeIndex);
-                    render();
-                    if (removeClickListener != null) {
-                        removeClickListener.onRemoveClick(removeIndex);
-                    }
-                }
-            });
-            item.addView(remove);
-
-            thumbnails.addView(item);
+            addThumbnail(index);
         }
 
         boolean limitReached = selectedUris.size() >= ImagePickerHelper.MAX_IMAGES;
         addButton.setEnabled(!limitReached);
-        addButton.setText(limitReached
-                ? getResources().getString(R.string.image_limit_reached)
-                : getResources().getString(R.string.image_choose));
+        addButton.setText(
+                limitReached
+                        ? getResources().getString(R.string.image_limit_reached)
+                        : getResources().getString(R.string.image_choose));
+    }
+
+    private void addThumbnail(int index) {
+        FrameLayout item =
+                (FrameLayout)
+                        LayoutInflater.from(getContext())
+                                .inflate(R.layout.item_image_attachment, thumbnails, false);
+        ImageView thumbnail = item.findViewById(R.id.ivAttachmentThumbnail);
+        thumbnail.setImageURI(selectedUris.get(index));
+        item.findViewById(R.id.btnRemoveAttachment).setOnClickListener(v -> removeImage(index));
+        thumbnails.addView(item);
+    }
+
+    private void removeImage(int index) {
+        if (index >= selectedUris.size()) return;
+        selectedUris.remove(index);
+        render();
+        if (removeClickListener != null) removeClickListener.onRemoveClick(index);
     }
 
     public interface OnAddClickListener {

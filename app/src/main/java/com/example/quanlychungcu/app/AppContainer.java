@@ -20,10 +20,10 @@ public class AppContainer {
     private final FirebaseFirestore firestore;
     private final SessionManager sessionManager;
 
-    public AppContainer() {
+    public AppContainer(android.content.Context context) {
         auth = FirebaseAuth.getInstance();
         firestore = FirebaseFirestore.getInstance();
-        sessionManager = new SessionManager(auth);
+        sessionManager = new SessionManager(auth, context.getSharedPreferences("session", 0));
     }
 
     public FirebaseAuth getAuth() {

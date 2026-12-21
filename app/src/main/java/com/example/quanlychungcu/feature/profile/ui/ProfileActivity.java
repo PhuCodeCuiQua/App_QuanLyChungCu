@@ -69,7 +69,7 @@ public class ProfileActivity extends AppCompatActivity {
         AppContainer container = ChungCuApp.from(this);
         session = container.getSessionManager();
         uid = session.getUid();
-        if (uid == null || !session.isSignedIn() || !Role.RESIDENT.equals(session.getRole())
+        if (uid == null || !session.isSignedIn() || (!Role.RESIDENT.equals(session.getRole()) && !Role.ADMIN.equals(session.getRole()))
                 || !UserStatus.ACTIVE.equals(session.getStatus())) {
             return false;
         }
@@ -128,6 +128,7 @@ public class ProfileActivity extends AppCompatActivity {
         String email = user.getEmail();
         ((TextView) findViewById(R.id.tvProfileEmail)).setText(email == null || email.trim().isEmpty()
                 ? getString(R.string.profile_no_email) : getString(R.string.profile_email, email));
+        findViewById(R.id.tvProfileApartment).setVisibility(Role.ADMIN.equals(session.getRole()) ? View.GONE : View.VISIBLE);
         String apartment = user.getApartmentId();
         ((TextView) findViewById(R.id.tvProfileApartment)).setText(apartment == null
                 ? getString(R.string.profile_no_apartment) : getString(R.string.profile_apartment, apartment));

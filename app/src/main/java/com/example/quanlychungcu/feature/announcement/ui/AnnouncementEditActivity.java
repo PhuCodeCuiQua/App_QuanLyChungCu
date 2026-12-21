@@ -66,6 +66,29 @@ public final class AnnouncementEditActivity extends AppCompatActivity {
         setupToolbar();
         setupInputs();
         setupImages();
+        setupPin(savedInstanceState);
+        setupPdfActions();
+        observeViewModel();
+    }
+
+    private void setupPdfActions() {
+        findViewById(R.id.newsAttach)
+                .setOnClickListener(
+                        v -> {
+                            if (!isSubmitting) pickPdf.launch(new String[] {"application/pdf"});
+                        });
+        findViewById(R.id.newsRemove)
+                .setOnClickListener(
+                        v -> {
+                            if (isSubmitting) return;
+                            viewModel.pdf = null;
+                            viewModel.hasPdf = false;
+                            renderPdf();
+                        });
+        renderPdf();
+    }
+
+    private void setupPin(Bundle savedInstanceState) {
         android.widget.CheckBox pin = findViewById(R.id.newsPinned);
         if (savedInstanceState == null && announcement != null) {
             viewModel.pinned = announcement.pinned;
@@ -73,42 +96,40 @@ public final class AnnouncementEditActivity extends AppCompatActivity {
         }
         pin.setChecked(viewModel.pinned);
         pin.setOnCheckedChangeListener((button, checked) -> viewModel.pinned = checked);
-        findViewById(R.id.newsAttach).setOnClickListener(v -> {
-            if (!isSubmitting) pickPdf.launch(new String[]{"application/pdf"});
-        });
-        findViewById(R.id.newsRemove).setOnClickListener(v -> {
-            if (isSubmitting) return;
-            viewModel.pdf = null;
-            viewModel.hasPdf = false;
-            renderPdf();
-        });
-        renderPdf();
-        observeViewModel();
     }
 
     private final androidx.activity.result.ActivityResultLauncher<String[]> pickPdf =
-            registerForActivityResult(new androidx.activity.result.contract.ActivityResultContracts.OpenDocument(), uri -> {
-                if (uri == null) return;
-                saveButton.setEnabled(false);
-                new Thread(() -> {
-                    byte[] data = readPdf(uri);
-                    runOnUiThread(() -> {
-                        if (isDestroyed() || isFinishing()) return;
-                        saveButton.setEnabled(true);
-                        if (data == null) {
-                            Toast.makeText(this, R.string.news_invalid, Toast.LENGTH_LONG).show();
-                            return;
-                        }
-                        viewModel.pdf = data;
-                        viewModel.hasPdf = true;
-                        renderPdf();
+            registerForActivityResult(
+                    new androidx.activity.result.contract.ActivityResultContracts.OpenDocument(),
+                    uri -> {
+                        if (uri == null) return;
+                        saveButton.setEnabled(false);
+                        new Thread(
+                                        () -> {
+                                            byte[] data = readPdf(uri);
+                                            runOnUiThread(
+                                                    () -> {
+                                                        if (isDestroyed() || isFinishing()) return;
+                                                        saveButton.setEnabled(true);
+                                                        if (data == null) {
+                                                            Toast.makeText(
+                                                                            this,
+                                                                            R.string.news_invalid,
+                                                                            Toast.LENGTH_LONG)
+                                                                    .show();
+                                                            return;
+                                                        }
+                                                        viewModel.pdf = data;
+                                                        viewModel.hasPdf = true;
+                                                        renderPdf();
+                                                    });
+                                        })
+                                .start();
                     });
-                }).start();
-            });
 
     private byte[] readPdf(Uri uri) {
         try (java.io.InputStream in = getContentResolver().openInputStream(uri);
-             java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream()) {
+                java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream()) {
             byte[] buffer = new byte[8192];
             int count;
             while ((count = in.read(buffer)) != -1) {
@@ -116,8 +137,9 @@ public final class AnnouncementEditActivity extends AppCompatActivity {
                 out.write(buffer, 0, count);
             }
             byte[] data = out.toByteArray();
-            if (data.length <= 5 || !new String(data, 0, 5, java.nio.charset.StandardCharsets.US_ASCII).equals("%PDF-"))
-                return null;
+            if (data.length <= 5
+                    || !new String(data, 0, 5, java.nio.charset.StandardCharsets.US_ASCII)
+                            .equals("%PDF-")) return null;
             return data;
         } catch (java.io.IOException | RuntimeException error) {
             return null;
@@ -125,7 +147,8 @@ public final class AnnouncementEditActivity extends AppCompatActivity {
     }
 
     private void renderPdf() {
-        ((Button) findViewById(R.id.newsAttach)).setText(viewModel.hasPdf ? R.string.news_replace : R.string.news_attach);
+        ((Button) findViewById(R.id.newsAttach))
+                .setText(viewModel.hasPdf ? R.string.news_replace : R.string.news_attach);
         findViewById(R.id.newsRemove).setVisibility(viewModel.hasPdf ? View.VISIBLE : View.GONE);
     }
 
@@ -133,8 +156,9 @@ public final class AnnouncementEditActivity extends AppCompatActivity {
         setContentView(R.layout.activity_announcement_edit);
         InsetsHelper.applySystemBarsPadding(this, findViewById(R.id.announcementEditRoot));
 
-        AnnouncementEditViewModel.Factory factory = new AnnouncementEditViewModel.Factory(
-                ChungCuApp.from(this).getAnnouncementRepository(getApplicationContext()));
+        AnnouncementEditViewModel.Factory factory =
+                new AnnouncementEditViewModel.Factory(
+                        ChungCuApp.from(this).getAnnouncementRepository(getApplicationContext()));
         viewModel = new ViewModelProvider(this, factory).get(AnnouncementEditViewModel.class);
 
         announcement = getAnnouncementExtra();
@@ -150,14 +174,16 @@ public final class AnnouncementEditActivity extends AppCompatActivity {
     private void setupToolbar() {
         findViewById(R.id.btnAnnouncementEditBack).setOnClickListener(view -> finish());
         TextView screenTitle = findViewById(R.id.tvAnnouncementEditScreenTitle);
-        screenTitle.setText(announcement == null
-                ? R.string.announcement_create_title
-                : R.string.announcement_edit_title);
+        screenTitle.setText(
+                announcement == null
+                        ? R.string.announcement_create_title
+                        : R.string.announcement_edit_title);
         findViewById(R.id.tvAnnouncementExistingImagesLabel)
                 .setVisibility(announcement == null ? View.GONE : View.VISIBLE);
-        saveButton.setText(announcement == null
-                ? R.string.announcement_button_publish
-                : R.string.announcement_button_save);
+        saveButton.setText(
+                announcement == null
+                        ? R.string.announcement_button_publish
+                        : R.string.announcement_button_save);
         saveButton.setOnClickListener(view -> saveAnnouncement());
     }
 
@@ -177,13 +203,15 @@ public final class AnnouncementEditActivity extends AppCompatActivity {
     private void setupImages() {
         imagePickerHelper = new ImagePickerHelper(this, this::onImagesPicked);
         imageAttachmentView.setSelectedUris(new ArrayList<>());
-        imageAttachmentView.setOnAddClickListener(() -> {
-            if (remainingImageSlots() <= 0) {
-                Toast.makeText(this, R.string.announcement_image_limit, Toast.LENGTH_SHORT).show();
-                return;
-            }
-            imagePickerHelper.launch();
-        });
+        imageAttachmentView.setOnAddClickListener(
+                () -> {
+                    if (remainingImageSlots() <= 0) {
+                        Toast.makeText(this, R.string.announcement_image_limit, Toast.LENGTH_SHORT)
+                                .show();
+                        return;
+                    }
+                    imagePickerHelper.launch();
+                });
         renderExistingImages();
     }
 
@@ -194,8 +222,7 @@ public final class AnnouncementEditActivity extends AppCompatActivity {
     private TextWatcher clearErrorWatcher(TextInputLayout layout) {
         return new TextWatcher() {
             @Override
-            public void beforeTextChanged(CharSequence value, int start, int count, int after) {
-            }
+            public void beforeTextChanged(CharSequence value, int start, int count, int after) {}
 
             @Override
             public void onTextChanged(CharSequence value, int start, int before, int count) {
@@ -203,8 +230,7 @@ public final class AnnouncementEditActivity extends AppCompatActivity {
             }
 
             @Override
-            public void afterTextChanged(Editable value) {
-            }
+            public void afterTextChanged(Editable value) {}
         };
     }
 
@@ -227,8 +253,11 @@ public final class AnnouncementEditActivity extends AppCompatActivity {
     }
 
     private int remainingImageSlots() {
-        return Math.max(0, MAX_IMAGES - existingImageUrls.size()
-                - imageAttachmentView.getSelectedUris().size());
+        return Math.max(
+                0,
+                MAX_IMAGES
+                        - existingImageUrls.size()
+                        - imageAttachmentView.getSelectedUris().size());
     }
 
     private void renderExistingImages() {
@@ -238,15 +267,20 @@ public final class AnnouncementEditActivity extends AppCompatActivity {
         for (int index = 0; index < existingImageUrls.size(); index++) {
             String imageUrl = existingImageUrls.get(index);
             int imageIndex = index;
-            View imageItem = LayoutInflater.from(this)
-                    .inflate(R.layout.item_announcement_image, existingImagesContainer, false);
+            View imageItem =
+                    LayoutInflater.from(this)
+                            .inflate(
+                                    R.layout.item_announcement_image,
+                                    existingImagesContainer,
+                                    false);
             ImageView imageView = imageItem.findViewById(R.id.ivAnnouncementExistingImage);
             Button removeButton = imageItem.findViewById(R.id.btnAnnouncementRemoveExistingImage);
             imageLoader.load(imageView, imageUrl);
-            removeButton.setOnClickListener(view -> {
-                existingImageUrls.remove(imageIndex);
-                renderExistingImages();
-            });
+            removeButton.setOnClickListener(
+                    view -> {
+                        existingImageUrls.remove(imageIndex);
+                        renderExistingImages();
+                    });
             existingImagesContainer.addView(imageItem);
         }
     }
@@ -282,16 +316,27 @@ public final class AnnouncementEditActivity extends AppCompatActivity {
 
         isSubmitting = true;
         saveButton.setEnabled(false);
-        saveButton.setText(imageAttachmentView.getSelectedUris().isEmpty()
-                ? R.string.announcement_saving
-                : R.string.announcement_uploading_images);
+        saveButton.setText(
+                imageAttachmentView.getSelectedUris().isEmpty()
+                        ? R.string.announcement_saving
+                        : R.string.announcement_uploading_images);
         List<Uri> newImages = imageAttachmentView.getSelectedUris();
-        uploadNextImage(0, newImages, new ArrayList<>(), title, body,
+        uploadNextImage(
+                0,
+                newImages,
+                new ArrayList<>(),
+                title,
+                body,
                 announcement == null ? session.getUid() : null);
     }
 
-    private void uploadNextImage(int index, List<Uri> newImages, List<String> uploadedUrls,
-                                 String title, String body, String createdBy) {
+    private void uploadNextImage(
+            int index,
+            List<Uri> newImages,
+            List<String> uploadedUrls,
+            String title,
+            String body,
+            String createdBy) {
         if (index >= newImages.size()) {
             List<String> finalImageUrls = new ArrayList<>(existingImageUrls);
             finalImageUrls.addAll(uploadedUrls);
@@ -303,17 +348,26 @@ public final class AnnouncementEditActivity extends AppCompatActivity {
             return;
         }
 
-        imageCompressor.compress(getApplicationContext(), newImages.get(index),
+        imageCompressor.compress(
+                getApplicationContext(),
+                newImages.get(index),
                 new DataCallback<File>() {
                     @Override
                     public void onSuccess(File compressedFile) {
-                        imageUploader.upload(compressedFile, AppConfig.FOLDER_ANNOUNCEMENTS,
+                        imageUploader.upload(
+                                compressedFile,
+                                AppConfig.FOLDER_ANNOUNCEMENTS,
                                 new DataCallback<String>() {
                                     @Override
                                     public void onSuccess(String url) {
                                         uploadedUrls.add(url);
-                                        uploadNextImage(index + 1, newImages, uploadedUrls,
-                                                title, body, createdBy);
+                                        uploadNextImage(
+                                                index + 1,
+                                                newImages,
+                                                uploadedUrls,
+                                                title,
+                                                body,
+                                                createdBy);
                                     }
 
                                     @Override
@@ -333,9 +387,10 @@ public final class AnnouncementEditActivity extends AppCompatActivity {
     private void failImageUpload() {
         isSubmitting = false;
         saveButton.setEnabled(true);
-        saveButton.setText(announcement == null
-                ? R.string.announcement_button_publish
-                : R.string.announcement_button_save);
+        saveButton.setText(
+                announcement == null
+                        ? R.string.announcement_button_publish
+                        : R.string.announcement_button_save);
         Toast.makeText(this, R.string.announcement_error_upload_image, Toast.LENGTH_SHORT).show();
     }
 
@@ -348,9 +403,13 @@ public final class AnnouncementEditActivity extends AppCompatActivity {
             return;
         }
         if (state.getStatus() == UiState.Status.SUCCESS) {
-            Toast.makeText(this, announcement == null
-                    ? R.string.announcement_create_success
-                    : R.string.announcement_update_success, Toast.LENGTH_SHORT).show();
+            Toast.makeText(
+                            this,
+                            announcement == null
+                                    ? R.string.announcement_create_success
+                                    : R.string.announcement_update_success,
+                            Toast.LENGTH_SHORT)
+                    .show();
             setResult(RESULT_OK);
             viewModel.consumeSaveState();
             finish();
@@ -359,9 +418,10 @@ public final class AnnouncementEditActivity extends AppCompatActivity {
         if (state.getStatus() == UiState.Status.ERROR) {
             isSubmitting = false;
             saveButton.setEnabled(true);
-            saveButton.setText(announcement == null
-                    ? R.string.announcement_button_publish
-                    : R.string.announcement_button_save);
+            saveButton.setText(
+                    announcement == null
+                            ? R.string.announcement_button_publish
+                            : R.string.announcement_button_save);
             Toast.makeText(this, state.getMessage(), Toast.LENGTH_SHORT).show();
             viewModel.consumeSaveState();
         }

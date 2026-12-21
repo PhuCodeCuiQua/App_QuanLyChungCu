@@ -9,6 +9,15 @@ import com.google.firebase.auth.FirebaseAuthInvalidUserException;
 import com.google.firebase.auth.FirebaseUser;
 
 public class AuthRepository {
+    public com.google.android.gms.tasks.Task<Void> changePassword(String current, String next) {
+        FirebaseUser user = auth.getCurrentUser();
+        if (user == null || user.getEmail() == null) {
+            return com.google.android.gms.tasks.Tasks.forException(new IllegalStateException());
+        }
+        return user.reauthenticate(com.google.firebase.auth.EmailAuthProvider
+                .getCredential(user.getEmail(), current)).onSuccessTask(unused -> user.updatePassword(next));
+    }
+
     public static final String ERR_INVALID_CREDENTIALS = "ERR_INVALID_CREDENTIALS";
     public static final String ERR_NETWORK = "ERR_NETWORK";
     public static final String ERR_TOO_MANY_REQUESTS = "ERR_TOO_MANY_REQUESTS";

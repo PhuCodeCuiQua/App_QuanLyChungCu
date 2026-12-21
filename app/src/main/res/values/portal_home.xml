@@ -68,12 +68,45 @@
         <item name="android:minHeight">48dp</item>
         <item name="android:paddingStart">4dp</item>
     </style>
+    <style name="ServiceRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">64dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:paddingVertical">10dp</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <style name="ServiceRowIcon">
+        <item name="android:layout_width">22dp</item>
+        <item name="android:layout_height">22dp</item>
+        <item name="android:layout_marginEnd">12dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:tint">@color/portal_link</item>
+    </style>
+    <style name="ServiceRowLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">@style/TextAppearance.Material3.BodyMedium</item>
+        <item name="android:textColor">@color/portal_muted</item>
+    </style>
+    <style name="ServiceRowLabel.Title">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/portal_ink</item>
+    </style>
+
     <style name="Portal.Tab" parent="Widget.Material3.Button.TextButton">
+        <item name="backgroundTint">@color/portal_tab_background</item>
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_weight">1</item>
-        <item name="android:minHeight">52dp</item>
-        <item name="iconGravity">textStart</item>
+        <item name="android:minHeight">60dp</item>
+        <item name="android:paddingHorizontal">2dp</item>
+        <item name="iconPadding">3dp</item>
+        <item name="iconGravity">textTop</item>
         <item name="iconSize">20dp</item>
         <item name="android:textColor">@color/portal_link</item>
     </style>
@@ -88,5 +121,22 @@
         <item name="cornerRadius">8dp</item>
     </style>
     <string name="portal_access">Cư trú và ra vào</string>
+    <string name="walk_in_note">Cư dân có thể đến trực tiếp, không cần đặt chỗ.</string>
+    <string name="walk_in_daily">Giờ hoạt động hằng ngày</string>
+    <string name="walk_in_open">Mở cửa</string>
+    <string name="walk_in_close">Đóng cửa</string>
+    <string name="walk_in_pool_open">06:00</string>
+    <string name="walk_in_pool_close">20:00</string>
+    <string name="walk_in_gym_open">05:00</string>
+    <string name="walk_in_gym_close">22:00</string>
+    <string name="hours_edit">Chỉnh giờ mở cửa và đóng cửa</string>
+    <string name="hours_help">Nhập giờ theo định dạng 24 giờ (HH:mm). Lịch áp dụng hằng ngày cho tất cả cư dân.</string>
+    <string name="hours_save">Lưu giờ hoạt động</string>
+    <string name="hours_invalid">Nhập giờ từ 00:00 đến 23:59. Giờ đóng phải sau giờ mở trong cùng ngày.</string>
+    <string name="hours_loading">Đang tải lịch…</string>
+    <string name="hours_failed">Không tải được lịch. Hãy kiểm tra kết nối và mở lại.</string>
+    <string name="hours_retry">Chưa lưu được. Kiểm tra kết nối và thử lại.</string>
+    <string name="hours_saved">Đã lưu giờ hoạt động</string>
+    <string name="hours_saving">Đang lưu…</string>
 </resources>
 

@@ -10,11 +10,28 @@ public class SessionManager {
     private String apartmentId;
     private String displayName;
 
-    public SessionManager(FirebaseAuth auth) {
+    private final android.content.SharedPreferences preferences;
+
+    public SessionManager(FirebaseAuth auth, android.content.SharedPreferences preferences) {
+        this.preferences = preferences;
         this.auth = auth;
+        if (!isRemembered() && isSignedIn()) logout();
     }
 
-    public void setSession(String uid, String role, String status, String apartmentId, String displayName) {
+    public boolean isRemembered() {
+        return uidMatches(preferences.getString("rememberUid", null));
+    }
+
+    private boolean uidMatches(String saved) {
+        return saved != null && saved.equals(auth.getUid());
+    }
+
+    public void remember(boolean enabled) {
+        preferences.edit().putString("rememberUid", enabled ? auth.getUid() : null).apply();
+    }
+
+    public void setSession(
+            String uid, String role, String status, String apartmentId, String displayName) {
         this.uid = uid;
         this.role = role;
         this.status = status;
@@ -64,6 +81,7 @@ public class SessionManager {
 
     public void logout() {
         clear();
+        remember(false);
         auth.signOut();
     }
 }
