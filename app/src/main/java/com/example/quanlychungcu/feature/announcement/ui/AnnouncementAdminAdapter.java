@@ -34,7 +34,7 @@ public final class AnnouncementAdminAdapter
                 @Override
                 public boolean areContentsTheSame(@NonNull Announcement previous,
                                                   @NonNull Announcement current) {
-                    return Objects.equals(previous.getTitle(), current.getTitle())
+                    return Objects.equals(NewsSearch.heading(previous), NewsSearch.heading(current))
                             && Objects.equals(previous.getBody(), current.getBody())
                             && Objects.equals(previous.getImageUrls(), current.getImageUrls())
                             && Objects.equals(previous.getCreatedAt(), current.getCreatedAt());
@@ -59,7 +59,7 @@ public final class AnnouncementAdminAdapter
     @Override
     public void onBindViewHolder(@NonNull Holder holder, int position) {
         Announcement announcement = getItem(position);
-        holder.title.setText(announcement.getTitle());
+        holder.title.setText(NewsSearch.heading(announcement));
         showDate(holder.date, announcement.getCreatedAt());
 
         List<String> imageUrls = announcement.getImageUrls();

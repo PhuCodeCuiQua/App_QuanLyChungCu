@@ -1,0 +1,37 @@
+<resources>
+    <string name="card_title">Đăng ký thẻ cư dân</string>
+    <string name="card_admin_title">Quản lý yêu cầu cấp thẻ</string>
+    <string name="card_admin_intro">Duyệt yêu cầu cấp mới, cấp lại thẻ hoặc từ chối kèm lý do.</string>
+    <string name="card_resident_intro">Căn %1$s · Gửi yêu cầu cấp mới hoặc cấp lại thẻ cư dân.</string>
+    <string name="card_back">Quay lại</string>
+    <string name="card_choose_type">Chọn loại yêu cầu</string>
+    <string name="card_new">Cấp mới</string>
+    <string name="card_replacement">Cấp lại</string>
+    <string name="card_replacement_reason">Lý do xin cấp lại</string>
+    <string name="card_replacement_required">Nhập lý do xin cấp lại thẻ.</string>
+    <string name="card_send">Gửi yêu cầu</string>
+    <string name="card_refresh">Làm mới</string>
+    <string name="card_show_all">Xem tất cả yêu cầu</string>
+    <string name="card_show_pending">Chỉ xem chờ duyệt</string>
+    <string name="card_no_apartment">Cần được gán căn hộ trước khi đăng ký thẻ.</string>
+    <string name="card_loading">Đang tải yêu cầu…</string>
+    <string name="card_load_error">Không tải được yêu cầu. Hãy bấm Làm mới.</string>
+    <string name="card_empty">Chưa có yêu cầu cấp thẻ.</string>
+    <string name="card_request_title">Căn %1$s · %2$s</string>
+    <string name="card_submitted_by">Người gửi: %1$s · %2$s</string>
+    <string name="card_replacement_details">Lý do cấp lại: %1$s</string>
+    <string name="card_approved">Đã duyệt</string>
+    <string name="card_pending">Chờ duyệt</string>
+    <string name="card_rejected">Đã từ chối</string>
+    <string name="card_reason">Lý do từ chối</string>
+    <string name="card_reason_details">Lý do từ chối: %1$s</string>
+    <string name="card_reason_required">Nhập lý do từ chối.</string>
+    <string name="card_approve">Duyệt</string>
+    <string name="card_reject">Từ chối</string>
+    <string name="card_approve_message">Duyệt yêu cầu %2$s thẻ của căn %1$s?</string>
+    <string name="card_sent">Đã gửi yêu cầu cấp thẻ.</string>
+    <string name="card_review_saved">Đã cập nhật yêu cầu cấp thẻ.</string>
+    <string name="card_review_error">Không cập nhật được yêu cầu. Hãy thử lại.</string>
+    <string name="card_submit_error">Không gửi được yêu cầu. Hãy kiểm tra thông tin căn hộ rồi thử lại.</string>
+    <string name="card_changed">Yêu cầu đã được xử lý.</string>
+</resources>

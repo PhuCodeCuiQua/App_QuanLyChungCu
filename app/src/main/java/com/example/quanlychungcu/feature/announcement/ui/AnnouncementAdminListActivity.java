@@ -61,11 +61,14 @@ public final class AnnouncementAdminListActivity extends AppCompatActivity
         findViewById(R.id.btnRetry).setOnClickListener(view -> loadData());
     }
 
+    private NewsSearch search;
+
     private void setupList() {
         RecyclerView list = findViewById(R.id.rvAnnouncementAdmin);
         adapter = new AnnouncementAdminAdapter(this);
         list.setLayoutManager(new LinearLayoutManager(this));
         list.setAdapter(adapter);
+        search = new NewsSearch(this, rows -> adapter.submitList(rows, () -> list.scrollToPosition(0)));
     }
 
     private void observeViewModel() {
@@ -97,7 +100,7 @@ public final class AnnouncementAdminListActivity extends AppCompatActivity
         findViewById(R.id.viewError).setVisibility(
                 state.getStatus() == UiState.Status.ERROR ? View.VISIBLE : View.GONE);
         if (success) {
-            adapter.submitList(state.getData());
+            search.submit(state.getData());
         } else if (state.getStatus() == UiState.Status.ERROR) {
             String message = state.getMessage() == null
                     ? getString(R.string.announcement_error_default)

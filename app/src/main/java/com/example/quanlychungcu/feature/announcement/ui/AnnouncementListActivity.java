@@ -33,17 +33,20 @@ public class AnnouncementListActivity extends AnnouncementReaderActivity {
         }
     }
 
+    private NewsSearch search;
+
     private void setupList() {
         RecyclerView list = findViewById(R.id.rvAnnouncementReader);
         adapter = new AnnouncementReaderAdapter(this::openDetail);
         list.setLayoutManager(new LinearLayoutManager(this));
         list.setAdapter(adapter);
+        search = new NewsSearch(this, rows -> adapter.submitList(rows, () -> list.scrollToPosition(0)));
     }
 
     private void observeList() {
         viewModel.getList().observe(this, state -> {
             if (state.getStatus() == UiState.Status.SUCCESS) {
-                adapter.submitList(state.getData());
+                search.submit(state.getData());
             }
             renderStatus(state, R.id.rvAnnouncementReader);
         });

@@ -1,0 +1,13 @@
+<resources>
+    <string name="news_search">Tìm kiếm theo từ khóa</string>
+    <string name="news_none">Không tìm thấy kết quả</string>
+    <string name="news_pin">Ghim tin quan trọng</string>
+    <string name="news_attach">Đính kèm PDF (tối đa 900 KB)</string>
+    <string name="news_replace">Thay PDF (tối đa 900 KB)</string>
+    <string name="news_remove">Gỡ PDF</string>
+    <string name="news_download">Tải PDF đính kèm</string>
+    <string name="news_invalid">Chọn tệp PDF hợp lệ, tối đa 900 KB.</string>
+    <string name="news_saved">Đã lưu PDF</string>
+    <string name="news_failed">Không thể lưu PDF. Vui lòng thử lại.</string>
+    <string name="news_all">Bảng tin  ·  Xem tất cả  →</string>
+</resources>

@@ -4,6 +4,9 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
     <application
         android:name=".app.ChungCuApp"
         android:allowBackup="true"
@@ -100,6 +103,40 @@
             android:exported="false" />
         <activity
             android:name=".feature.ticket.ui.TicketAdminDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.parking.ui.ParkingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.invoice.ui.MeterBillingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.invoice.ui.PaymentReconciliationActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.hotline.ui.HotlineActivity" android:exported="false" />
+        <activity android:name=".feature.visits.ui.VisitActivity" android:exported="false" />
+        <activity android:name="com.journeyapps.barcodescanner.CaptureActivity"
+            android:screenOrientation="portrait" tools:replace="android:screenOrientation" android:exported="false" />
+        <activity android:name=".feature.members.ui.MemberActivity" android:exported="false" />
+        <activity
+            android:name=".feature.chat.ui.ChatActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".feature.rating.ui.RatingActivity" android:exported="false" />
+        <activity
+            android:name=".feature.survey.ui.SurveyActivity" android:exported="false" />
+        <activity
+            android:name=".feature.moving.ui.MoveActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.cards.ui.CardRequestActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.amenities.ui.AmenityActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.notifications.ui.ResidentNotificationsActivity"
             android:exported="false" />
     </application>
 

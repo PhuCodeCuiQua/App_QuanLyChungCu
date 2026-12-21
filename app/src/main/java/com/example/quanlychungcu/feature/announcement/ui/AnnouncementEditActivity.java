@@ -66,7 +66,67 @@ public final class AnnouncementEditActivity extends AppCompatActivity {
         setupToolbar();
         setupInputs();
         setupImages();
+        android.widget.CheckBox pin = findViewById(R.id.newsPinned);
+        if (savedInstanceState == null && announcement != null) {
+            viewModel.pinned = announcement.pinned;
+            viewModel.hasPdf = announcement.hasPdf;
+        }
+        pin.setChecked(viewModel.pinned);
+        pin.setOnCheckedChangeListener((button, checked) -> viewModel.pinned = checked);
+        findViewById(R.id.newsAttach).setOnClickListener(v -> {
+            if (!isSubmitting) pickPdf.launch(new String[]{"application/pdf"});
+        });
+        findViewById(R.id.newsRemove).setOnClickListener(v -> {
+            if (isSubmitting) return;
+            viewModel.pdf = null;
+            viewModel.hasPdf = false;
+            renderPdf();
+        });
+        renderPdf();
         observeViewModel();
+    }
+
+    private final androidx.activity.result.ActivityResultLauncher<String[]> pickPdf =
+            registerForActivityResult(new androidx.activity.result.contract.ActivityResultContracts.OpenDocument(), uri -> {
+                if (uri == null) return;
+                saveButton.setEnabled(false);
+                new Thread(() -> {
+                    byte[] data = readPdf(uri);
+                    runOnUiThread(() -> {
+                        if (isDestroyed() || isFinishing()) return;
+                        saveButton.setEnabled(true);
+                        if (data == null) {
+                            Toast.makeText(this, R.string.news_invalid, Toast.LENGTH_LONG).show();
+                            return;
+                        }
+                        viewModel.pdf = data;
+                        viewModel.hasPdf = true;
+                        renderPdf();
+                    });
+                }).start();
+            });
+
+    private byte[] readPdf(Uri uri) {
+        try (java.io.InputStream in = getContentResolver().openInputStream(uri);
+             java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream()) {
+            byte[] buffer = new byte[8192];
+            int count;
+            while ((count = in.read(buffer)) != -1) {
+                if (out.size() + count > 900 * 1024) return null;
+                out.write(buffer, 0, count);
+            }
+            byte[] data = out.toByteArray();
+            if (data.length <= 5 || !new String(data, 0, 5, java.nio.charset.StandardCharsets.US_ASCII).equals("%PDF-"))
+                return null;
+            return data;
+        } catch (java.io.IOException | RuntimeException error) {
+            return null;
+        }
+    }
+
+    private void renderPdf() {
+        ((Button) findViewById(R.id.newsAttach)).setText(viewModel.hasPdf ? R.string.news_replace : R.string.news_attach);
+        findViewById(R.id.newsRemove).setVisibility(viewModel.hasPdf ? View.VISIBLE : View.GONE);
     }
 
     private void initViews() {

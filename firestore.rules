@@ -27,6 +27,222 @@ service cloud.firestore {
     }
     // ===== END helpers =====
 
+    match /visits/{code} {
+      function mine(d) {
+        return isActiveResident() && d.createdBy == request.auth.uid
+          && d.apartmentId == myApartmentId();
+      }
+      function validPass(d) {
+        return code.matches('[A-F0-9]{16}') && mine(d)
+          && d.apartmentId is string && d.apartmentId.size() > 0
+          && d.keys().hasOnly(['name','phone','createdBy','apartmentId','arrival','expires','state','createdAt'])
+          && validDisplayName(d.name) && d.name.matches('.*[^ ].*')
+          && d.phone is string && d.phone.matches('0[1-9][0-9]{8,9}')
+          && d.arrival is timestamp && d.expires is timestamp
+          && d.expires > d.arrival && d.expires > request.time
+          && d.state == 'READY' && d.createdAt == request.time;
+      }
+      function transition(before, after, field) {
+        let d = request.resource.data;
+        return resource.data.state == before && d.state == after
+          && d.diff(resource.data).affectedKeys().hasOnly(['state',field])
+          && d[field] == request.time;
+      }
+      allow read: if isAdmin() || mine(resource.data);
+      allow create: if validPass(request.resource.data);
+      allow update: if (mine(resource.data) && transition('READY','CANCELLED','cancelledAt'))
+        || (isAdmin() && (transition('INSIDE','LEFT','exitedAt')
+          || (transition('READY','INSIDE','enteredAt')
+            && request.time >= resource.data.arrival && request.time < resource.data.expires
+            && get(/databases/$(database)/documents/users/$(resource.data.createdBy)).data.status == 'ACTIVE'
+            && get(/databases/$(database)/documents/users/$(resource.data.createdBy)).data.apartmentId == resource.data.apartmentId)));
+    }
+
+    match /households/{apt} {
+      function apartment() {
+        return get(/databases/$(database)/documents/apartments/$(apt)).data;
+      }
+      function validHead(uid) {
+        let u = get(/databases/$(database)/documents/users/$(uid)).data;
+        return u.role == 'RESIDENT' && u.status == 'ACTIVE' && u.apartmentId == apt;
+      }
+      function sameHome() {
+        return isActiveResident() && myApartmentId() == apt && apartment().active;
+      }
+      function validHome(d) {
+        return d.keys().hasOnly(['head','active']) && d.head is string && validHead(d.head)
+          && apartment().active && d.active is list && d.active.size() < apartment().maxResidents;
+      }
+      allow get: if isAdmin() || (sameHome() && resource.data.head == request.auth.uid);
+      allow create: if isAdmin() && validHome(request.resource.data) && request.resource.data.active == [];
+      allow update: if isAdmin() && (request.resource.data.head == resource.data.head
+        || request.resource.data.active == resource.data.active)
+        && (validHome(request.resource.data)
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active'])
+          && resource.data.active.hasAll(request.resource.data.active)
+          && request.resource.data.active.size() < resource.data.active.size()));
+      match /members/{mid} {
+        function head() {
+          return sameHome() && get(/databases/$(database)/documents/households/$(apt)).data.head == request.auth.uid;
+        }
+        function details(p) {
+          return p is map && p.keys().hasOnly(['name','phone','relation','birth','start','end','leaving'])
+            && validDisplayName(p.name) && p.name.matches('.*[^ ].*')
+            && p.phone is string && p.phone.matches('0[1-9][0-9]{8,9}|')
+            && p.relation in ['FAMILY','TENANT'] && p.birth is timestamp && p.start is timestamp
+            && p.birth <= p.start && p.start <= request.time && p.leaving is bool
+            && (p.end == null || (p.end is timestamp && p.end >= p.start))
+            && (!p.leaving || (p.end is timestamp && p.end <= request.time));
+        }
+        function submission(d) {
+          return d.keys().hasOnly(['draft','current','state','reason','updatedAt'])
+            && d.state == 'PENDING' && d.reason == '' && d.updatedAt == request.time
+            && details(d.draft) && (!d.draft.leaving || (d.current != null
+              && d.draft.diff(d.current).affectedKeys().hasOnly(['end','leaving'])));
+        }
+        function decision(old,d) {
+          let ids = getAfter(/databases/$(database)/documents/households/$(apt)).data.active;
+          return old.state == 'PENDING' && d.updatedAt == request.time
+            && d.diff(old).affectedKeys().hasOnly(['state','current','reason','updatedAt'])
+            && ((d.state == 'REJECTED' && d.reason is string && d.reason.size() > 0
+              && d.reason.size() <= 300 && d.current == old.current)
+              || (d.current == old.draft && d.reason == ''
+                && (old.draft.leaving ? (d.state == 'LEFT' && !(mid in ids))
+                  : (d.state == 'APPROVED' && mid in ids && apartment().active
+                    && ids.size() < apartment().maxResidents))));
+        }
+        allow read: if isAdmin() || head();
+        allow create: if head() && request.resource.data.current == null && submission(request.resource.data);
+        allow update: if (isAdmin() && decision(resource.data,request.resource.data))
+          || (head() && resource.data.state != 'LEFT' && request.resource.data.current == resource.data.current
+            && submission(request.resource.data));
+      }
+    }
+
+    // ===== BEGIN hotlines =====
+    match /hotlines/{department} {
+      function internal() {
+        return department in ['office', 'security', 'technical'];
+      }
+      allow read: if isAdmin() || isActiveResident();
+      allow create, update: if isAdmin() && internal()
+        && request.resource.data.keys().hasOnly(['phone'])
+        && request.resource.data.phone is string
+        && request.resource.data.phone.matches('0[1-9][0-9]{8,9}|1[89]00[0-9]{4,6}');
+      allow delete: if isAdmin() && internal();
+    }
+    // ===== END hotlines =====
+
+    // ===== BEGIN chats =====
+    match /chats/{resident} {
+      function member() {
+        return (isActiveResident() && resident == request.auth.uid) || isAdmin();
+      }
+      function canSend() {
+        let profile = get(/databases/$(database)/documents/users/$(resident)).data;
+        return member() && profile.role == 'RESIDENT' && profile.status == 'ACTIVE';
+      }
+      function validRoom(d) {
+        let profile = get(/databases/$(database)/documents/users/$(resident)).data;
+        let last = getAfter(/databases/$(database)/documents/chats/$(resident)/messages/$(d.lastId)).data;
+        return d.keys().hasOnly(['name','apartment','lastId','fromAdmin','updatedAt'])
+          && d.name == profile.get('displayName', null)
+          && d.apartment == profile.get('apartmentId', null)
+          && d.updatedAt == request.time && last.sentAt == request.time
+          && d.fromAdmin == isAdmin() && last.sender == request.auth.uid;
+      }
+      allow get: if member();
+      allow list: if isAdmin();
+      allow create, update: if canSend() && request.resource.data.lastId.matches('[a-zA-Z0-9]{20}')
+        && validRoom(request.resource.data);
+
+      match /messages/{mid} {
+        function validMessage(d) {
+          let room = getAfter(/databases/$(database)/documents/chats/$(resident)).data;
+          return d.keys().hasOnly(['sender','text','sentAt','photo'])
+            && room.lastId == mid && room.updatedAt == request.time
+            && d.sender == request.auth.uid && d.sentAt == request.time
+            && d.text is string && d.text.size() <= 2000 && d.photo is bool
+            && (d.photo ? existsAfter(/databases/$(database)/documents/chats/$(resident)/photos/$(mid))
+                        : d.text.matches('(?s).*\\S.*'));
+        }
+        allow read: if member();
+        allow create: if canSend() && validMessage(request.resource.data);
+      }
+      match /photos/{mid} {
+        function validPhoto(d) {
+          let msg = getAfter(/databases/$(database)/documents/chats/$(resident)/messages/$(mid)).data;
+          return msg.photo == true && msg.sentAt == request.time && msg.sender == request.auth.uid
+            && d.keys().hasOnly(['data']) && d.data is bytes && d.data.size() > 0 && d.data.size() <= 921600;
+        }
+        allow get: if member();
+        allow create: if canSend() && validPhoto(request.resource.data);
+      }
+    }
+    // ===== END chats =====
+
+    // ===== BEGIN ratings =====
+    match /ratings/{ratingId} {
+      function serviceRating(d) {
+        let local = request.time + duration.value(7, 'h');
+        return d.category in ['CLEANING', 'SECURITY', 'TECHNICAL', 'MANAGEMENT', 'AMENITIES']
+          && d.ticketId == ''
+          && ratingId == 'service_' + request.auth.uid + '_' + string(local.year()) + '_'
+              + string(local.month()) + '_' + d.category;
+      }
+      function ticketRating(d) {
+        let ticket = get(/databases/$(database)/documents/tickets/$(d.ticketId)).data;
+        return ratingId == 'ticket_' + d.ticketId && ticket.createdBy == request.auth.uid
+          && ticket.status == 'RESOLVED';
+      }
+      allow list: if isAdmin();
+      allow get: if isAdmin() || (isActiveResident() &&
+        (!exists(/databases/$(database)/documents/ratings/$(ratingId)) || resource.data.uid == request.auth.uid));
+      allow create: if isActiveResident()
+        && request.resource.data.keys().hasOnly(['uid', 'category', 'ticketId', 'stars', 'comment', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.stars is int && request.resource.data.stars >= 1 && request.resource.data.stars <= 5
+        && request.resource.data.comment is string && request.resource.data.comment.size() <= 1000
+        && request.resource.data.ticketId is string
+        && (request.resource.data.category == 'TICKET'
+            ? (request.resource.data.ticketId.matches('[^/]+') && ticketRating(request.resource.data))
+            : serviceRating(request.resource.data));
+    }
+    // ===== END ratings =====
+
+    // ===== BEGIN surveys =====
+    match /surveys/{surveyId} {
+      function validText(s, length) {
+        return s is string && s.size() <= length && s.matches('(?s).*\\S.*');
+      }
+      function validOptions(o) {
+        return o is list && o.size() >= 2 && o.size() <= 5 && o.toSet().size() == o.size()
+          && validText(o[0], 100) && validText(o[1], 100)
+          && (o.size() < 3 || validText(o[2], 100))
+          && (o.size() < 4 || validText(o[3], 100))
+          && (o.size() < 5 || validText(o[4], 100));
+      }
+      allow read: if isAdmin() || isActiveResident();
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['question', 'options', 'deadline'])
+        && validText(request.resource.data.question, 240)
+        && validOptions(request.resource.data.options)
+        && request.resource.data.deadline is timestamp && request.resource.data.deadline > request.time;
+
+      match /votes/{uid} {
+        function validVote(d) {
+          let survey = get(/databases/$(database)/documents/surveys/$(surveyId)).data;
+          return request.time < survey.deadline && d.keys().hasOnly(['choice'])
+            && d.choice is int && d.choice >= 0 && d.choice < survey.options.size();
+        }
+        allow get: if isAdmin() || (isActiveResident() && uid == request.auth.uid);
+        allow list: if isAdmin();
+        allow create: if isActiveResident() && uid == request.auth.uid && validVote(request.resource.data);
+      }
+    }
+    // ===== END surveys =====
+
     // ===== BEGIN users =====
     match /users/{uid} {
       allow get: if isSignedIn() && (request.auth.uid == uid || isAdmin());
@@ -98,7 +314,7 @@ service cloud.firestore {
     }
     function announcementHasExactFields(d) {
       return d.keys().hasAll(['title', 'body', 'imageUrls', 'createdBy', 'createdAt', 'updatedAt'])
-        && d.keys().hasOnly(['title', 'body', 'imageUrls', 'createdBy', 'createdAt', 'updatedAt']);
+        && d.keys().hasOnly(['title', 'body', 'imageUrls', 'pinned', 'hasPdf', 'createdBy', 'createdAt', 'updatedAt']);
     }
     function announcementHasValidImageUrls(urls) {
       return urls is list
@@ -110,10 +326,23 @@ service cloud.firestore {
     function announcementHasValidContent(d) {
       return d.title is string
         && d.body is string
+        && d.get('pinned', false) is bool
+        && d.get('hasPdf', false) is bool
         && announcementHasValidImageUrls(d.imageUrls);
     }
 
     match /announcements/{announcementId} {
+      match /files/pdf {
+        allow get: if announcementIsActiveUser()
+          && get(/databases/$(database)/documents/announcements/$(announcementId)).data.hasPdf == true;
+        allow create, update: if isAdmin()
+          && request.resource.data.keys().hasOnly(['data'])
+          && request.resource.data.data is bytes
+          && request.resource.data.data.size() > 5
+          && request.resource.data.data.size() <= 921600
+          && getAfter(/databases/$(database)/documents/announcements/$(announcementId)).data.hasPdf == true;
+        allow delete: if isAdmin();
+      }
       allow read: if announcementIsActiveUser();
 
       allow create: if isAdmin()
@@ -130,7 +359,7 @@ service cloud.firestore {
         && request.resource.data.createdAt == resource.data.createdAt
         && request.resource.data.updatedAt == request.time
         && request.resource.data.diff(resource.data).affectedKeys()
-            .hasOnly(['title', 'body', 'imageUrls', 'updatedAt']);
+            .hasOnly(['title', 'body', 'imageUrls', 'pinned', 'hasPdf', 'updatedAt']);
 
       allow delete: if isAdmin();
     }
@@ -177,7 +406,64 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time
         && request.resource.data.updatedAt == request.time;
 
-      allow update: if isAdmin()
+      function validReconciliation(d) {
+        let eventPath = /databases/$(database)/documents/invoices/$(invoiceId)/paymentEvents/$(d.lastPaymentEventId);
+        let proofPath = /databases/$(database)/documents/invoices/$(invoiceId)/paymentProofs/$(d.lastPaymentEventId);
+        let event = getAfter(eventPath).data;
+        return d.updatedAt == request.time
+          && d.diff(resource.data).affectedKeys().hasOnly(['status', 'paidAt', 'paidBy', 'updatedAt', 'lastPaymentEventId'])
+          && resource.data.get('lastPaymentEventId', null) != d.lastPaymentEventId
+          && !exists(eventPath) && event.actor == request.auth.uid && event.createdAt == request.time
+          && event.previousEventId == resource.data.get('lastPaymentEventId', null)
+          && event.previousPaidAt == resource.data.paidAt && event.previousPaidBy == resource.data.paidBy
+          && event.hasProof == existsAfter(proofPath)
+          && ((event.kind == 'CONFIRMED' && resource.data.status == 'UNPAID' && d.status == 'PAID'
+                && d.paidAt == request.time && d.paidBy == request.auth.uid)
+              || (event.kind == 'REVERSED' && resource.data.status == 'PAID' && d.status == 'UNPAID'
+                && d.paidAt == null && d.paidBy == null));
+      }
+
+      function validNewPaymentChild(eventId) {
+        let parent = /databases/$(database)/documents/invoices/$(invoiceId);
+        return get(parent).data.get('lastPaymentEventId', null) != eventId
+          && getAfter(parent).data.lastPaymentEventId == eventId;
+      }
+
+      match /paymentEvents/{eventId} {
+        function validEvent(e) {
+          return e.keys().hasOnly(['kind', 'actor', 'createdAt', 'reference', 'reason',
+                'hasProof', 'previousEventId', 'previousPaidAt', 'previousPaidBy'])
+            && e.actor == request.auth.uid && e.createdAt == request.time
+            && e.hasProof is bool
+            && ((e.kind == 'CONFIRMED' && e.reason == null
+                  && e.reference is string && e.reference.size() >= 1 && e.reference.size() <= 100
+                  && e.reference.matches('[A-Za-z0-9._/-]+'))
+                || (e.kind == 'REVERSED' && e.reference == null && !e.hasProof
+                  && e.reason is string && e.reason.size() >= 1 && e.reason.size() <= 250));
+        }
+        allow read: if isAdmin();
+        allow create: if isAdmin() && validNewPaymentChild(eventId)
+          && validEvent(request.resource.data);
+        allow update, delete: if false;
+      }
+
+      match /paymentProofs/{eventId} {
+        function hasPaymentEvent() {
+          let event = /databases/$(database)/documents/invoices/$(invoiceId)/paymentEvents/$(eventId);
+          return !exists(event) && getAfter(event).data.hasProof == true;
+        }
+        allow get: if isAdmin();
+        allow create: if isAdmin() && validNewPaymentChild(eventId) && hasPaymentEvent()
+          && request.resource.data.keys().hasOnly(['image'])
+          && request.resource.data.image is bytes
+          && request.resource.data.image.size() > 0
+          && request.resource.data.image.size() <= 250000;
+        allow list, update, delete: if false;
+      }
+
+      allow update: if isAdmin() && (request.resource.data.keys().hasAny(['lastPaymentEventId'])
+        ? validReconciliation(request.resource.data)
+        : (!resource.data.keys().hasAny(['lastPaymentEventId'])
         && resource.data.status == 'UNPAID'
         && request.resource.data.status == 'PAID'
         && resource.data.paidAt == null
@@ -186,7 +472,7 @@ service cloud.firestore {
         && request.resource.data.paidBy == request.auth.uid
         && request.resource.data.updatedAt == request.time
         && request.resource.data.diff(resource.data).affectedKeys()
-            .hasOnly(['status', 'paidAt', 'paidBy', 'updatedAt']);
+            .hasOnly(['status', 'paidAt', 'paidBy', 'updatedAt'])));
 
       allow delete: if false;
     }
@@ -234,24 +520,368 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time
         && request.resource.data.updatedAt == request.time;
 
-      allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys()
-            .hasOnly(['status', 'resolution', 'updatedAt'])
-        && request.resource.data.updatedAt == request.time
-        && ((resource.data.status == 'OPEN'
-                && request.resource.data.status == 'IN_PROGRESS')
-            || (resource.data.status == 'IN_PROGRESS'
-                && request.resource.data.status == 'RESOLVED'))
-        && (request.resource.data.status != 'RESOLVED'
-            || (request.resource.data.resolution is string
-                && request.resource.data.resolution.size() > 0))
-        && (request.resource.data.status == 'RESOLVED'
-            || request.resource.data.resolution == null
-            || request.resource.data.resolution is string);
+      function matchingEvent(kind, d) {
+        let event = /databases/$(database)/documents/tickets/$(ticketId)/history/$(d.lastEventId);
+        return d.lastEventId is string
+          && !exists(event) && getAfter(event).data.kind == kind
+          && getAfter(event).data.createdAt == request.time
+          && (kind == 'ASSIGNMENT'
+              ? getAfter(event).data.assignee == d.assignee && getAfter(event).data.dueAt == d.dueAt
+              : getAfter(event).data.status == d.status && getAfter(event).data.resolution == d.resolution);
+      }
+
+      function validStatusChange(d) {
+        return d.diff(resource.data).affectedKeys().hasOnly(['status', 'resolution', 'updatedAt', 'lastEventId'])
+          && ((resource.data.status == 'OPEN' && d.status == 'IN_PROGRESS')
+              || (resource.data.status == 'IN_PROGRESS' && d.status == 'RESOLVED'))
+          && (d.status == 'RESOLVED'
+              ? d.resolution is string && d.resolution.size() > 0
+              : d.resolution == null || d.resolution is string)
+          && (!d.diff(resource.data).affectedKeys().hasAny(['lastEventId']) || matchingEvent('STATUS', d));
+      }
+
+      function validAssignment(d) {
+        return resource.data.status in ['OPEN', 'IN_PROGRESS']
+          && d.diff(resource.data).affectedKeys().hasOnly(['assignee', 'dueAt', 'updatedAt', 'lastEventId'])
+          && d.assignee is string && d.assignee.size() >= 1 && d.assignee.size() <= 80
+          && d.dueAt is timestamp && d.dueAt > request.time
+          && matchingEvent('ASSIGNMENT', d);
+      }
+
+      allow update: if isAdmin() && request.resource.data.updatedAt == request.time
+        && (validStatusChange(request.resource.data) || validAssignment(request.resource.data));
+
+      match /history/{eventId} {
+        function ticketPath() {
+          return /databases/$(database)/documents/tickets/$(ticketId);
+        }
+
+        allow read: if isAdmin()
+          || (isActiveResident() && get(ticketPath()).data.createdBy == request.auth.uid);
+
+        allow create: if isAdmin()
+          && getAfter(ticketPath()).data.lastEventId == eventId
+          && get(ticketPath()).data.get('lastEventId', '') != eventId
+          && request.resource.data.createdAt == request.time
+          && ((request.resource.data.kind == 'ASSIGNMENT'
+                && request.resource.data.keys().hasOnly(['kind', 'createdAt', 'assignee', 'dueAt']))
+              || (request.resource.data.kind == 'STATUS'
+                && request.resource.data.keys().hasOnly(['kind', 'createdAt', 'status', 'resolution'])));
+        allow update, delete: if false;
+      }
 
       allow delete: if false;
     }
     // ===== END tickets =====
+
+    // ===== BEGIN parking =====
+    match /parkingRequests/{requestId} {
+      function validSubmission(d) {
+        return isActiveResident()
+          && d.keys().hasAll(['apartmentId', 'createdBy', 'plate', 'vehicleType',
+            'status', 'reason', 'submittedAt', 'reviewedAt', 'reviewedBy'])
+          && d.keys().hasOnly(['apartmentId', 'createdBy', 'plate', 'vehicleType',
+            'status', 'reason', 'submittedAt', 'reviewedAt', 'reviewedBy'])
+          && d.apartmentId is string
+          && d.apartmentId == myApartmentId()
+          && get(/databases/$(database)/documents/apartments/$(d.apartmentId)).data.active == true
+          && d.createdBy == request.auth.uid
+          && d.plate is string && d.plate.matches('[A-Z0-9]{5,12}')
+          && d.plate.matches('.*[0-9].*')
+          && requestId == d.apartmentId + '_' + d.plate
+          && d.vehicleType in ['CAR', 'MOTORBIKE']
+          && d.status == 'PENDING' && d.reason == null
+          && d.submittedAt == request.time && d.reviewedBy == null && d.reviewedAt == null;
+      }
+
+      function validReview(d) {
+        let platePath = /databases/$(database)/documents/approvedParkingPlates/$(resource.data.plate);
+        return isAdmin()
+          && resource.data.status == 'PENDING'
+          && d.reviewedBy == request.auth.uid && d.reviewedAt == request.time
+          && d.diff(resource.data).affectedKeys()
+              .hasOnly(['status', 'reason', 'reviewedBy', 'reviewedAt'])
+          && ((d.status == 'APPROVED' && d.reason == null
+                && !exists(platePath) && getAfter(platePath).data.requestId == requestId)
+              || (d.status == 'REJECTED' && d.reason is string
+                && d.reason.size() >= 1 && d.reason.size() <= 200));
+      }
+
+      function validEndRequest(d) {
+        return isActiveResident()
+          && resource.data.apartmentId == myApartmentId()
+          && resource.data.status == 'APPROVED'
+          && d.status == 'END_PENDING'
+          && d.diff(resource.data).affectedKeys().hasOnly([
+            'status', 'endRequestId', 'endRequestedBy', 'endRequestedAt',
+            'replacementPlate', 'replacementType'
+          ])
+          && d.endRequestId is string && d.endRequestId.matches('[A-Za-z0-9]{20}')
+          && d.endRequestedBy == request.auth.uid && d.endRequestedAt == request.time
+          && ((d.replacementPlate == null && d.replacementType == null)
+            || (d.replacementPlate is string
+              && d.replacementPlate.matches('[A-Z0-9]{5,12}')
+              && d.replacementPlate.matches('.*[0-9].*')
+              && d.replacementPlate != resource.data.plate
+              && d.replacementType in ['CAR', 'MOTORBIKE']));
+      }
+
+      function validEndConfirmation(d) {
+        let registry = /databases/$(database)/documents/approvedParkingPlates/$(resource.data.plate);
+        let history = /databases/$(database)/documents/parkingHistory/$(resource.data.endRequestId);
+        return isAdmin()
+          && resource.data.status == 'END_PENDING' && d.status == 'ENDED'
+          && d.diff(resource.data).affectedKeys().hasOnly(['status', 'endedOn', 'endedAt', 'endedBy'])
+          && d.endedOn is timestamp && d.endedOn <= request.time
+          && d.endedOn + duration.value(1, 'd') > resource.data.reviewedAt
+          && d.endedAt == request.time && d.endedBy == request.auth.uid
+          && get(registry).data.requestId == requestId && !existsAfter(registry)
+          && !exists(history) && getAfter(history).data == d;
+      }
+
+      allow read: if isAdmin()
+        || (isActiveResident() && resource.data.apartmentId == myApartmentId());
+      allow create: if validSubmission(request.resource.data);
+      allow update: if validReview(request.resource.data)
+        || validEndRequest(request.resource.data)
+        || (resource.data.status == 'END_PENDING' && validEndConfirmation(request.resource.data))
+        || (resource.data.status in ['REJECTED', 'ENDED']
+          && resource.data.apartmentId == myApartmentId()
+          && validSubmission(request.resource.data));
+      allow delete: if false;
+    }
+
+    match /approvedParkingPlates/{plate} {
+      function matchesApproval(id) {
+        let requestPath = /databases/$(database)/documents/parkingRequests/$(id);
+        return get(requestPath).data.status == 'PENDING'
+          && getAfter(requestPath).data.status == 'APPROVED'
+          && getAfter(requestPath).data.plate == plate;
+      }
+
+      function matchesEnd(id) {
+        let source = /databases/$(database)/documents/parkingRequests/$(id);
+        return get(source).data.status == 'END_PENDING'
+          && get(source).data.plate == plate
+          && getAfter(source).data.status == 'ENDED';
+      }
+      allow get: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['requestId'])
+        && request.resource.data.requestId is string
+        && matchesApproval(request.resource.data.requestId);
+      allow delete: if isAdmin() && matchesEnd(resource.data.requestId);
+      allow list, update: if false;
+    }
+    match /parkingHistory/{historyId} {
+      function matchesEndedRequest(d) {
+        let id = d.apartmentId + '_' + d.plate;
+        let source = /databases/$(database)/documents/parkingRequests/$(id);
+        return get(source).data.status == 'END_PENDING'
+          && d.endRequestId == historyId && d.status == 'ENDED'
+          && getAfter(source).data == d;
+      }
+
+      allow read: if isAdmin()
+        || (isActiveResident() && resource.data.apartmentId == myApartmentId());
+      allow create: if isAdmin() && matchesEndedRequest(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // ===== END parking =====
+
+    // ===== BEGIN meterReadings =====
+    match /meterReadings/{readingId} {
+      function validReading(d) {
+        let apartment = /databases/$(database)/documents/apartments/$(d.apartmentId);
+        let invoice = /databases/$(database)/documents/invoices/$(readingId);
+        return d.keys().hasOnly(['apartmentId', 'period', 'electricityStart', 'electricityEnd',
+              'waterStart', 'waterEnd', 'updatedAt'])
+          && d.apartmentId is string
+          && d.period is string && d.period.matches('[0-9]{4}-(0[1-9]|1[0-2])')
+          && readingId == d.apartmentId + '_' + d.period
+          && get(apartment).data.active == true && !existsAfter(invoice)
+          && d.electricityStart is int && d.electricityStart >= 0
+          && d.electricityEnd is int && d.electricityEnd >= d.electricityStart && d.electricityEnd <= 1000000000
+          && d.waterStart is int && d.waterStart >= 0
+          && d.waterEnd is int && d.waterEnd >= d.waterStart && d.waterEnd <= 1000000000
+          && d.updatedAt == request.time;
+      }
+      allow read: if isAdmin();
+      allow create, update: if isAdmin() && validReading(request.resource.data);
+      allow delete: if false;
+    }
+    // ===== END meterReadings =====
+
+    // ===== BEGIN move bookings =====
+    match /moveRequests/{requestId} {
+      function validStart(value) {
+        return value is timestamp && value > request.time
+          && value <= request.time + duration.value(31, 'd')
+          && value.hours() >= 1 && value.hours() <= 10
+          && value == value.date() + duration.value(value.hours(), 'h');
+      }
+
+      function unbooked(startAt) {
+        let key = string(startAt.toMillis());
+        return !exists(/databases/$(database)/documents/approvedMoveSlots/$(key));
+      }
+
+      function moveText(value, maxLength) {
+        return value is string && value.size() <= maxLength && value.matches('(?s).*\\S.*');
+      }
+
+      function validRequest(d) {
+        return d.keys().hasOnly(['apartmentId', 'createdBy', 'startAt', 'status',
+              'reason', 'createdAt', 'reviewedAt', 'reviewedBy', 'direction', 'assets',
+              'carrier', 'plate', 'contactName', 'contactPhone'])
+          && d.direction in ['IN', 'OUT']
+          && moveText(d.assets, 1000) && moveText(d.carrier, 100) && moveText(d.contactName, 80)
+          && d.contactPhone is string && d.contactPhone.matches('0[1-9][0-9]{8,9}')
+          && d.plate is string && (d.plate == '' ||
+              (d.plate.matches('[A-Z0-9]{5,12}') && d.plate.matches('.*[0-9].*')))
+          && d.apartmentId is string && d.apartmentId == myApartmentId()
+          && get(/databases/$(database)/documents/apartments/$(d.apartmentId)).data.active == true
+          && d.createdBy == request.auth.uid && validStart(d.startAt)
+          && requestId == d.apartmentId + '_' + string(d.startAt.toMillis())
+          && unbooked(d.startAt)
+          && d.status == 'PENDING' && d.reason == null
+          && d.createdAt == request.time && d.reviewedAt == null && d.reviewedBy == null;
+      }
+
+      function matchingSlot(startAt) {
+        let key = string(startAt.toMillis());
+        let slot = /databases/$(database)/documents/approvedMoveSlots/$(key);
+        return !exists(slot) && getAfter(slot).data.requestId == requestId;
+      }
+
+      allow read: if isAdmin() || (isActiveResident() && resource.data.apartmentId == myApartmentId());
+      allow create: if isActiveResident() && validRequest(request.resource.data);
+      allow update: if isAdmin()
+        && resource.data.status == 'PENDING'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status', 'reason', 'reviewedAt', 'reviewedBy'])
+        && request.resource.data.reviewedAt == request.time
+        && request.resource.data.reviewedBy == request.auth.uid
+        && ((request.resource.data.status == 'APPROVED' && request.resource.data.reason == null
+              && resource.data.startAt > request.time && matchingSlot(resource.data.startAt))
+            || (request.resource.data.status == 'REJECTED'
+              && request.resource.data.reason is string
+              && request.resource.data.reason.size() >= 1
+              && request.resource.data.reason.size() <= 200));
+      allow delete: if false;
+    }
+
+    match /approvedMoveSlots/{slotId} {
+      function matchesApproval(requestId) {
+        let booking = /databases/$(database)/documents/moveRequests/$(requestId);
+        return get(booking).data.status == 'PENDING'
+          && getAfter(booking).data.status == 'APPROVED'
+          && string(getAfter(booking).data.startAt.toMillis()) == slotId;
+      }
+      allow get: if isAdmin();
+      allow create: if isAdmin() && request.resource.data.keys().hasOnly(['requestId'])
+        && request.resource.data.requestId is string && matchesApproval(request.resource.data.requestId);
+      allow list, update, delete: if false;
+    }
+    // ===== END move bookings =====
+
+    // ===== BEGIN resident card requests =====
+    match /residentCardRequests/{requestId} {
+      function validSubmission(d) {
+        return d.keys().hasOnly(['apartmentId', 'createdBy', 'residentName', 'type',
+            'replacementReason', 'status', 'reason', 'createdAt', 'reviewedAt', 'reviewedBy'])
+          && d.apartmentId is string && d.apartmentId == myApartmentId()
+          && get(/databases/$(database)/documents/apartments/$(d.apartmentId)).data.active == true
+          && d.createdBy == request.auth.uid
+          && d.residentName == me().get('displayName', null)
+          && ((d.type == 'NEW' && d.replacementReason == null)
+            || (d.type == 'REPLACEMENT' && d.replacementReason is string
+              && d.replacementReason.size() >= 1 && d.replacementReason.size() <= 200))
+          && d.status == 'PENDING' && d.reason == null
+          && d.createdAt == request.time && d.reviewedAt == null && d.reviewedBy == null;
+      }
+
+      allow read: if isAdmin()
+        || (isActiveResident() && resource.data.createdBy == request.auth.uid);
+      allow create: if isActiveResident() && validSubmission(request.resource.data);
+      allow update: if isAdmin() && resource.data.status == 'PENDING'
+        && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['status', 'reason', 'reviewedAt', 'reviewedBy'])
+        && request.resource.data.reviewedAt == request.time
+        && request.resource.data.reviewedBy == request.auth.uid
+        && ((request.resource.data.status == 'APPROVED' && request.resource.data.reason == null)
+          || (request.resource.data.status == 'REJECTED' && request.resource.data.reason is string
+            && request.resource.data.reason.size() >= 1 && request.resource.data.reason.size() <= 200));
+      allow delete: if false;
+    }
+    // ===== END resident card requests =====
+
+
+    // ===== BEGIN amenity bookings =====
+    match /amenityRequests/{requestId} {
+      function validStart(value) {
+        return value is timestamp && value > request.time
+          && value <= request.time + duration.value(31, 'd')
+          && value.hours() >= 1 && value.hours() <= 10
+          && value == value.date() + duration.value(value.hours(), 'h');
+      }
+
+      function unbooked(amenity, startAt) {
+        let key = amenity + '_' + string(startAt.toMillis());
+        return !exists(/databases/$(database)/documents/approvedAmenitySlots/$(key));
+      }
+
+      function validRequest(d) {
+        return d.keys().hasOnly(['apartmentId', 'createdBy', 'amenity', 'startAt', 'status',
+              'reason', 'createdAt', 'reviewedAt', 'reviewedBy'])
+          && d.apartmentId is string && d.apartmentId == myApartmentId()
+          && get(/databases/$(database)/documents/apartments/$(d.apartmentId)).data.active == true
+          && d.createdBy == request.auth.uid && validStart(d.startAt)
+          && d.amenity == 'COMMUNITY'
+          && requestId == d.apartmentId + '_' + d.amenity + '_' + string(d.startAt.toMillis())
+          && unbooked(d.amenity, d.startAt)
+          && d.status == 'PENDING' && d.reason == null
+          && d.createdAt == request.time && d.reviewedAt == null && d.reviewedBy == null;
+      }
+
+      function matchingSlot(amenity, startAt) {
+        let key = amenity + '_' + string(startAt.toMillis());
+        let slot = /databases/$(database)/documents/approvedAmenitySlots/$(key);
+        return !exists(slot) && getAfter(slot).data.requestId == requestId;
+      }
+
+      allow read: if isAdmin() || (isActiveResident() && resource.data.apartmentId == myApartmentId());
+      allow create: if isActiveResident() && validRequest(request.resource.data);
+      allow update: if isAdmin()
+        && resource.data.status == 'PENDING'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status', 'reason', 'reviewedAt', 'reviewedBy'])
+        && request.resource.data.reviewedAt == request.time
+        && request.resource.data.reviewedBy == request.auth.uid
+        && ((request.resource.data.status == 'APPROVED' && request.resource.data.reason == null
+              && resource.data.amenity == 'COMMUNITY' && resource.data.startAt > request.time
+              && matchingSlot(resource.data.amenity, resource.data.startAt))
+            || (request.resource.data.status == 'REJECTED'
+              && request.resource.data.reason is string
+              && request.resource.data.reason.size() >= 1
+              && request.resource.data.reason.size() <= 200));
+      allow delete: if false;
+    }
+
+    match /approvedAmenitySlots/{slotId} {
+      function matchesApproval(requestId) {
+        let booking = /databases/$(database)/documents/amenityRequests/$(requestId);
+        return get(booking).data.status == 'PENDING'
+          && getAfter(booking).data.status == 'APPROVED'
+          && getAfter(booking).data.amenity + '_' + string(getAfter(booking).data.startAt.toMillis()) == slotId;
+      }
+      allow get: if isAdmin();
+      allow create: if isAdmin() && request.resource.data.keys().hasOnly(['requestId'])
+        && request.resource.data.requestId is string && matchesApproval(request.resource.data.requestId);
+      allow list, update, delete: if false;
+    }
+    // ===== END amenity bookings =====
 
     // ===== BEGIN default =====
     match /{document=**} {

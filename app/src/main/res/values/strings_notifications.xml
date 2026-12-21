@@ -1,0 +1,24 @@
+<resources>
+    <string name="notification_title">Thông báo</string>
+    <string name="notification_back">Quay lại</string>
+    <string name="notification_read_all">Đánh dấu đã đọc</string>
+    <string name="notification_refresh">Làm mới</string>
+    <string name="notification_unread">Chưa đọc</string>
+    <string name="notification_unread_count">%1$d thông báo chưa đọc</string>
+    <string name="notification_loading">Đang tải thông báo…</string>
+    <string name="notification_empty">Chưa có thông báo.</string>
+    <string name="notification_partial_error">Một số thông báo chưa tải được. Hãy bấm Làm mới.</string>
+    <string name="notification_reason">Lý do: %1$s</string>
+    <string name="notification_invoice">Hóa đơn mới kỳ %1$s</string>
+    <string name="notification_ticket">Phản ánh “%1$s” · %2$s</string>
+    <string name="notification_parking">Gửi xe %1$s · %2$s</string>
+    <string name="notification_parking_ended">Đã kết thúc gửi xe %1$s</string>
+    <string name="notification_moving">Đăng ký chuyển đồ · %1$s</string>
+    <string name="notification_card">Yêu cầu cấp thẻ cư dân · %1$s</string>
+    <string name="notification_amenity">Đặt tiện ích · %1$s</string>
+    <string name="notification_approved">Đã duyệt</string>
+    <string name="notification_rejected">Đã từ chối</string>
+    <string name="notification_resolved">Đã xử lý</string>
+    <string name="notification_in_progress">Đang xử lý</string>
+    <string name="notification_home_unread">Thông báo (%1$d)</string>
+</resources>

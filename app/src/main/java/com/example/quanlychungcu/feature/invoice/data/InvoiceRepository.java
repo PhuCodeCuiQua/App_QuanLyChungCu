@@ -5,6 +5,8 @@ import com.example.quanlychungcu.core.model.FirestoreCollections;
 import com.example.quanlychungcu.core.model.Invoice;
 import com.example.quanlychungcu.core.model.InvoiceStatus;
 import com.example.quanlychungcu.core.model.Limits;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentReference;
@@ -79,6 +81,33 @@ public final class InvoiceRepository {
                 callback.onError(ERR_DUPLICATE_PERIOD);
             }
         }).addOnFailureListener(exception -> callback.onError(ERR_CREATE));
+    }
+
+    Task<MeterBillingRepository.Result> createInvoiceForReading(Invoice invoice, DocumentSnapshot reading) {
+        FirebaseUser user = auth.getCurrentUser();
+        if (user == null || !isValidInvoice(invoice) || reading == null) {
+            return Tasks.forResult(MeterBillingRepository.Result.FAILED);
+        }
+
+        String id = invoice.getApartmentId() + "_" + invoice.getPeriod();
+        invoice.setId(id);
+        invoice.setStatus(InvoiceStatus.UNPAID);
+        invoice.setCreatedBy(user.getUid());
+        DocumentReference target = firestore.collection(FirestoreCollections.INVOICES).document(id);
+        DocumentReference apartment = firestore.collection(FirestoreCollections.APARTMENTS)
+                .document(invoice.getApartmentId());
+        return firestore.runTransaction(transaction -> {
+            if (transaction.get(target).exists()) return MeterBillingRepository.Result.DUPLICATE;
+            if (!Boolean.TRUE.equals(transaction.get(apartment).getBoolean("active"))) {
+                return MeterBillingRepository.Result.FAILED;
+            }
+            DocumentSnapshot current = transaction.get(reading.getReference());
+            if (!current.exists() || !java.util.Objects.equals(reading.getData(), current.getData())) {
+                return MeterBillingRepository.Result.FAILED;
+            }
+            transaction.set(target, invoice);
+            return MeterBillingRepository.Result.CREATED;
+        });
     }
 
     public void markPaid(String invoiceId, DataCallback<Void> callback) {

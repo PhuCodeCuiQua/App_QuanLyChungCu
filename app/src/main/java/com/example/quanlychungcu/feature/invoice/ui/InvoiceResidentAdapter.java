@@ -8,6 +8,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.quanlychungcu.core.ui.ServiceRequestStatus;
 import com.example.quanlychungcu.R;
 import com.example.quanlychungcu.core.model.Invoice;
 import com.example.quanlychungcu.core.model.InvoiceStatus;
@@ -76,7 +77,7 @@ public final class InvoiceResidentAdapter extends RecyclerView.Adapter<InvoiceRe
         void bind(Invoice invoice, Locale locale) {
             period.setText(itemView.getContext().getString(
                     R.string.invoice_resident_period, invoice.getPeriod()));
-            status.setText(resolveStatus(invoice, locale));
+            bindStatus(invoice);
             dueAt.setText(itemView.getContext().getString(
                     R.string.invoice_resident_due_at, formatDate(invoice.getDueAt(), locale)));
                 electricity.setText(formatFee(R.string.invoice_resident_electricity,
@@ -87,15 +88,17 @@ public final class InvoiceResidentAdapter extends RecyclerView.Adapter<InvoiceRe
             total.setText(formatMoney(invoice.getTotalVnd(), locale));
         }
 
-        private String resolveStatus(Invoice invoice, Locale locale) {
+        private void bindStatus(Invoice invoice) {
             if (InvoiceStatus.PAID.equals(invoice.getStatus())) {
-                return itemView.getContext().getString(R.string.invoice_status_paid);
+                ServiceRequestStatus.bind(status, R.string.invoice_status_paid, InvoiceStatus.PAID);
+                return;
             }
             Date dueDate = invoice.getDueAt();
             if (dueDate != null && dueDate.before(new Date())) {
-                return itemView.getContext().getString(R.string.invoice_status_overdue);
+                ServiceRequestStatus.bind(status, R.string.invoice_status_overdue, "OVERDUE");
+            } else {
+                ServiceRequestStatus.bind(status, R.string.invoice_status_unpaid, InvoiceStatus.UNPAID);
             }
-            return itemView.getContext().getString(R.string.invoice_status_unpaid);
         }
 
         private String formatDate(Date date, Locale locale) {

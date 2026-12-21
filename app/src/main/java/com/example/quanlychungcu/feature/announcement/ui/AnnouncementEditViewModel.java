@@ -13,6 +13,9 @@ import com.example.quanlychungcu.feature.announcement.data.AnnouncementRepositor
 import java.util.List;
 
 public final class AnnouncementEditViewModel extends ViewModel {
+    boolean pinned;
+    boolean hasPdf;
+    byte[] pdf;
     private final AnnouncementRepository repository;
     private final MutableLiveData<UiState<Boolean>> saveState = new MutableLiveData<>();
 
@@ -29,7 +32,7 @@ public final class AnnouncementEditViewModel extends ViewModel {
             return;
         }
         saveState.setValue(UiState.loading());
-        repository.create(title, body, imageUrls, createdBy, new DataCallback<String>() {
+        repository.create(title, body, imageUrls, createdBy, pinned, hasPdf, pdf, new DataCallback<String>() {
             @Override
             public void onSuccess(String ignored) {
                 saveState.setValue(UiState.success(Boolean.TRUE));
@@ -47,7 +50,7 @@ public final class AnnouncementEditViewModel extends ViewModel {
             return;
         }
         saveState.setValue(UiState.loading());
-        repository.update(id, title, body, imageUrls, new DataCallback<Void>() {
+        repository.update(id, title, body, imageUrls, pinned, hasPdf, pdf, new DataCallback<Void>() {
             @Override
             public void onSuccess(Void ignored) {
                 saveState.setValue(UiState.success(Boolean.TRUE));

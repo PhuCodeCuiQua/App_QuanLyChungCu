@@ -15,6 +15,8 @@ public class Announcement implements Serializable {
 
     @DocumentId
     private String id;
+    public boolean pinned;
+    public boolean hasPdf;
     private String title;
     private String body;
     private List<String> imageUrls = new ArrayList<>();

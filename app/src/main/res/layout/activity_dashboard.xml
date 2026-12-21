@@ -11,20 +11,18 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnDashboardBack"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/Portal.Back"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:minHeight="@dimen/min_touch_target"
             android:text="@string/dashboard_back" />
 
         <TextView
+            style="@style/Widget.QuanLyChungCu.ServiceScreenTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:accessibilityHeading="true"
-            android:text="@string/dashboard_title"
-            android:textAppearance="@style/TextAppearance.QuanLyChungCu.FeatureTitle" />
-
-        <View style="@style/Home.Divider" android:layout_marginTop="@dimen/space_small" />
+            android:text="@string/dashboard_title" />
     </LinearLayout>
 
     <FrameLayout

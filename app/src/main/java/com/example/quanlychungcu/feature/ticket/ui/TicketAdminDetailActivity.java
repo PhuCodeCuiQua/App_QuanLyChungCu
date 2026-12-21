@@ -14,6 +14,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.example.quanlychungcu.core.ui.ServiceRequestStatus;
 import com.example.quanlychungcu.R;
 import com.example.quanlychungcu.app.ChungCuApp;
 import com.example.quanlychungcu.core.common.IntentKeys;
@@ -26,6 +27,7 @@ import com.example.quanlychungcu.feature.ticket.model.TicketStatusTransition;
 import com.example.quanlychungcu.core.ui.ConfirmDialog;
 import com.example.quanlychungcu.core.ui.InsetsHelper;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -134,6 +136,7 @@ public final class TicketAdminDetailActivity extends AppCompatActivity {
 
     private void setupActionButton() {
         actionButton.setOnClickListener(view -> confirmNextAction());
+        findViewById(R.id.btnTicketAssign).setOnClickListener(view -> showAssignment());
     }
 
     private void observeViewModel() {
@@ -150,8 +153,7 @@ public final class TicketAdminDetailActivity extends AppCompatActivity {
         description.setText(valueOrUnavailable(ticket.getDescription()));
         apartment.setText(valueOrUnavailable(ticket.getApartmentId()));
         category.setText(categoryLabel(ticket.getCategory()));
-        status.setText(statusLabel(ticket.getStatus()));
-        status.setTextColor(getColor(statusColor(ticket.getStatus())));
+        ServiceRequestStatus.bind(status, statusLabel(ticket.getStatus()), ticket.getStatus());
         createdAt.setText(ticket.getCreatedAt() == null
                 ? getString(R.string.ticket_value_unavailable)
                 : new SimpleDateFormat("dd/MM/yyyy HH:mm", new Locale("vi", "VN"))
@@ -167,6 +169,15 @@ public final class TicketAdminDetailActivity extends AppCompatActivity {
                 && valueOf(resolutionInput).isEmpty() && hasResolution) {
             resolutionInput.setText(resolution);
         }
+        TextView assignment = findViewById(R.id.tvTicketAssignment);
+        if (ticket.getAssignee() != null && ticket.getDueAt() != null) {
+            SimpleDateFormat deadlineFormat = new SimpleDateFormat("dd/MM/yyyy HH:mm", new Locale("vi", "VN"));
+            deadlineFormat.setTimeZone(java.util.TimeZone.getTimeZone("Asia/Ho_Chi_Minh"));
+            assignment.setText(getString(R.string.ticket_assignment_summary, ticket.getAssignee(),
+                    deadlineFormat.format(ticket.getDueAt())));
+        } else {
+            assignment.setText(R.string.ticket_unassigned);
+        }
         bindImages(ticket.getImageUrls());
         renderActionsForStatus();
     }
@@ -179,13 +190,15 @@ public final class TicketAdminDetailActivity extends AppCompatActivity {
             isUpdating = true;
             actionButton.setEnabled(false);
             actionButton.setText(R.string.ticket_admin_updating);
+            findViewById(R.id.btnTicketAssign).setEnabled(false);
             return;
         }
         if (state.getStatus() == UiState.Status.SUCCESS) {
             isUpdating = false;
             renderActionsForStatus();
             setResult(RESULT_OK);
-            Toast.makeText(this, TicketStatus.IN_PROGRESS.equals(state.getData())
+            Toast.makeText(this, TicketAdminDetailViewModel.ASSIGNED.equals(state.getData())
+                    ? R.string.ticket_assignment_saved : TicketStatus.IN_PROGRESS.equals(state.getData())
                     ? R.string.ticket_admin_accept_success
                     : R.string.ticket_admin_resolve_success, Toast.LENGTH_SHORT).show();
             viewModel.consumeActionState();
@@ -202,6 +215,46 @@ public final class TicketAdminDetailActivity extends AppCompatActivity {
             Toast.makeText(this, message, Toast.LENGTH_LONG).show();
             viewModel.consumeActionState();
         }
+    }
+
+    private void showAssignment() {
+        if (isUpdating || ticket == null || TicketStatus.RESOLVED.equals(ticket.getStatus())) return;
+        View content = getLayoutInflater().inflate(R.layout.dialog_ticket_assignment, null);
+        TextInputLayout layout = content.findViewById(R.id.tilTicketAssignee);
+        TextInputEditText input = content.findViewById(R.id.etTicketAssignee);
+        input.setText(ticket.getAssignee());
+        androidx.appcompat.app.AlertDialog dialog = new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.ticket_assign)
+                .setView(content)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.ticket_pick_due, null)
+                .show();
+        dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
+            String assignee = valueOf(input);
+            if (assignee.isEmpty()) {
+                layout.setError(getString(R.string.ticket_assignee_required));
+                return;
+            }
+            dialog.dismiss();
+            pickDeadline(assignee);
+        });
+    }
+
+    private void pickDeadline(String assignee) {
+        java.time.ZoneId zone = java.time.ZoneId.of("Asia/Ho_Chi_Minh");
+        java.time.LocalDate today = java.time.LocalDate.now(zone);
+        java.time.LocalDate selected = ticket.getDueAt() == null ? today
+                : ticket.getDueAt().toInstant().atZone(zone).toLocalDate();
+        if (selected.isBefore(today)) selected = today;
+        android.app.DatePickerDialog picker = new android.app.DatePickerDialog(this, (view, year, month, day) -> {
+            java.time.LocalDate date = java.time.LocalDate.of(year, month + 1, day);
+            java.util.Date deadline = java.util.Date.from(date.plusDays(1)
+                    .atStartOfDay(zone).toInstant().minusMillis(1));
+            viewModel.assign(assignee, deadline);
+        }, selected.getYear(), selected.getMonthValue() - 1, selected.getDayOfMonth());
+        picker.setTitle(R.string.ticket_pick_due);
+        picker.getDatePicker().setMinDate(today.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli());
+        picker.show();
     }
 
     private void confirmNextAction() {
@@ -238,6 +291,9 @@ public final class TicketAdminDetailActivity extends AppCompatActivity {
         resolutionInputSection.setVisibility(resolutionRequired ? View.VISIBLE : View.GONE);
         actionPanel.setVisibility(canAdvance ? View.VISIBLE : View.GONE);
         actionButton.setEnabled(canAdvance && !isUpdating);
+        View assign = findViewById(R.id.btnTicketAssign);
+        assign.setVisibility(canAdvance ? View.VISIBLE : View.GONE);
+        assign.setEnabled(!isUpdating);
         if (canAdvance && !isUpdating) {
             actionButton.setText(resolutionRequired
                     ? R.string.ticket_button_resolve
@@ -299,18 +355,6 @@ public final class TicketAdminDetailActivity extends AppCompatActivity {
         return valueOrUnavailable(value);
     }
 
-    private int statusColor(String value) {
-        if (TicketStatus.OPEN.equals(value)) {
-            return R.color.status_open;
-        }
-        if (TicketStatus.IN_PROGRESS.equals(value)) {
-            return R.color.status_in_progress;
-        }
-        if (TicketStatus.RESOLVED.equals(value)) {
-            return R.color.status_resolved;
-        }
-        return R.color.on_surface;
-    }
 
     private String valueOrUnavailable(String value) {
         return value == null || value.isEmpty()

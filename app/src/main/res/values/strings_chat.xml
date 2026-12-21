@@ -1,0 +1,28 @@
+<resources>
+    <string name="chat_title">Trao đổi trực tiếp</string>
+    <string name="chat_management">Ban quản lý</string>
+    <string name="chat_inbox">Tin nhắn cư dân</string>
+    <string name="chat_room">%1$s · Căn %2$s</string>
+    <string name="chat_resident">Cư dân</string>
+    <string name="chat_new">Có tin nhắn mới</string>
+    <string name="chat_badge">Trao đổi · %1$d cuộc trò chuyện chưa đọc</string>
+    <string name="chat_back">Quay lại</string>
+    <string name="chat_enable">Bật thông báo</string>
+    <string name="chat_empty">Chưa có cuộc trò chuyện.</string>
+    <string name="chat_start">Gửi tin nhắn hoặc ảnh để trao đổi riêng với Ban quản lý.</string>
+    <string name="chat_wait">Đang kết nối…</string>
+    <string name="chat_error">Không thể tải dữ liệu. Chạm để thử lại.</string>
+    <string name="chat_failed">Chưa gửi được. Hãy kiểm tra kết nối rồi thử lại.</string>
+    <string name="chat_photo_error">Không thể đọc ảnh. Hãy chọn ảnh khác.</string>
+    <string name="chat_text">Nhập tin nhắn</string>
+    <string name="chat_photo">Ảnh</string>
+    <string name="chat_view">Xem ảnh đính kèm</string>
+    <string name="chat_remove">Gỡ ảnh</string>
+    <string name="chat_send">Gửi</string>
+    <string name="chat_more">Xem tin nhắn cũ hơn</string>
+    <string name="chat_close">Đóng</string>
+    <string name="chat_me">Bạn</string>
+    <string name="chat_stamp">%1$s  ·  %2$s</string>
+    <string name="chat_preparing">Đang nén ảnh…</string>
+    <string name="chat_sending">Đang gửi…</string>
+</resources>

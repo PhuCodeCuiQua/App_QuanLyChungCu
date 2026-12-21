@@ -1,18 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Base.Theme.QuanLyChungCu" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/primary</item>
-        <item name="colorOnPrimary">@color/on_primary</item>
-        <item name="colorSecondary">@color/secondary</item>
-        <item name="colorOnSecondary">@color/on_secondary</item>
-        <item name="colorSurface">@color/surface</item>
-        <item name="colorOnSurface">@color/on_surface</item>
+
+    <style name="Base.Theme.QuanLyChungCu"
+        parent="Theme.Material3.DayNight.NoActionBar">
+
+        <item name="materialButtonStyle">@style/Widget.QuanLyChungCu.Button</item>
+        <item name="textInputStyle">@style/Widget.QuanLyChungCu.FeatureField</item>
+
+        <item name="android:colorBackground">@color/portal_canvas</item>
+        <item name="colorOnBackground">@color/portal_ink</item>
+
+        <item name="colorPrimary">#93DEBC</item>
+        <item name="colorOnPrimary">#07382C</item>
+        <item name="colorPrimaryContainer">@color/portal_soft</item>
+        <item name="colorOnPrimaryContainer">@color/portal_ink</item>
+
+        <item name="colorSecondary">#B4D5C6</item>
+        <item name="colorOnSecondary">#07382C</item>
+        <item name="colorSecondaryContainer">#21493E</item>
+        <item name="colorOnSecondaryContainer">#D7F6E5</item>
+
+        <item name="colorSurface">#10211B</item>
+        <item name="colorOnSurface">#E3F5EC</item>
+        <item name="colorOnSurfaceVariant">@color/portal_muted</item>
+        <item name="colorSurfaceContainer">@color/portal_soft</item>
+        <item name="colorSurfaceContainerLowest">#152E25</item>
+        <item name="colorSurfaceContainerLow">#19352B</item>
+
+        <item name="colorOutlineVariant">#426253</item>
+
         <item name="colorError">@color/error</item>
         <item name="colorOnError">@color/on_error</item>
-        <item name="colorOnBackground">@color/on_background</item>
-        <item name="android:colorBackground">@color/background</item>
+
     </style>
-    <style name="Theme.QuanLyChungCu" parent="Base.Theme.QuanLyChungCu">
+
+    <style name="Theme.QuanLyChungCu"
+        parent="Base.Theme.QuanLyChungCu">
+
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">false</item>
+
     </style>
+
+    <color name="rating_card_text">#E3F5EC</color>
+    <color name="portal_canvas">#10211B</color>
+    <color name="portal_ink">#E3F5EC</color>
+    <color name="portal_muted">#B4D5C6</color>
+    <color name="portal_soft">#21493E</color>
+    <color name="portal_link">#93DEBC</color>
+    <color name="amenity_header">#103D32</color>
+    <color name="amenity_header_secondary">#DDF5EB</color>
+
 </resources>

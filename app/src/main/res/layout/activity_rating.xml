@@ -1,0 +1,24 @@
+<?xml version="1.0" ?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/ratingRoot" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="@color/portal_canvas">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <Button android:id="@+id/ratingBack" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/rating_back" android:minHeight="48dp" android:textColor="@color/portal_link" style="@style/Portal.Back"/>
+        <TextView android:id="@+id/ratingTitle" style="@style/Widget.QuanLyChungCu.ServiceScreenTitle" android:text="@string/rating_title"/>
+        <TextView android:id="@+id/ratingIntro" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" android:textColor="@color/portal_ink" android:layout_marginVertical="6dp"/>
+        <LinearLayout android:id="@+id/ratingPeriod" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:visibility="gone">
+            <Button android:id="@+id/ratingPrev" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/rating_prev" android:minHeight="48dp" android:textColor="@color/portal_link" style="@style/Widget.Material3.Button.TextButton"/>
+            <TextView android:id="@+id/ratingMonth" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textStyle="bold" android:textColor="@color/portal_ink"/>
+            <Button android:id="@+id/ratingNext" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/rating_next" android:minHeight="48dp" android:textColor="@color/portal_link" style="@style/Widget.Material3.Button.TextButton"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/ratingForm" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="vertical" android:padding="16dp" android:background="@drawable/bg_feature_card" android:visibility="gone">
+            <Spinner android:id="@+id/ratingService" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"/>
+            <TextView android:id="@+id/ratingQuestion" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/rating_question" android:textSize="18sp" android:textColor="@color/rating_card_text" android:layout_marginVertical="6dp" android:textStyle="bold"/>
+            <RatingBar android:id="@+id/ratingStars" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:stepSize="1" android:numStars="5" android:rating="0" android:progressTint="#B86700" android:secondaryProgressTint="#B86700" android:progressBackgroundTint="#77998A" android:contentDescription="@string/rating_stars"/>
+            <TextView android:id="@+id/ratingScore" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/rating_stars" android:textSize="16sp" android:textColor="@color/rating_card_text" android:layout_marginVertical="6dp"/>
+            <EditText android:id="@+id/ratingComment" android:textColor="@color/rating_card_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/rating_comment" android:maxLength="1000" android:inputType="textMultiLine|textCapSentences" android:minLines="3" android:gravity="top" android:padding="10dp" android:background="@drawable/bg_feature_card"/>
+            <Button android:id="@+id/ratingSend" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/rating_send" app:backgroundTint="@color/portal_accent" android:textColor="@color/white"/>
+        </LinearLayout>
+        <TextView android:id="@+id/ratingMessage" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" android:textColor="@color/portal_ink" android:layout_marginVertical="6dp"/>
+        <Button android:id="@+id/ratingReload" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/rating_reload" android:minHeight="48dp" android:textColor="@color/portal_link" style="@style/Widget.Material3.Button.TextButton"/>
+        <LinearLayout android:id="@+id/ratingReport" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+    </LinearLayout>
+</ScrollView>

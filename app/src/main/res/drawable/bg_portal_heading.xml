@@ -1,0 +1,9 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <corners android:radius="20dp" />
+            <gradient android:angle="0" android:startColor="#103D32" android:endColor="#14745B" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/portal_skyline" android:gravity="end|bottom" android:right="14dp"/>
+</layer-list>

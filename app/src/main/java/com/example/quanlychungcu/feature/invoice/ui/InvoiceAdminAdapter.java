@@ -8,6 +8,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.quanlychungcu.core.ui.ServiceRequestStatus;
 import com.example.quanlychungcu.R;
 import com.example.quanlychungcu.core.model.Invoice;
 import com.example.quanlychungcu.core.model.InvoiceStatus;
@@ -79,27 +80,28 @@ public final class InvoiceAdminAdapter extends RecyclerView.Adapter<InvoiceAdmin
                     R.string.invoice_admin_apartment, invoice.getApartmentId()));
             period.setText(itemView.getContext().getString(
                     R.string.invoice_admin_period, invoice.getPeriod()));
-            status.setText(resolveStatus(invoice, locale));
+            bindStatus(invoice);
             dueAt.setText(itemView.getContext().getString(
                     R.string.invoice_admin_due_at, formatDate(invoice.getDueAt(), locale)));
             NumberFormat numberFormat = NumberFormat.getNumberInstance(locale);
             total.setText(itemView.getContext().getString(
                     R.string.invoice_admin_total, numberFormat.format(invoice.getTotalVnd())));
 
-            boolean unpaid = InvoiceStatus.UNPAID.equals(invoice.getStatus());
-            markPaidButton.setVisibility(unpaid ? View.VISIBLE : View.GONE);
+            markPaidButton.setText(R.string.payment_title);
             markPaidButton.setOnClickListener(view -> listener.onMarkPaid(invoice));
         }
 
-        private String resolveStatus(Invoice invoice, Locale locale) {
+        private void bindStatus(Invoice invoice) {
             if (InvoiceStatus.PAID.equals(invoice.getStatus())) {
-                return itemView.getContext().getString(R.string.invoice_admin_status_paid);
+                ServiceRequestStatus.bind(status, R.string.invoice_admin_status_paid, InvoiceStatus.PAID);
+                return;
             }
             Date dueDate = invoice.getDueAt();
             if (dueDate != null && dueDate.before(new Date())) {
-                return itemView.getContext().getString(R.string.invoice_admin_status_overdue);
+                ServiceRequestStatus.bind(status, R.string.invoice_admin_status_overdue, "OVERDUE");
+            } else {
+                ServiceRequestStatus.bind(status, R.string.invoice_admin_status_unpaid, InvoiceStatus.UNPAID);
             }
-            return itemView.getContext().getString(R.string.invoice_admin_status_unpaid);
         }
 
         private String formatDate(Date date, Locale locale) {

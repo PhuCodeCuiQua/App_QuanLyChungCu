@@ -2,9 +2,9 @@ package com.example.quanlychungcu.feature.ticket.ui;
 
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.widget.ArrayAdapter;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -24,6 +24,7 @@ import com.example.quanlychungcu.core.image.ImageUploader;
 import com.example.quanlychungcu.core.model.TicketCategory;
 import com.example.quanlychungcu.core.ui.InsetsHelper;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
@@ -112,13 +113,18 @@ public final class TicketCreateActivity extends AppCompatActivity {
                 getString(R.string.ticket_category_cleaning),
                 getString(R.string.ticket_category_other)
         };
-        categoryInput.setAdapter(new ArrayAdapter<>(
-                this, android.R.layout.simple_list_item_1, categoryLabels));
         categoryInput.setKeyListener(null);
-        categoryInput.setOnItemClickListener((parent, view, position, id) -> {
-            selectedCategory = categoryValues[position];
-            categoryLayout.setError(null);
-        });
+        View.OnClickListener chooseCategory = view -> new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.ticket_label_category)
+                .setItems(categoryLabels, (dialog, position) -> {
+                    categoryInput.setText(categoryLabels[position], false);
+                    selectedCategory = categoryValues[position];
+                    categoryLayout.setError(null);
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+        categoryInput.setOnClickListener(chooseCategory);
+        categoryLayout.setEndIconOnClickListener(chooseCategory);
     }
 
     private void setupImages() {

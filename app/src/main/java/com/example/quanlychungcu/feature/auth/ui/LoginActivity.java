@@ -10,6 +10,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
@@ -17,7 +18,6 @@ import com.example.quanlychungcu.R;
 import com.example.quanlychungcu.app.AppContainer;
 import com.example.quanlychungcu.app.ChungCuApp;
 import com.example.quanlychungcu.core.common.Routes;
-import com.example.quanlychungcu.core.ui.ConfirmDialog;
 import com.example.quanlychungcu.core.ui.InsetsHelper;
 import com.example.quanlychungcu.feature.auth.data.AuthRepository;
 import com.google.android.material.button.MaterialButton;
@@ -88,7 +88,7 @@ public class LoginActivity extends AppCompatActivity {
                 viewModel.login(etEmail.getText().toString().trim(), etPassword.getText().toString());
             }
         });
-        btnForgotPassword.setOnClickListener(view -> confirmPasswordReset());
+        btnForgotPassword.setOnClickListener(view -> showPasswordResetDialog());
         tvRegister.setOnClickListener(view -> Routes.open(this, Routes.REGISTER));
     }
 
@@ -118,15 +118,30 @@ public class LoginActivity extends AppCompatActivity {
         });
     }
 
-    private void confirmPasswordReset() {
+    private void showPasswordResetDialog() {
         hideKeyboard();
-        String email = etEmail.getText() == null ? "" : etEmail.getText().toString().trim();
-        tilEmail.setError(null);
-        if (!validateEmail(email)) {
-            return;
-        }
-        ConfirmDialog.show(this, getString(R.string.auth_forgot_password),
-                getString(R.string.auth_reset_confirm, email), () -> viewModel.resetPassword(email));
+        View content = getLayoutInflater().inflate(R.layout.dialog_auth_password_reset, null);
+        TextInputLayout resetLayout = content.findViewById(R.id.tilResetEmail);
+        TextInputEditText resetEmail = content.findViewById(R.id.etResetEmail);
+        resetEmail.setText(etEmail.getText());
+
+        AlertDialog dialog = new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.auth_forgot_password)
+                .setView(content)
+                .setNegativeButton(R.string.common_cancel, null)
+                .setPositiveButton(R.string.auth_reset_send, null)
+                .create();
+        dialog.setOnShowListener(ignored -> dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                .setOnClickListener(view -> {
+                    String email = resetEmail.getText() == null
+                            ? "" : resetEmail.getText().toString().trim();
+                    resetLayout.setError(null);
+                    if (validateEmail(email, resetLayout)) {
+                        dialog.dismiss();
+                        viewModel.resetPassword(email);
+                    }
+                }));
+        dialog.show();
     }
 
     private void observeResetState() {
@@ -174,7 +189,7 @@ public class LoginActivity extends AppCompatActivity {
         tilEmail.setError(null);
         tilPassword.setError(null);
 
-        if (!validateEmail(email)) {
+        if (!validateEmail(email, tilEmail)) {
             return false;
         }
         if (password.isEmpty()) {
@@ -188,13 +203,13 @@ public class LoginActivity extends AppCompatActivity {
         return true;
     }
 
-    private boolean validateEmail(String email) {
+    private boolean validateEmail(String email, TextInputLayout emailLayout) {
         if (email.isEmpty()) {
-            tilEmail.setError(getString(R.string.auth_email_empty));
+            emailLayout.setError(getString(R.string.auth_email_empty));
             return false;
         }
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            tilEmail.setError(getString(R.string.auth_email_invalid));
+            emailLayout.setError(getString(R.string.auth_email_invalid));
             return false;
         }
         return true;

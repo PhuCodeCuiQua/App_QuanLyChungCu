@@ -14,6 +14,7 @@ import com.example.quanlychungcu.feature.ticket.data.TicketRepository;
 import java.util.List;
 
 public final class TicketAdminListViewModel extends ViewModel {
+    public static final String OVERDUE = "OVERDUE";
     private final TicketRepository repository;
     private final MutableLiveData<UiState<List<Ticket>>> tickets = new MutableLiveData<>();
     private int requestGeneration;
@@ -34,7 +35,7 @@ public final class TicketAdminListViewModel extends ViewModel {
             return;
         }
 
-        repository.getTicketsByStatus(status, new DataCallback<List<Ticket>>() {
+        DataCallback<List<Ticket>> callback = new DataCallback<List<Ticket>>() {
             @Override
             public void onSuccess(List<Ticket> items) {
                 if (generation != requestGeneration) {
@@ -55,11 +56,14 @@ public final class TicketAdminListViewModel extends ViewModel {
                     tickets.setValue(UiState.error(message));
                 }
             }
-        });
+        };
+        if (OVERDUE.equals(status)) repository.getOverdueTickets(callback);
+        else repository.getTicketsByStatus(status, callback);
     }
 
     public static final class Factory implements ViewModelProvider.Factory {
-        private final TicketRepository repository;
+        public static final String OVERDUE = "OVERDUE";
+    private final TicketRepository repository;
 
         public Factory(TicketRepository repository) {
             this.repository = repository;

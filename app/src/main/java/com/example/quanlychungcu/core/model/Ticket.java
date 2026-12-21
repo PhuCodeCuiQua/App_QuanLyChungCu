@@ -28,6 +28,17 @@ public class Ticket implements Serializable {
     @ServerTimestamp
     private Date updatedAt;
 
+    private String assignee;
+    private Date dueAt;
+    private String lastEventId;
+
+    public String getAssignee() { return assignee; }
+    public void setAssignee(String assignee) { this.assignee = assignee; }
+    public Date getDueAt() { return dueAt; }
+    public void setDueAt(Date dueAt) { this.dueAt = dueAt; }
+    public String getLastEventId() { return lastEventId; }
+    public void setLastEventId(String lastEventId) { this.lastEventId = lastEventId; }
+
     public Ticket() {
     }
 

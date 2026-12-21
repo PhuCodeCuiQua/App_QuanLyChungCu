@@ -1,0 +1,13 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <EditText android:id="@+id/newsSearch" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginHorizontal="8dp" android:layout_marginVertical="8dp"
+        android:background="@drawable/bg_feature_card" android:paddingHorizontal="14dp"
+        android:drawableStart="@drawable/ic_portal_search" android:drawablePadding="10dp"
+        android:textSize="16sp" android:textColorHint="@color/portal_muted"
+        android:minHeight="48dp" android:hint="@string/news_search" android:inputType="text"
+        android:imeOptions="actionDone" android:maxLines="1" />
+    <TextView android:id="@+id/newsNoResults" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:padding="16dp" android:visibility="gone"
+        android:accessibilityLiveRegion="polite" android:text="@string/news_none" />
+</LinearLayout>

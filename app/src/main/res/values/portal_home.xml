@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="portal_home">Trang chủ</string>
+    <string name="portal_services">Dịch vụ</string>
+    <string name="portal_quick">Truy cập nhanh</string>
+    <string name="portal_resident_highlights">Dịch vụ nổi bật</string>
+    <string name="portal_admin_highlights">Dịch vụ cần quản lý</string>
+    <string name="portal_all_services">Xem tất cả dịch vụ</string>
+    <string name="portal_apartment">Căn %1$s</string>
+    <string name="portal_walk_in">Dùng trực tiếp</string>
+    <string name="portal_book_room">Đặt theo khung giờ</string>
+    <string name="portal_review_room">Duyệt lịch đặt phòng</string>
+    <string name="portal_review_move">Duyệt lịch dùng thang máy</string>
+    <string name="portal_parking">Gửi xe</string>
+    <string name="portal_move">Chuyển đồ</string>
+    <string name="portal_cards">Thẻ cư dân</string>
+    <string name="portal_room">Phòng sinh hoạt chung</string>
+    <string name="portal_parking_resident">Đăng ký, ngừng gửi hoặc đổi xe</string>
+    <string name="portal_move_resident">Khai báo chuyển vào, chuyển ra và đặt thang máy</string>
+    <string name="portal_cards_resident">Yêu cầu cấp mới hoặc cấp lại</string>
+    <string name="portal_parking_admin">Duyệt yêu cầu và tra cứu biển số</string>
+    <string name="portal_cards_admin">Duyệt cấp mới hoặc cấp lại</string>
+    <string name="portal_room_resident">Chọn ngày và giờ, sau đó chờ duyệt</string>
+    <string name="portal_pool_info">Dùng trực tiếp trong giờ hoạt động</string>
+    <string name="portal_other">Thông tin và hồ sơ</string>
+    <string name="portal_manage">Quản lý dịch vụ</string>
+    <string name="portal_services_resident">Dịch vụ cư dân</string>
+    <color name="portal_link">@color/portal_accent</color>
+    <string name="portal_contact_group">Liên hệ và ra vào</string>
+    <color name="portal_canvas">#F5FAF7</color>
+    <color name="portal_soft">#E2F1E7</color>
+    <color name="portal_ink">#13372D</color>
+    <color name="portal_muted">#3D6256</color>
+    <color name="portal_accent">#13634F</color>
+    <style name="Portal.Title" parent="Home.Title">
+        <item name="android:textColor">@color/portal_ink</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+    <style name="Portal.Section" parent="Home.Section">
+        <item name="android:textColor">@color/portal_ink</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:accessibilityHeading">true</item>
+        <item name="android:layout_marginTop">18dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+    </style>
+    <style name="Portal.Tile" parent="Widget.Material3.Button">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minHeight">84dp</item>
+        <item name="android:paddingHorizontal">8dp</item>
+        <item name="android:paddingVertical">10dp</item>
+        <item name="iconGravity">textTop</item>
+        <item name="iconPadding">6dp</item>
+        <item name="iconSize">24dp</item>
+        <item name="iconTint">@color/portal_link</item>
+        <item name="android:textColor">@color/portal_ink</item>
+        <item name="android:textStyle">bold</item>
+        <item name="backgroundTint">@color/portal_soft</item>
+        <item name="cornerRadius">16dp</item>
+    </style>
+    <style name="Portal.Back" parent="Widget.Material3.Button.TextButton">
+        <item name="icon">@drawable/ic_portal_back</item>
+        <item name="iconSize">20dp</item>
+        <item name="iconTint">@color/portal_link</item>
+        <item name="android:textColor">@color/portal_link</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingStart">4dp</item>
+    </style>
+    <style name="Portal.Tab" parent="Widget.Material3.Button.TextButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconSize">20dp</item>
+        <item name="android:textColor">@color/portal_link</item>
+    </style>
+    <style name="Portal.Row" parent="Widget.Material3.Button.TextButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">64dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:textColor">@color/portal_ink</item>
+        <item name="cornerRadius">8dp</item>
+    </style>
+    <string name="portal_access">Cư trú và ra vào</string>
+</resources>
+

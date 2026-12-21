@@ -13,6 +13,7 @@ import com.example.quanlychungcu.feature.ticket.data.TicketRepository;
 import com.example.quanlychungcu.feature.ticket.model.TicketStatusTransition;
 
 public final class TicketAdminDetailViewModel extends ViewModel {
+    public static final String ASSIGNED = "ASSIGNED";
     private final TicketRepository repository;
     private final Ticket ticket;
     private final MutableLiveData<UiState<Ticket>> ticketState = new MutableLiveData<>();
@@ -73,6 +74,23 @@ public final class TicketAdminDetailViewModel extends ViewModel {
                         actionState.setValue(UiState.error(message));
                     }
                 });
+    }
+
+    public void assign(String assignee, java.util.Date dueAt) {
+        if (isUpdating() || ticket == null || ticket.getId() == null) return;
+        actionState.setValue(UiState.loading());
+        repository.assign(ticket.getId(), assignee, dueAt, new DataCallback<Void>() {
+            @Override public void onSuccess(Void ignored) {
+                ticket.setAssignee(assignee);
+                ticket.setDueAt(dueAt);
+                ticketState.setValue(UiState.success(ticket));
+                actionState.setValue(UiState.success(ASSIGNED));
+            }
+
+            @Override public void onError(String message) {
+                actionState.setValue(UiState.error(message));
+            }
+        });
     }
 
     public void consumeActionState() {

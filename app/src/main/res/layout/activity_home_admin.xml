@@ -1,139 +1,145 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/homeRoot"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="?attr/colorSurface"
-    android:fillViewport="true">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/homeRoot"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/portal_canvas" android:orientation="vertical">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingHorizontal="24dp"
-        android:paddingTop="20dp"
-        android:paddingBottom="24dp">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <ScrollView android:id="@+id/homeOverview" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:fillViewport="true">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                <TextView style="@style/Home.Brand" android:textColor="@color/portal_link"
+                    android:text="@string/home_app_label" />
+                <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" app:cardCornerRadius="22dp"
+                    app:cardElevation="0dp" app:strokeWidth="0dp" app:cardBackgroundColor="@color/portal_accent">
+                    <FrameLayout android:layout_width="match_parent" android:layout_height="206dp">
+                        <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+                            android:scaleType="centerCrop" android:src="@drawable/portal_garden" android:importantForAccessibility="no" />
+                        <View android:layout_width="match_parent" android:layout_height="match_parent"
+                            android:background="@drawable/bg_portal_photo_scrim" android:importantForAccessibility="no" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:orientation="vertical"
+                            android:padding="16dp">
+                            <TextView android:id="@+id/tvHomeContext" android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:text="@string/home_admin_tag" android:textColor="@android:color/white" />
+                            <TextView android:id="@+id/tvHomeDisplayName" android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:text="@string/home_admin_title" android:textColor="@android:color/white"
+                                android:accessibilityHeading="true" android:textSize="25sp" android:textStyle="bold" />
+                        </LinearLayout>
+                    </FrameLayout>
+                </com.google.android.material.card.MaterialCardView>
 
-        <TextView style="@style/Home.Brand"
-            android:text="@string/home_app_label" />
-        <View style="@style/Home.Divider" android:layout_marginTop="14dp" />
-
-        <TextView style="@style/Home.Role"
-            android:text="@string/home_admin_tag" />
-        <TextView style="@style/Home.Title"
-            android:text="@string/home_admin_overview"
-            android:accessibilityHeading="true" />
-
-        <LinearLayout style="@style/Home.Row" android:gravity="center_vertical"
-            android:minHeight="@dimen/min_touch_target">
-            <TextView
-                android:id="@+id/tvHomeDisplayName"
-                style="@style/Home.Body"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:visibility="gone" />
-        </LinearLayout>
-
-        <LinearLayout style="@style/Home.Feature"
-            android:backgroundTint="?attr/colorPrimaryContainer">
-            <TextView style="@style/Home.FeatureTitle"
-                android:text="@string/home_admin_hero" />
-            <TextView style="@style/Home.FeatureBody"
-                android:text="@string/home_admin_body" />
-            <LinearLayout style="@style/Home.Row" android:layout_marginTop="12dp">
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnHomeResidentApproval"
-                    style="@style/Widget.Material3.Button"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:minHeight="@dimen/min_touch_target"
-                    android:text="@string/home_resident_approval" />
+                <TextView style="@style/Portal.Section" android:text="@string/portal_quick" />
+                <LinearLayout style="@style/Home.Row"><com.google.android.material.button.MaterialButton android:id="@+id/btnHomeApartments" app:icon="@drawable/ic_portal_building" style="@style/Portal.Tile" android:text="@string/home_apartments" android:layout_marginEnd="8dp" /><com.google.android.material.button.MaterialButton android:id="@+id/btnHomeResidentApproval" app:icon="@drawable/ic_portal_people" style="@style/Portal.Tile" android:text="@string/home_resident_approval" /></LinearLayout>
+<LinearLayout style="@style/Home.Row"><com.google.android.material.button.MaterialButton android:id="@+id/btnHomeInvoiceAdmin" app:icon="@drawable/ic_portal_invoice" style="@style/Portal.Tile" android:text="@string/home_invoice_admin" android:layout_marginEnd="8dp" /><com.google.android.material.button.MaterialButton android:id="@+id/btnHomeTicketAdmin" app:icon="@drawable/ic_portal_feedback" style="@style/Portal.Tile" android:text="@string/home_ticket_admin" /></LinearLayout>
+                <TextView style="@style/Portal.Section" android:text="@string/portal_contact_group" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:background="@drawable/bg_feature_card">
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnHomeChat"
+                    style="@style/Portal.Row" android:text="@string/chat_title"
+                    app:icon="@drawable/ic_chat_message" app:iconTint="@color/portal_link"
+                    app:iconPadding="12dp" android:accessibilityLiveRegion="polite" />
+                    <View style="@style/Home.Divider" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnHomeHotline"
+                    style="@style/Portal.Row" android:text="@string/hotline_title"
+                    app:icon="@drawable/ic_hotline_phone" app:iconTint="@color/portal_link"
+                    app:iconPadding="12dp" />
+                    <View style="@style/Home.Divider" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnHomeMembers"
+                    style="@style/Portal.Row" android:text="@string/members_title"
+                    app:icon="@drawable/ic_portal_people" app:iconTint="@color/portal_link"
+                    app:iconPadding="12dp" />
+                    <View style="@style/Home.Divider" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnHomeVisits"
+                    style="@style/Portal.Row" android:text="@string/visit_title"
+                    app:icon="@drawable/ic_visit_qr" app:iconTint="@color/portal_link"
+                    app:iconPadding="12dp" />
+                </LinearLayout>
+                <TextView style="@style/Portal.Section" android:text="@string/portal_admin_highlights" />
+                <LinearLayout style="@style/Home.Row">
+                    <com.google.android.material.card.MaterialCardView android:id="@+id/btnHomeFeaturedRoom"
+        android:layout_width="0dp" android:layout_height="164dp" android:layout_weight="1"
+        android:layout_marginEnd="8dp"
+        android:clickable="true" android:focusable="true" app:cardCornerRadius="18dp"
+        app:cardElevation="0dp" app:strokeWidth="0dp" app:cardBackgroundColor="@color/portal_accent">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+                android:scaleType="centerCrop" android:src="@drawable/portal_garden" android:importantForAccessibility="no" />
+            <View android:layout_width="match_parent" android:layout_height="match_parent"
+                android:background="@drawable/bg_portal_photo_scrim" android:importantForAccessibility="no" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom"
+                android:orientation="vertical" android:padding="10dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/portal_room" android:textColor="@android:color/white"
+                    android:textStyle="bold" android:textSize="15sp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/portal_review_room" android:textColor="@android:color/white"
+                    android:textSize="12sp" />
             </LinearLayout>
-        </LinearLayout>
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
+                    <com.google.android.material.card.MaterialCardView android:id="@+id/btnHomeFeaturedMove"
+        android:layout_width="0dp" android:layout_height="164dp" android:layout_weight="1"
 
-        <TextView style="@style/Home.Section"
-            android:text="@string/home_admin_section"
-            android:accessibilityHeading="true" />
-
-        <LinearLayout style="@style/Home.Row"
-            android:layout_marginTop="10dp"
-            android:baselineAligned="false">
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/btnHomeApartments"
-                style="@style/Home.Tile"
-                android:layout_marginStart="0dp"
-                android:contentDescription="@string/home_apartments">
-
-                <LinearLayout style="@style/Home.TileContent">
-                    <TextView style="@style/Home.Chevron"
-                android:text="@string/home_chevron" />
-                    <TextView style="@style/Home.TileTitle"
-                android:text="@string/home_apartments" />
-                    <TextView style="@style/Home.TileSubtitle"
-                android:text="@string/home_apartments_hint" />
+        android:clickable="true" android:focusable="true" app:cardCornerRadius="18dp"
+        app:cardElevation="0dp" app:strokeWidth="0dp" app:cardBackgroundColor="@color/portal_accent">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+                android:scaleType="centerCrop" android:src="@drawable/portal_courtyard" android:importantForAccessibility="no" />
+            <View android:layout_width="match_parent" android:layout_height="match_parent"
+                android:background="@drawable/bg_portal_photo_scrim" android:importantForAccessibility="no" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom"
+                android:orientation="vertical" android:padding="10dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/portal_move" android:textColor="@android:color/white"
+                    android:textStyle="bold" android:textSize="15sp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/portal_review_move" android:textColor="@android:color/white"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/btnHomeInvoiceAdmin"
-                style="@style/Home.Tile"
-                android:layout_marginStart="10dp"
-                android:contentDescription="@string/home_invoice_admin">
-
-                <LinearLayout style="@style/Home.TileContent">
-                    <TextView style="@style/Home.Chevron"
-                android:text="@string/home_chevron" />
-                    <TextView style="@style/Home.TileTitle"
-                android:text="@string/home_invoice_admin" />
-                    <TextView style="@style/Home.TileSubtitle"
-                android:text="@string/home_invoice_admin_hint" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnHomeAllServices" app:icon="@drawable/ic_portal_grid" app:iconTint="@color/portal_link" style="@style/Portal.Row"
+                    android:text="@string/portal_all_services" />
+                <TextView style="@style/Portal.Section" android:text="@string/portal_other" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:background="@drawable/bg_feature_card">
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnHomeRating" app:icon="@drawable/ic_portal_star" app:iconTint="@color/portal_link" style="@style/Portal.Row" android:text="@string/rating_title" />
+                    <View style="@style/Home.Divider" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnHomeSurvey" app:icon="@drawable/ic_portal_invoice" app:iconTint="@color/portal_link" style="@style/Portal.Row" android:text="@string/survey_title" />
+                    <View style="@style/Home.Divider" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnHomeAnnouncementManage" app:icon="@drawable/ic_portal_bell" app:iconTint="@color/portal_link" style="@style/Portal.Row" android:text="@string/home_announcement_manage" />
+                    <View style="@style/Home.Divider" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnHomeLogout" app:icon="@drawable/ic_portal_logout" app:iconTint="@color/portal_link" style="@style/Portal.Row" android:text="@string/home_logout" />
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-        </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
 
-        <LinearLayout style="@style/Home.Row"
-            android:layout_marginTop="10dp"
-            android:baselineAligned="false">
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/btnHomeAnnouncementManage"
-                style="@style/Home.Tile"
-                android:layout_marginStart="0dp"
-                android:contentDescription="@string/home_announcement_manage">
-
-                <LinearLayout style="@style/Home.TileContent">
-                    <TextView style="@style/Home.Chevron"
-                android:text="@string/home_chevron" />
-                    <TextView style="@style/Home.TileTitle"
-                android:text="@string/home_announcement_manage" />
-                    <TextView style="@style/Home.TileSubtitle"
-                android:text="@string/home_announcement_manage_hint" />
+        <ScrollView android:id="@+id/homeServices" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:fillViewport="true" android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                <TextView style="@style/Widget.QuanLyChungCu.ServiceScreenTitle" android:text="@string/portal_manage" />
+                <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" app:cardBackgroundColor="?attr/colorSurfaceContainerLowest"
+                    app:cardCornerRadius="18dp" app:cardElevation="0dp" app:strokeColor="?attr/colorOutlineVariant">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                        <com.google.android.material.button.MaterialButton android:id="@+id/btnHomeParking" style="@style/Portal.Row" app:icon="@drawable/ic_portal_parking" app:iconTint="@color/portal_link" app:iconPadding="12dp" android:text="@string/portal_parking" android:tag="@string/portal_parking_admin" />
+<View style="@style/Home.Divider" /><com.google.android.material.button.MaterialButton android:id="@+id/btnHomeMove" style="@style/Portal.Row" app:icon="@drawable/ic_portal_move" app:iconTint="@color/portal_link" app:iconPadding="12dp" android:text="@string/portal_move" android:tag="@string/portal_review_move" />
+<View style="@style/Home.Divider" /><com.google.android.material.button.MaterialButton android:id="@+id/btnHomeCardRequest" style="@style/Portal.Row" app:icon="@drawable/ic_portal_card" app:iconTint="@color/portal_link" app:iconPadding="12dp" android:text="@string/portal_cards" android:tag="@string/portal_cards_admin" />
+<View style="@style/Home.Divider" /><com.google.android.material.button.MaterialButton android:id="@+id/btnHomeAmenity" style="@style/Portal.Row" app:icon="@drawable/ic_portal_room" app:iconTint="@color/portal_link" app:iconPadding="12dp" android:text="@string/portal_room" android:tag="@string/portal_review_room" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <TextView style="@style/Portal.Section" android:text="@string/portal_access" />
+                <LinearLayout style="@style/Home.Row">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnServiceMembers" style="@style/Portal.Tile"
+                        android:layout_marginEnd="8dp" android:text="@string/members_title"
+                        app:icon="@drawable/ic_portal_people" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnServiceVisits" style="@style/Portal.Tile"
+                        android:text="@string/visit_title" app:icon="@drawable/ic_visit_qr" />
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/btnHomeTicketAdmin"
-                style="@style/Home.Tile"
-                android:layout_marginStart="10dp"
-                android:contentDescription="@string/home_ticket_admin">
-
-                <LinearLayout style="@style/Home.TileContent">
-                    <TextView style="@style/Home.Chevron"
-                android:text="@string/home_chevron" />
-                    <TextView style="@style/Home.TileTitle"
-                android:text="@string/home_ticket_admin" />
-                    <TextView style="@style/Home.TileSubtitle"
-                android:text="@string/home_ticket_admin_hint" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-        </LinearLayout>
-
-        <View style="@style/Home.Divider" android:layout_marginTop="20dp" />
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnHomeLogout"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minHeight="@dimen/min_touch_target"
-            android:text="@string/home_logout" />
+    <View style="@style/Home.Divider" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingHorizontal="12dp">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnHomeOverviewTab" app:icon="@drawable/ic_portal_building" app:iconTint="@color/portal_link" style="@style/Portal.Tab" android:text="@string/portal_home" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnHomeServicesTab" app:icon="@drawable/ic_portal_grid" app:iconTint="@color/portal_link" style="@style/Portal.Tab" android:text="@string/portal_services" />
     </LinearLayout>
-</ScrollView>
+</LinearLayout>

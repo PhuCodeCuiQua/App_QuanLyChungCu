@@ -14,21 +14,19 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnTicketAdminListBack"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/Portal.Back"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:minHeight="@dimen/min_touch_target"
             android:text="@string/ticket_button_back" />
 
         <TextView
+            style="@style/Widget.QuanLyChungCu.ServiceScreenTitle"
             android:id="@+id/tvTicketAdminListScreenTitle"
-            android:textAppearance="@style/TextAppearance.QuanLyChungCu.FeatureTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/ticket_admin_list_title"
             android:accessibilityHeading="true" />
-
-        <View style="@style/Home.Divider" android:layout_marginTop="@dimen/space_small" />
     </LinearLayout>
 
     <com.google.android.material.chip.ChipGroup
@@ -63,6 +61,14 @@
             android:checkable="true"
             android:minHeight="@dimen/min_touch_target"
             android:text="@string/ticket_status_resolved" />
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipTicketAdminOverdue"
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/min_touch_target"
+            android:text="@string/ticket_overdue"
+            app:ensureMinTouchTargetSize="true" />
     </com.google.android.material.chip.ChipGroup>
 
     <FrameLayout
@@ -71,6 +77,8 @@
         android:layout_weight="1">
 
         <androidx.recyclerview.widget.RecyclerView
+            android:clipToPadding="false"
+            android:paddingTop="@dimen/space_small"
             android:id="@+id/rvTicketAdminList"
             android:layout_width="match_parent"
             android:layout_height="match_parent"

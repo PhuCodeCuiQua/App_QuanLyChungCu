@@ -1,0 +1,30 @@
+<resources>
+    <string name="rating_title">Đánh giá dịch vụ</string>
+    <string name="rating_ticket">Đánh giá xử lý phản ánh</string>
+    <string name="rating_back">Quay lại</string>
+    <string name="rating_note">Mỗi tháng bạn có thể đánh giá từng dịch vụ một lần. Ban quản lý sẽ nhận được nhận xét của bạn.</string>
+    <string name="rating_question">Bạn hài lòng ở mức nào?</string>
+    <string name="rating_stars">Chọn từ 1 đến 5 sao</string>
+    <string name="rating_choice">%1$d trên 5 sao</string>
+    <string name="rating_comment">Nhận xét (không bắt buộc)</string>
+    <string name="rating_send">Gửi đánh giá</string>
+    <string name="rating_saved">Đã ghi nhận đánh giá của bạn</string>
+    <string name="rating_error">Không thể tải dữ liệu. Vui lòng thử lại.</string>
+    <string name="rating_failed">Chưa gửi được. Kiểm tra kết nối hoặc tải lại để xem đánh giá đã có.</string>
+    <string name="rating_reload">Tải lại</string>
+    <string name="rating_loading">Đang xử lý…</string>
+    <string name="rating_month">Tháng %1$02d/%2$d</string>
+    <string name="rating_prev">Tháng trước</string>
+    <string name="rating_next">Tháng sau</string>
+    <string name="rating_empty">Chưa có đánh giá trong tháng này.</string>
+    <string name="rating_summary">%1$.1f / 5 sao  ·  %2$d lượt đánh giá</string>
+    <string name="rating_line">%1$d sao   ·   %2$d lượt</string>
+    <string name="rating_category">%1$s  ·  %2$.1f / 5  (%3$d lượt)</string>
+    <string name="rating_detail">%1$s  ·  %2$d sao\n%3$s</string>
+    <string name="rating_comments">Nhận xét của cư dân</string>
+    <string name="rating_none">Chưa có nhận xét.</string>
+    <string-array name="rating_services">
+        <item>Vệ sinh</item><item>An ninh</item><item>Kỹ thuật</item>
+        <item>Ban quản lý</item><item>Tiện ích chung</item><item>Xử lý phản ánh</item>
+    </string-array>
+</resources>

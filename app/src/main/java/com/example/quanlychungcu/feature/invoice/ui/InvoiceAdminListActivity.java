@@ -38,6 +38,9 @@ import java.util.Locale;
 
 public final class InvoiceAdminListActivity extends AppCompatActivity {
 
+    private final androidx.activity.result.ActivityResultLauncher<android.content.Intent> paymentLauncher =
+            registerForActivityResult(new androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult(),
+                    result -> { if (result.getResultCode() == RESULT_OK) loadSelectedPeriod(); });
     private InvoiceAdminViewModel viewModel;
     private InvoiceAdminAdapter adapter;
     private final List<Apartment> activeApartments = new ArrayList<>();
@@ -88,7 +91,7 @@ public final class InvoiceAdminListActivity extends AppCompatActivity {
     }
 
     private void setupList() {
-        adapter = new InvoiceAdminAdapter(this::confirmMarkPaid);
+        adapter = new InvoiceAdminAdapter(this::openReconciliation);
         invoiceList.setLayoutManager(new LinearLayoutManager(this));
         invoiceList.setAdapter(adapter);
     }
@@ -96,6 +99,8 @@ public final class InvoiceAdminListActivity extends AppCompatActivity {
     private void setupActions() {
         findViewById(R.id.btnInvoiceAdminBack).setOnClickListener(view -> finish());
         findViewById(R.id.btnInvoiceAdminSearch).setOnClickListener(view -> loadSelectedPeriod());
+        findViewById(R.id.btnInvoiceMeterBilling).setOnClickListener(view ->
+                startActivity(new android.content.Intent(this, MeterBillingActivity.class)));
         findViewById(R.id.btnInvoiceAdminCreate).setOnClickListener(view -> showCreateDialog());
         findViewById(R.id.btnInvoiceAdminDashboard).setOnClickListener(view ->
                 Routes.open(this, Routes.DASHBOARD));
@@ -309,15 +314,10 @@ public final class InvoiceAdminListActivity extends AppCompatActivity {
         return R.string.invoice_error_update;
     }
 
-    private void confirmMarkPaid(Invoice invoice) {
-        new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.invoice_admin_confirm_paid_title)
-                .setMessage(getString(R.string.invoice_admin_confirm_paid_message,
-                        invoice.getApartmentId(), invoice.getPeriod()))
-                .setNegativeButton(R.string.common_cancel, null)
-                .setPositiveButton(R.string.invoice_admin_confirm_paid, (dialog, which) ->
-                        viewModel.markPaid(invoice.getId()))
-                .show();
+    private void openReconciliation(Invoice invoice) {
+        android.content.Intent intent = new android.content.Intent(this, PaymentReconciliationActivity.class);
+        intent.putExtra(com.example.quanlychungcu.core.common.IntentKeys.EXTRA_INVOICE_ID, invoice.getId());
+        paymentLauncher.launch(intent);
     }
 
     private String currentPeriod() {

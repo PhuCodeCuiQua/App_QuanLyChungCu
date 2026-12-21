@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/amenityRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/space_medium">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAmenityBack"
+            style="@style/Portal.Back"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/min_touch_target"
+            android:text="@string/amenity_back" />
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.QuanLyChungCu.FeatureCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/amenity_header"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:background="@drawable/bg_portal_heading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/space_large">
+
+                <TextView
+                    android:id="@+id/tvAmenityTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityHeading="true"
+                    android:textAppearance="@style/TextAppearance.QuanLyChungCu.ServiceTitle"
+                    android:textColor="@android:color/white"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/tvAmenitySubtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_small"
+                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                    android:textColor="@color/amenity_header_secondary" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <LinearLayout
+            android:id="@+id/amenityWalkIn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Widget.QuanLyChungCu.AmenityTile"
+                    android:layout_marginEnd="@dimen/space_small"
+                    android:backgroundTint="@color/amenity_pool_surface"
+                    android:text="@string/amenity_pool"
+                    android:textColor="@color/amenity_pool_ink" />
+
+                <TextView
+                    style="@style/Widget.QuanLyChungCu.AmenityTile"
+                    android:backgroundTint="@color/amenity_gym_surface"
+                    android:text="@string/amenity_gym"
+                    android:textColor="@color/amenity_gym_ink" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvAmenityWalkIn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_small"
+                android:text="@string/amenity_walk_in"
+                android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+        </LinearLayout>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/amenityForm"
+            style="@style/Widget.QuanLyChungCu.FeatureCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            app:cardBackgroundColor="?attr/colorSurfaceContainerLow">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/space_medium">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityHeading="true"
+                    android:text="@string/amenity_community"
+                    android:textAppearance="@style/TextAppearance.QuanLyChungCu.FeatureCardTitle" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAmenityDate"
+                    android:layout_marginTop="@dimen/space_small"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/min_touch_target"
+                    android:text="@string/amenity_choose_date" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAmenitySlot"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/min_touch_target"
+                    android:text="@string/amenity_choose_slot" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAmenitySend"
+                    android:layout_marginTop="@dimen/space_small"
+                    android:textColor="@android:color/white"
+                    app:backgroundTint="@color/amenity_action"
+                    style="@style/Widget.QuanLyChungCu.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/min_touch_target"
+                    android:text="@string/amenity_send" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/tvAmenityListTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:accessibilityHeading="true"
+            android:text="@string/amenity_history"
+            android:textAppearance="@style/TextAppearance.QuanLyChungCu.FeatureCardTitle" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAmenityFilter"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/min_touch_target"
+            android:text="@string/amenity_show_all" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAmenityRefresh"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/min_touch_target"
+            android:text="@string/amenity_refresh" />
+        <TextView
+            android:id="@+id/tvAmenityMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+        <LinearLayout
+            android:id="@+id/amenityRows"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </LinearLayout>
+</ScrollView>

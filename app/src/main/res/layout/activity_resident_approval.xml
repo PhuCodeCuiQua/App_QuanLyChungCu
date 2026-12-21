@@ -12,7 +12,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnApartmentBack"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/Portal.Back"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:minHeight="@dimen/min_touch_target"
@@ -23,9 +23,7 @@
             android:layout_height="wrap_content"
             android:accessibilityHeading="true"
             android:text="@string/resident_approval_title"
-            android:textAppearance="@style/TextAppearance.QuanLyChungCu.FeatureTitle" />
-
-        <View style="@style/Home.Divider" android:layout_marginTop="@dimen/space_small" />
+            style="@style/Widget.QuanLyChungCu.ServiceScreenTitle" />
     </LinearLayout>
 
     <com.google.android.material.button.MaterialButtonToggleGroup

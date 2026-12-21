@@ -1,12 +1,26 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.QuanLyChungCu" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="materialButtonStyle">@style/Widget.QuanLyChungCu.Button</item>
+        <item name="textInputStyle">@style/Widget.QuanLyChungCu.FeatureField</item>
         <item name="colorPrimary">@color/primary</item>
         <item name="colorOnPrimary">@color/on_primary</item>
         <item name="colorSecondary">@color/secondary</item>
         <item name="colorOnSecondary">@color/on_secondary</item>
         <item name="colorSurface">@color/surface</item>
         <item name="colorOnSurface">@color/on_surface</item>
+        <item name="colorPrimaryContainer">@color/portal_soft</item>
+        <item name="colorOnPrimaryContainer">@color/portal_ink</item>
+        <item name="colorSecondaryContainer">@color/portal_soft</item>
+        <item name="colorOnSecondaryContainer">@color/portal_ink</item>
+        <item name="colorSurfaceContainerLowest">@color/white</item>
+        <item name="colorSurfaceContainerLow">#EDF6F0</item>
+        <item name="colorSurfaceContainer">@color/portal_soft</item>
+        <item name="colorOnSurfaceVariant">@color/portal_muted</item>
+        <item name="colorSurfaceContainerHigh">#EAF5EF</item>
+        <item name="colorSurfaceContainerHighest">#DDEEE4</item>
+        <item name="colorOutlineVariant">#C2DFD1</item>
+        <item name="colorOutline">#608275</item>
         <item name="colorError">@color/error</item>
         <item name="android:colorBackground">@color/background</item>
     </style>
