@@ -2,7 +2,6 @@ package com.example.quanlychungcu.feature.parking.ui;
 
 import android.app.DatePickerDialog;
 import android.os.Bundle;
-import android.text.InputFilter;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.RadioGroup;
@@ -279,7 +278,6 @@ public final class ParkingActivity extends AppCompatActivity {
         View content = getLayoutInflater().inflate(R.layout.dialog_parking_reject, null);
         TextInputLayout layout = content.findViewById(R.id.tilParkingReason);
         TextInputEditText input = content.findViewById(R.id.etParkingReason);
-        input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(200)});
         androidx.appcompat.app.AlertDialog window = dialog.setView(content)
                 .setPositiveButton(R.string.parking_reject, null).show();
         window.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {

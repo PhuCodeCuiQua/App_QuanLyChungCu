@@ -1,18 +1,47 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/membersRoot" android:layout_width="match_parent" android:layout_height="match_parent"
-    android:background="@color/portal_canvas" android:fillViewport="true">
-    <LinearLayout android:orientation="vertical" android:padding="16dp"
-        android:layout_width="match_parent" android:layout_height="wrap_content">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
-            <Button android:id="@+id/membersBack" style="@style/Portal.Back"
-                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/members_back" />
-            <Space android:layout_width="0dp" android:layout_weight="1" android:layout_height="1dp"/>
-            <Button android:id="@+id/membersReload" style="@style/Widget.Material3.Button.TextButton"
-                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/members_reload"/>
+    android:id="@+id/membersRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/portal_canvas"
+    android:fillViewport="true">
+    <LinearLayout
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <Button
+                android:id="@+id/membersBack"
+                style="@style/Portal.Back"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/members_back" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="1dp" />
+
+            <Button
+                android:id="@+id/membersReload"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/members_reload" />
         </LinearLayout>
-        <TextView style="@style/Widget.QuanLyChungCu.ServiceScreenTitle" android:text="@string/members_title"/>
-        <LinearLayout android:id="@+id/membersList" android:orientation="vertical"
-            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <TextView
+            style="@style/Widget.QuanLyChungCu.ServiceScreenTitle"
+            android:text="@string/members_title" />
+
+        <LinearLayout
+            android:id="@+id/membersList"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
     </LinearLayout>
 </ScrollView>

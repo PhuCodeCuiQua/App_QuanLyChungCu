@@ -1,0 +1,28 @@
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingHorizontal="12dp">
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnHomeOverviewTab"
+        app:icon="@drawable/ic_portal_building"
+        app:iconTint="@color/portal_link"
+        style="@style/Portal.Tab"
+        android:text="@string/portal_home" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnHomeServicesTab"
+        app:icon="@drawable/ic_portal_grid"
+        app:iconTint="@color/portal_link"
+        style="@style/Portal.Tab"
+        android:text="@string/portal_services" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnHomeAccountTab"
+        style="@style/Portal.Tab"
+        app:icon="@drawable/ic_portal_people"
+        app:iconTint="@color/portal_link"
+        android:text="@string/account_title" />
+</LinearLayout>

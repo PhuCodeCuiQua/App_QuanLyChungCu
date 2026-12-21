@@ -3,9 +3,7 @@ package com.example.quanlychungcu.feature.ticket.ui;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.Editable;
-import android.text.InputType;
 import android.text.TextWatcher;
-import android.view.Gravity;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -106,18 +104,9 @@ public final class TicketAdminDetailActivity extends AppCompatActivity {
 
     private void setupToolbar() {
         findViewById(R.id.btnTicketAdminDetailBack).setOnClickListener(view -> finish());
-        TextView screenTitle = findViewById(R.id.tvTicketAdminDetailScreenTitle);
-        screenTitle.setText(R.string.ticket_admin_detail_title);
     }
 
     private void setupResolutionInput() {
-        resolutionLayout.setHint(R.string.ticket_label_resolution);
-        resolutionInput.setHint(R.string.ticket_hint_resolution);
-        resolutionInput.setInputType(InputType.TYPE_CLASS_TEXT
-                | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
-                | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
-        resolutionInput.setMinLines(4);
-        resolutionInput.setGravity(Gravity.TOP);
         resolutionInput.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence value, int start, int count, int after) {

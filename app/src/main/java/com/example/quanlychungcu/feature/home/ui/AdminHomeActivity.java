@@ -20,6 +20,8 @@ public class AdminHomeActivity extends HomeActivity {
         bindRoute(R.id.btnHomeFeaturedRoom, Routes.AMENITIES);
         bindRoute(R.id.btnHomeFeaturedMove, Routes.MOVING);
         bindRoute(R.id.btnHomeAmenity, Routes.AMENITIES);
+        bindWalkIn(R.id.btnHomePoolInfo, R.string.amenity_pool);
+        bindWalkIn(R.id.btnHomeGymInfo, R.string.amenity_gym);
         bindRoute(R.id.btnHomeCardRequest, Routes.RESIDENT_CARDS);
         bindRoute(R.id.btnHomeMove, Routes.MOVING);
         bindRoute(R.id.btnHomeParking, Routes.PARKING);

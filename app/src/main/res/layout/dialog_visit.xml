@@ -1,25 +1,67 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="wrap_content">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:paddingHorizontal="22dp">
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/visit_name" android:labelFor="@+id/visitName"/>
-        <EditText android:background="@drawable/bg_feature_card" android:paddingHorizontal="14dp"
-            android:layout_marginVertical="6dp" android:textSize="16sp" android:id="@id/visitName" android:inputType="textPersonName" android:maxLength="60"
-            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"/>
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/visit_phone" android:labelFor="@+id/visitPhone"/>
-        <EditText android:background="@drawable/bg_feature_card" android:paddingHorizontal="14dp"
-            android:layout_marginVertical="6dp" android:textSize="16sp" android:id="@id/visitPhone" android:inputType="phone" android:maxLength="18"
-            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"/>
-        <Button android:id="@+id/visitStart" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:minHeight="52dp"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="22dp">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/visit_name"
+            android:labelFor="@+id/visitName" />
+
+        <EditText
+            android:background="@drawable/bg_feature_card"
+            android:paddingHorizontal="14dp"
+            android:layout_marginVertical="6dp"
+            android:textSize="16sp"
+            android:id="@id/visitName"
+            android:inputType="textPersonName"
+            android:maxLength="60"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/visit_phone"
+            android:labelFor="@+id/visitPhone" />
+
+        <EditText
+            android:background="@drawable/bg_feature_card"
+            android:paddingHorizontal="14dp"
+            android:layout_marginVertical="6dp"
+            android:textSize="16sp"
+            android:id="@id/visitPhone"
+            android:inputType="phone"
+            android:maxLength="18"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp" />
+
+        <Button
+            android:id="@+id/visitStart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="52dp"
             style="@style/Widget.Material3.Button.OutlinedButton" />
-        <Button android:id="@+id/visitEnd" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:minHeight="52dp"
+
+        <Button
+            android:id="@+id/visitEnd"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="52dp"
             style="@style/Widget.Material3.Button.OutlinedButton" />
-        <TextView android:id="@+id/visitError" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:accessibilityLiveRegion="polite"
+
+        <TextView
+            android:id="@+id/visitError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
             android:textColor="?attr/colorError" />
     </LinearLayout>
 </ScrollView>

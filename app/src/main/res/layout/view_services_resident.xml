@@ -1,0 +1,193 @@
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/homeServices"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:visibility="gone">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+        <TextView
+            style="@style/Widget.QuanLyChungCu.ServiceScreenTitle"
+            android:text="@string/portal_services_resident" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            app:cardBackgroundColor="?attr/colorSurfaceContainerLowest"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="0dp"
+            app:strokeColor="?attr/colorOutlineVariant">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:id="@+id/btnHomeParking"
+                    style="@style/ServiceRow">
+                    <ImageView
+                        style="@style/ServiceRowIcon"
+                        android:src="@drawable/ic_portal_parking" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            style="@style/ServiceRowLabel.Title"
+                            android:text="@string/portal_parking" />
+                        <TextView
+                            style="@style/ServiceRowLabel"
+                            android:text="@string/portal_parking_resident" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    style="@style/Home.Divider" />
+
+                <LinearLayout
+                    android:id="@+id/btnHomeMove"
+                    style="@style/ServiceRow">
+                    <ImageView
+                        style="@style/ServiceRowIcon"
+                        android:src="@drawable/ic_portal_move" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            style="@style/ServiceRowLabel.Title"
+                            android:text="@string/portal_move" />
+                        <TextView
+                            style="@style/ServiceRowLabel"
+                            android:text="@string/portal_move_resident" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    style="@style/Home.Divider" />
+
+                <LinearLayout
+                    android:id="@+id/btnHomeCardRequest"
+                    style="@style/ServiceRow">
+                    <ImageView
+                        style="@style/ServiceRowIcon"
+                        android:src="@drawable/ic_portal_card" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            style="@style/ServiceRowLabel.Title"
+                            android:text="@string/portal_cards" />
+                        <TextView
+                            style="@style/ServiceRowLabel"
+                            android:text="@string/portal_cards_resident" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    style="@style/Home.Divider" />
+
+                <LinearLayout
+                    android:id="@+id/btnHomeAmenity"
+                    style="@style/ServiceRow">
+                    <ImageView
+                        style="@style/ServiceRowIcon"
+                        android:src="@drawable/ic_portal_room" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            style="@style/ServiceRowLabel.Title"
+                            android:text="@string/portal_room" />
+                        <TextView
+                            style="@style/ServiceRowLabel"
+                            android:text="@string/portal_room_resident" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    style="@style/Home.Divider" />
+
+                <LinearLayout
+                    android:id="@+id/btnHomePoolInfo"
+                    style="@style/ServiceRow">
+                    <ImageView
+                        style="@style/ServiceRowIcon"
+                        android:src="@drawable/ic_portal_pool" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            style="@style/ServiceRowLabel.Title"
+                            android:text="@string/amenity_pool" />
+                        <TextView
+                            style="@style/ServiceRowLabel"
+                            android:text="@string/portal_pool_info" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    style="@style/Home.Divider" />
+
+                <LinearLayout
+                    android:id="@+id/btnHomeGymInfo"
+                    style="@style/ServiceRow">
+                    <ImageView
+                        style="@style/ServiceRowIcon"
+                        android:src="@drawable/ic_portal_gym" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            style="@style/ServiceRowLabel.Title"
+                            android:text="@string/amenity_gym" />
+                        <TextView
+                            style="@style/ServiceRowLabel"
+                            android:text="@string/portal_pool_info" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            style="@style/Portal.Section"
+            android:text="@string/portal_access" />
+
+        <LinearLayout
+            style="@style/Home.Row">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnServiceMembers"
+                style="@style/Portal.Tile"
+                android:layout_marginEnd="8dp"
+                android:text="@string/members_title"
+                app:icon="@drawable/ic_portal_people" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnServiceVisits"
+                style="@style/Portal.Tile"
+                android:text="@string/visit_title"
+                app:icon="@drawable/ic_visit_qr" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

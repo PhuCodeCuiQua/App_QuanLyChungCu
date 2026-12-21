@@ -126,6 +126,5 @@ public class ResidentHomeActivity extends HomeActivity {
         bindRoute(R.id.btnHomeInvoiceResident, Routes.INVOICE_RESIDENT);
         bindRoute(R.id.btnHomeTicketList, Routes.TICKET_LIST);
         bindRoute(R.id.btnHomeTicketCreate, Routes.TICKET_CREATE);
-        bindRoute(R.id.btnHomeProfile, Routes.PROFILE);
     }
 }

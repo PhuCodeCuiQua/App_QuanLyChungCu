@@ -55,6 +55,10 @@ public class LoginActivity extends AppCompatActivity {
                 || !ChungCuApp.from(this).getSessionManager().isSignedIn()) {
             return false;
         }
+        if (!ChungCuApp.from(this).getSessionManager().isRemembered()) {
+            ChungCuApp.from(this).getSessionManager().logout();
+            return false;
+        }
         openNextScreen();
         return true;
     }
@@ -105,6 +109,8 @@ public class LoginActivity extends AppCompatActivity {
                 case SUCCESS:
                     setLoading(false);
                     viewModel.consumeState();
+                    ChungCuApp.from(this).getSessionManager().remember(
+                            ((android.widget.CheckBox) findViewById(R.id.rememberLogin)).isChecked());
                     openNextScreen();
                     break;
                 case ERROR:

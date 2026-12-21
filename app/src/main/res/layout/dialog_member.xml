@@ -1,35 +1,97 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="wrap_content">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:paddingHorizontal="22dp">
-        <RadioGroup android:id="@+id/memberRelation" android:layout_width="match_parent" android:layout_height="wrap_content"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="22dp">
+        <RadioGroup
+            android:id="@+id/memberRelation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:orientation="horizontal">
-            <RadioButton android:id="@+id/memberFamily" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:checked="true" android:text="@string/members_family"/>
-            <RadioButton android:id="@+id/memberTenant" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="@string/members_tenant"/>
+            <RadioButton
+                android:id="@+id/memberFamily"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="@string/members_family" />
+
+            <RadioButton
+                android:id="@+id/memberTenant"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/members_tenant" />
         </RadioGroup>
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/members_name" android:labelFor="@+id/memberName"/>
-        <EditText android:background="@drawable/bg_feature_card" android:paddingHorizontal="14dp"
-            android:layout_marginVertical="6dp" android:textSize="16sp" android:id="@id/memberName" android:inputType="textPersonName" android:maxLength="60"
-            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"/>
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/members_phone" android:labelFor="@+id/memberPhone"/>
-        <EditText android:background="@drawable/bg_feature_card" android:paddingHorizontal="14dp"
-            android:layout_marginVertical="6dp" android:textSize="16sp" android:id="@id/memberPhone" android:inputType="phone" android:maxLength="18"
-            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"/>
-        <Button android:id="@+id/memberBirth" android:text="@string/members_birth"
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/members_name"
+            android:labelFor="@+id/memberName" />
+
+        <EditText
+            android:background="@drawable/bg_feature_card"
+            android:paddingHorizontal="14dp"
+            android:layout_marginVertical="6dp"
+            android:textSize="16sp"
+            android:id="@id/memberName"
+            android:inputType="textPersonName"
+            android:maxLength="60"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/members_phone"
+            android:labelFor="@+id/memberPhone" />
+
+        <EditText
+            android:background="@drawable/bg_feature_card"
+            android:paddingHorizontal="14dp"
+            android:layout_marginVertical="6dp"
+            android:textSize="16sp"
+            android:id="@id/memberPhone"
+            android:inputType="phone"
+            android:maxLength="18"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp" />
+
+        <Button
+            android:id="@+id/memberBirth"
+            android:text="@string/members_birth"
             style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"/>
-        <Button android:id="@+id/memberStart" android:text="@string/members_start"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp" />
+
+        <Button
+            android:id="@+id/memberStart"
+            android:text="@string/members_start"
             style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"/>
-        <Button android:id="@+id/memberEnd" android:text="@string/members_end"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp" />
+
+        <Button
+            android:id="@+id/memberEnd"
+            android:text="@string/members_end"
             style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"/>
-        <Button android:id="@+id/memberClear" android:text="@string/members_clear"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp" />
+
+        <Button
+            android:id="@+id/memberClear"
+            android:text="@string/members_clear"
             style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"/>
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp" />
     </LinearLayout>
 </ScrollView>
