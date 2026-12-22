@@ -76,5 +76,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_small"
             android:textAppearance="@style/TextAppearance.QuanLyChungCu.Title" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnInvoicePay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_small"
+            android:minHeight="48dp"
+            android:text="@string/invoice_pay"
+            android:visibility="gone" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
