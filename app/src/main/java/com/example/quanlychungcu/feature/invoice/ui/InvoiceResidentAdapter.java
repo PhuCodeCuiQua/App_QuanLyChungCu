@@ -86,6 +86,11 @@ public final class InvoiceResidentAdapter extends RecyclerView.Adapter<InvoiceRe
                 service.setText(formatFee(R.string.invoice_resident_service, invoice.getServiceVnd(), locale));
                 parking.setText(formatFee(R.string.invoice_resident_parking, invoice.getParkingVnd(), locale));
             total.setText(formatMoney(invoice.getTotalVnd(), locale));
+            View pay = itemView.findViewById(R.id.btnInvoicePay);
+            boolean available = InvoicePayment.canPay(invoice.getStatus(), invoice.getTotalVnd());
+            pay.setVisibility(available ? View.VISIBLE : View.GONE);
+            pay.setOnClickListener(available
+                    ? v -> InvoicePayment.show(v.getContext(), invoice, total.getText()) : null);
         }
 
         private void bindStatus(Invoice invoice) {

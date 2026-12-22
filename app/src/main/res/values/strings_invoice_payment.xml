@@ -1,0 +1,10 @@
+<resources>
+    <string name="invoice_pay">Thanh toán</string>
+    <string name="invoice_pay_title">Thanh toán hóa đơn</string>
+    <string name="invoice_pay_note">Bản minh họa • Không chuyển tiền thật</string>
+    <string name="invoice_pay_info">Ngân hàng: BIDV (mẫu)\nChủ tài khoản: BAN QUAN LY\nSố tài khoản: DEMO-001\nSố tiền: %1$s\nNội dung: %2$s %3$s</string>
+    <string name="invoice_pay_qr">QR minh họa chứa thông tin hóa đơn</string>
+    <string name="invoice_pay_copy">Sao chép thông tin</string>
+    <string name="invoice_pay_close">Đóng</string>
+    <string name="invoice_pay_hint">Ban quản lý sẽ cập nhật trạng thái sau khi đối soát.</string>
+</resources>
